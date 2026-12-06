@@ -1,0 +1,43 @@
+#:schema ../schema/note.schema.json
+id = "outfit"
+
+summary = """
+A geometric sans made for the brand-automation firm Outfit: circular o,
+single-storey a, low x-height"""
+
+origin = """
+The house typeface of outfit.io, drawn to go with the ligatures of its
+wordmark and released as an open family. Google lists Rodrigo Fuenzalida
+as its designer; a 2023 update widened the language support."""
+
+look = """
+An o as wide as it is high (1.01), single-storey a and g, round dots,
+strictly monoline (contrast 0.94). A low x-height (0.48) under caps of
+0.69. The f joins a following j or l in a ligature. Regular stem 0.094."""
+
+versus = """
+Poppins has the same single-storey a but a much higher x-height (0.55)
+and a wider set (0.56 against 0.50). Montserrat is wider again, with a
+double-storey a. Jost has an even lower x-height (0.46), ascenders above
+the caps and a double-storey a."""
+compares = ["poppins", "montserrat", "jost"]
+
+use = "Logos, headings and large short text; nine weights on a variable axis."
+avoid = """
+Body text (small lowercase; a and o look alike), italics (none), and
+anything beyond Latin: 360 characters."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/outfit/DESCRIPTION.en_us.html"
+backs = "Outfit's brand typeface, the wordmark, 2023 update"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "outfit", "poppins", "montserrat", "jost", "raleway", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"

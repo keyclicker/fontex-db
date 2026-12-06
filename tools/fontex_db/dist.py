@@ -5,9 +5,12 @@
   sub-style, then traits, purpose, and mood last.
 - `match.json`: PostScript and family names → record ids, with the
   vendor and manufacturer of each candidate's sources.
+- `notes.json`: the one-line summary of every note, by record id. It
+  is a file of its own so the index stays small: an app loads it when
+  it shows summaries, and `notes/<id>.toml` when a family is opened.
 
-Both are built from the committed records, groups and popularity, so
-`fontex-db check` can tell when they are stale.
+All are built from the committed records, groups, popularity and notes,
+so `fontex-db check` can tell when they are stale.
 """
 
 import json
@@ -15,7 +18,7 @@ import unicodedata
 from collections import Counter
 
 from . import groups as groups_step
-from . import popularity
+from . import notes, popularity
 from .classify import vocabulary
 from .paths import DIST
 
@@ -31,6 +34,7 @@ def build() -> dict[str, str]:
     return {
         "index.json": _index(records, groups, views),
         "match.json": _match(records),
+        "notes.json": _notes(notes.load()),
     }
 
 
@@ -208,6 +212,23 @@ def _match(records: dict) -> str:
     }
     return json.dumps(data, ensure_ascii=False, sort_keys=False,
                       separators=(",", ":")) + "\n"
+
+
+# ----------------------------------------------------------------------
+# notes.json
+# ----------------------------------------------------------------------
+
+def _notes(notes: dict[str, dict]) -> str:
+    """Record id → summary, one note per line."""
+    lines = [
+        json.dumps(note_id, ensure_ascii=False) + ":"
+        + json.dumps(note["summary"], ensure_ascii=False)
+        for note_id, note in notes.items()
+    ]
+    head = json.dumps({"format": FORMAT}, separators=(",", ":"))
+
+    return (head[:-1] + ',"summaries":{\n' + ",\n".join(lines)
+            + "\n}}\n")
 
 
 def _json_lines(head: dict, key: str, items: list[dict]) -> str:

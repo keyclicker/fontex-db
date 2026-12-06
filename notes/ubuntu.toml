@@ -1,0 +1,48 @@
+#:schema ../schema/note.schema.json
+id = "ubuntu"
+
+summary = """
+Dalton Maag's humanist sans for the Ubuntu desktop: arches without
+spurs, open apertures, a tailed l"""
+
+origin = """
+Designed by Dalton Maag with funding from Canonical, and made the
+default face of the Ubuntu operating system with version 10.10 in
+October 2010. Released under its own Ubuntu Font Licence. A revision,
+Ubuntu Sans, followed with Ubuntu 24.04."""
+
+look = """
+The arches of n, m and u spring from the stem without spurs. A very open
+c (aperture 0.65), roman cap widths (E/O 0.73), a tailed l, a
+single-storey g, round dots, ascenders well above the caps (1.12). Heavy
+at regular: stem 0.097. Tabular lining figures."""
+
+versus = """
+Ubuntu Sans, its revision, keeps the heights and forms on a much lighter
+regular (stem 0.078 against 0.097), in eight weights. PT Sans is
+narrower (0.48 against 0.51) and lighter (0.083). Rubik is as heavy but
+closed (c 0.31) and round-cornered. Source Sans 3 is lighter and
+narrower, with a double-storey g."""
+compares = ["ubuntu-sans", "pt-sans", "rubik", "source-sans-3"]
+
+use = """
+Interfaces and headings that want a sturdy humanist sans; Greek and
+Cyrillic are included."""
+avoid = """
+Fine weight steps: four static weights (300, 400, 500, 700). Its licence
+is the Ubuntu Font Licence, not the OFL."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Ubuntu_(typeface)"
+backs = "Dalton Maag, Canonical, Ubuntu 10.10, the licence, Ubuntu Sans"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "ubuntu", "ubuntu-sans", "pt-sans", "rubik", "source-sans-3", "nunito",
+  "quicksand", "pt-sans-caption", "pt-sans-narrow",
+]
+checked = "sources-checked"

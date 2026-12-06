@@ -1,0 +1,47 @@
+#:schema ../schema/note.schema.json
+id = "kanit"
+
+summary = """
+Cadson Demak's loopless Thai with a squarish, heavy Latin: flat-cut
+terminals and short capitals"""
+
+origin = """
+Made by the Thai foundry Cadson Demak as a loopless Thai with a matching
+Latin; the name is Thai for mathematics. The foundry describes a
+humanist skeleton with capsule-like curves, and flat terminals that let
+letters sit close."""
+
+look = """
+Squarish bowls (the o is as wide as it is high and fills 0.84 of its
+box), an open c (aperture 0.61), square dots, double-storey a,
+single-storey g. Short caps (0.64) and a low x-height (0.47) on a heavy
+regular (stem 0.109). The f and l join in a ligature."""
+
+versus = """
+Prompt, from the same foundry, is lighter (stem 0.102), wider (0.55
+against 0.52) and rounder, with taller caps (0.70). Saira is squarer
+still and much lighter (0.086). Share Tech is narrower (0.44) with a
+serifed capital I."""
+compares = ["prompt", "saira", "share-tech"]
+
+use = """
+Thai and Latin together in headings, interfaces and signage; nine static
+weights with italics."""
+avoid = """
+Long Latin text: the regular is dark and the caps are short. Not
+variable; no Greek or Cyrillic."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/kanit/DESCRIPTION.en_us.html"
+backs = "foundry, the name, the design concept"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "kanit", "prompt", "saira", "share-tech", "poppins", "space-grotesk",
+  "smooch-sans",
+]
+checked = "sources-checked"

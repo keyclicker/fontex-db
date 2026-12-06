@@ -1,0 +1,58 @@
+#:schema ../schema/note.schema.json
+id = "google-sans"
+
+summary = """
+Google's brand typeface: geometric, with a double-storey a against its
+round forms and very wide script coverage"""
+
+origin = """
+Google's corporate face, developed from Product Sans, the typeface of
+the 2015 Google logo, for general use across products. The optical-size
+axis switches between the Google Sans design (18 and up) and Google Sans
+Text (17 and below); a grade axis changes weight without changing
+widths."""
+
+look = """
+A near-circular o (0.97 wide per high) and geometric cap widths (E/O
+0.66), with a double-storey a. Single-storey g, round dots, terminals
+cut at an angle, ascenders level with the caps. x-height 0.51, average
+width 0.51."""
+
+versus = """
+Poppins is wider and heavier at regular (stem 0.091 against 0.085) with
+a single-storey a and a higher x-height (0.55). Montserrat is wider
+still (0.57 against 0.51). Jost follows Futura more closely: a lower
+x-height (0.46) and ascenders above the caps. Google Sans Flex is the
+same design with more weights and axes, no italics."""
+compares = ["poppins", "montserrat", "jost", "google-sans-flex"]
+
+use = """
+Product and brand text across many scripts: one family covers Latin,
+Greek, Cyrillic, Arabic, Hebrew, Thai, Ethiopic and the main Indic
+scripts."""
+avoid = """
+Designs that need light or heavy weights: it runs from 400 to 700 only.
+It is Google's brand face and carries that association."""
+
+[[sources]]
+url = "https://github.com/googlefonts/googlesans"
+backs = "brand typeface based on Product Sans, the optical-size designs"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/googlesans/article/ARTICLE.en_us.html"
+backs = "the grade axis"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Product_Sans"
+backs = "Product Sans and the 2015 logo"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "google-sans", "poppins", "montserrat", "jost", "google-sans-flex",
+  "raleway", "outfit", "roboto", "figtree", "plus-jakarta-sans",
+]
+checked = "sources-checked"

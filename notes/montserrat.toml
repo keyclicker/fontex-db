@@ -1,0 +1,52 @@
+#:schema ../schema/note.schema.json
+id = "montserrat"
+
+summary = """
+A wide geometric sans after old Buenos Aires signage: circular o, low
+contrast, large round capitals"""
+
+origin = """
+Begun in 2010 by Julieta Ulanovsky, then a type-design student at the
+University of Buenos Aires, after the lettering of the city's Montserrat
+neighbourhood, and funded on Kickstarter in 2011. Jacques Le Bailly
+redrew it in 2017 with a lighter regular; Cyrillic followed that year."""
+
+look = """
+An o as wide as it is high (1.00) on a wide set: average width 0.57.
+Double-storey a, single-storey g, round dots, a G with a bar and no
+spur, a t with a curved foot. Light at regular (stem 0.073). Small caps
+and old-style figures are in the font."""
+
+versus = """
+Poppins is heavier at regular (stem 0.091 against 0.073) with a
+single-storey a and a higher x-height (0.55). Raleway is narrower (0.53)
+and lighter, with old-style figures by default and a W whose strokes
+cross. Outfit is narrower (0.50) with a much lower x-height (0.48) and a
+single-storey a."""
+compares = ["poppins", "raleway", "outfit"]
+
+use = """
+Headlines, navigation and short text; nine weights with italics,
+Cyrillic, Vietnamese, small caps."""
+avoid = """
+Long text in narrow columns: at 0.57 average width it sets about 15%
+wider than Roboto."""
+
+[[sources]]
+url = "https://github.com/JulietaUla/Montserrat"
+backs = "start in 2010, the university, Kickstarter in 2011"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/montserrat/DESCRIPTION.en_us.html"
+backs = "the neighbourhood's signage, 2017 redraw, Cyrillic"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "montserrat", "poppins", "raleway", "outfit", "jost", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"

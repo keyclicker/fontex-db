@@ -1,0 +1,43 @@
+#:schema ../schema/note.schema.json
+id = "roboto-slab"
+
+summary = """
+Roboto with unbracketed slab serifs: the same heights and skeleton on a
+wider set, without italics"""
+
+origin = """
+Christian Robertson's slab-serif companion to Roboto, introduced in
+March 2013 as the default face of Google Keep. A 2019 update added five
+weights and a variable weight axis."""
+
+look = """
+Roboto's x-height (0.53) and cap height (0.71) with flat, unbracketed
+slabs on a near-monoline stroke (contrast 0.78). Single-storey g, square
+dots, an average width of 0.55 against Roboto's 0.50. Proportional
+lining figures; small caps are in the font."""
+
+versus = """
+Roboto is the sans it is built on. Merriweather is another kind of
+serif: more contrasted (0.49), heavier (stem 0.108 against 0.096) and
+larger on the body, with italics. Lora is lighter and calligraphic
+(contrast 0.37)."""
+compares = ["roboto", "merriweather", "lora"]
+
+use = """
+Headings and short text beside Roboto; nine weights, Greek and Cyrillic."""
+avoid = "Anything that marks emphasis with italics: there are none."
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Roboto"
+backs = "Roboto Slab: 2013, Google Keep, 2019 update"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "roboto-slab", "roboto", "merriweather", "lora", "playfair-display",
+  "roboto-condensed", "roboto-mono",
+]
+checked = "sources-checked"

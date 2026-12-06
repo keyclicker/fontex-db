@@ -1,0 +1,53 @@
+#:schema ../schema/note.schema.json
+id = "figtree"
+
+summary = """
+Erik Kennedy's geometric sans for apps: round but compact, with a curved
+t, f and y"""
+
+origin = """
+Designed by Erik Kennedy for web and mobile interfaces and published in
+2022; italics were added that November. He describes a geometric with
+nods to the neo-grotesques in its level terminals."""
+
+look = """
+A round o (0.95 wide per high), monoline (contrast 0.91), double-storey
+a, single-storey g, round dots; t, f and y end in curves. x-height 0.50,
+caps 0.70, average width 0.51; ascenders level with the caps. Tabular
+figures are an option."""
+
+versus = """
+DM Sans is wider (0.53) with a double-storey g and a straight y. Plus
+Jakarta Sans is larger and wider (x-height 0.54, width 0.54) with square
+dots. Mulish has a single-storey a and open apertures (c 0.57 against
+0.42). Albert Sans, its look-alike by measurement, has the same heights;
+its Q has a vertical tail."""
+compares = ["dm-sans", "plus-jakarta-sans", "mulish", "albert-sans"]
+
+use = """
+App and web interfaces, buttons and short labels; weights 300 to 900
+with italics."""
+avoid = """
+Anything beyond Latin: 391 characters, no Greek or Cyrillic. No weights
+below 300."""
+
+[[sources]]
+url = "https://www.erikdkennedy.com/projects/figtree.html"
+backs = """
+designer's description: geometric, the curved letters, neo-grotesque
+nods"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/figtree/article/ARTICLE.en_us.html"
+backs = "purpose, italics in November 2022"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "figtree", "dm-sans", "plus-jakarta-sans", "mulish", "albert-sans",
+  "manrope", "nunito-sans", "google-sans",
+]
+checked = "sources-checked"

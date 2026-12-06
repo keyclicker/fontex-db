@@ -1,0 +1,45 @@
+#:schema ../schema/note.schema.json
+id = "archivo-black"
+
+summary = """
+The heaviest Archivo as a one-style family: a wide, dense grotesque for
+headlines"""
+
+origin = """
+A single black style of Omnibus-Type's Archivo, the grotesque derived
+from the foundry's Chivo and modelled on late-19th-century American
+faces. Google has served it since 2012, four years before the main
+Archivo family."""
+
+look = """
+Stem 0.221, more than twice Archivo's regular, on a wide set (average
+width 0.61). Counters are small and the c is almost shut (aperture
+0.18). Double-storey a and g, square dots, Archivo's E-shaped ampersand.
+x-height 0.53, caps 0.69. Tabular lining figures."""
+
+versus = """
+Archivo now reaches weight 900 on its own axis, with italics and a width
+axis; Archivo Black stays a single upright file. Black Ops One is as
+heavy (0.216) but cut by stencil bridges. Bebas Neue is the condensed
+alternative: capitals only, under two-thirds the width (0.39)."""
+compares = ["archivo", "black-ops-one", "bebas-neue"]
+
+use = "Short headlines, posters and badges, where one heavy weight is enough."
+avoid = """
+Text of any length; italics (none); Greek or Cyrillic (423 characters,
+Latin only)."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html"
+backs = "foundry, the Archivo family, Chivo, the American models"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "archivo-black", "archivo", "black-ops-one", "bebas-neue", "oswald",
+  "roboto-condensed", "kanit", "prompt",
+]
+checked = "sources-checked"

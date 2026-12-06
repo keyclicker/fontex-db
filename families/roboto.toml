@@ -8,11 +8,18 @@ name = "Roboto"
 [class]
 status = "derived"
 primary = "neo-grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 100 },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.82", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: closed apertures (c 0.33), near-uniform cap widths (E/O 0.83), a straight-sided o (0.88 wide per high), terminals cut level."
+sources = ["https://en.wikipedia.org/wiki/Roboto"]
 
 [purpose]
 intent = "text"

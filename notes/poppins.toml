@@ -1,0 +1,49 @@
+#:schema ../schema/note.schema.json
+id = "poppins"
+
+summary = """
+Indian Type Foundry's geometric for Devanagari and Latin: circular
+bowls, single-storey a, a sturdy regular"""
+
+origin = """
+Developed by Indian Type Foundry and published in 2015: Ninad Kale drew
+the Devanagari, Jonny Pinhorn the Latin, and the studio later extended
+it to more weights and italics. Both scripts are built on circles; the
+Devanagari was the first of this genre with a range of weights."""
+
+look = """
+A circular o (0.98 wide per high), single-storey a and g, round dots. A
+high x-height (0.55) under short caps (0.70), so the lowercase looks
+large. Regular stem 0.091, heavier than most regulars. Figures stand a
+little taller than the caps."""
+
+versus = """
+Montserrat is lighter (stem 0.073) and wider, with a double-storey a. DM
+Sans started from Poppins's Latin and is narrower (0.53 against 0.56)
+and lighter, with double-storey a and g. Parkinsans, its look-alike by
+measurement, matches its heights and weight but puts serifs on the
+capital I."""
+compares = ["montserrat", "dm-sans", "parkinsans"]
+
+use = """
+Headings and short interface text in Latin or Devanagari; nine static
+weights with italics."""
+avoid = """
+Greek or Cyrillic (it has neither: 471 characters) and variable-font
+setups (static files only). In text, the single-storey a sits close to
+the o."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/poppins/DESCRIPTION.en_us.html"
+backs = "foundry, designers, 2015, construction on circles"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "poppins", "montserrat", "dm-sans", "parkinsans", "raleway", "outfit",
+  "jost", "kanit", "prompt",
+]
+checked = "sources-checked"

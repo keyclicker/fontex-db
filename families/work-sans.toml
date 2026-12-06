@@ -7,14 +7,23 @@ name = "Work Sans"
 
 [class]
 status = "derived"
-primary = "neo-grotesque"
-secondary = "grotesque"
-confidence = "medium"
+primary = "grotesque"
+secondary = "neo-grotesque"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 60 },
   { source = "google-tag", says = "grotesque", detail = "/Sans/Grotesque", score = 50 },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.86", verdict = "supports" },
   { source = "measured", says = "grotesque", detail = "contrast 0.86", verdict = "supports" },
+]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Google scores neo-grotesque 60, grotesque 50. The designer names early grotesques as the model; the double-storey g and loose, uneven widths follow them. The middle weights are evened out for screens, hence the second class."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

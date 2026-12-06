@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/keyclicker/fontex-db/schema/note.schema.json",
+  "title": "fontex-db note",
+  "description": "A model-written note on one family: notes/<id>.toml. Fields and rules are in docs/schema.md, how to write one in docs/notes.md. Lengths count the text with line breaks folded to spaces. `fontex-db check` adds the rules a schema cannot say.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "summary", "origin", "look", "versus", "compares",
+               "use", "avoid", "sources", "written"],
+  "properties": {
+    "id": { "$ref": "family.schema.json#/$defs/id" },
+
+    "summary": {
+      "description": "One line for a list row: what the family is and what sets it apart. No full stop.",
+      "type": "string", "minLength": 40, "maxLength": 140,
+      "pattern": "[^.]$"
+    },
+    "origin": {
+      "description": "Who made it, when, for what, after what. Sourced facts only.",
+      "type": "string", "minLength": 40, "maxLength": 360
+    },
+    "look": {
+      "description": "Its shapes: named letters and measured proportions.",
+      "type": "string", "minLength": 60, "maxLength": 400
+    },
+    "versus": {
+      "description": "How it differs from the families in `compares`, each by name.",
+      "type": "string", "minLength": 60, "maxLength": 440
+    },
+    "compares": {
+      "description": "Record ids of the families `versus` compares it with.",
+      "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true,
+      "items": { "$ref": "family.schema.json#/$defs/id" }
+    },
+    "use": {
+      "description": "What to pick it for.",
+      "type": "string", "minLength": 20, "maxLength": 200
+    },
+    "avoid": {
+      "description": "Where it is weak, with the reason.",
+      "type": "string", "minLength": 20, "maxLength": 200
+    },
+
+    "sources": {
+      "description": "Where the facts in `origin` (and any elsewhere) come from.",
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "backs"],
+        "properties": {
+          "url": { "type": "string", "pattern": "^https://\\S+$" },
+          "backs": {
+            "description": "The facts this page supports, in a few words.",
+            "type": "string", "minLength": 3, "maxLength": 120
+          }
+        }
+      }
+    },
+
+    "written": {
+      "description": "The label: who wrote the note and what it was grounded on.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "model", "date", "record", "rendered", "checked"],
+      "properties": {
+        "by": { "const": "model" },
+        "model": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "family.schema.json#/$defs/date" },
+        "record": {
+          "description": "The pin of the record the writer read: `google-fonts-repo.commit` of sources.toml, seven characters or more.",
+          "type": "string", "pattern": "^google/fonts@[0-9a-f]{7,40}$"
+        },
+        "rendered": {
+          "description": "Record ids of the families the writer rendered side by side and looked at, this one included.",
+          "type": "array", "minItems": 2, "uniqueItems": true,
+          "items": { "$ref": "family.schema.json#/$defs/id" }
+        },
+        "checked": {
+          "description": "unchecked: as written. sources-checked: every source was opened again and backs its facts. human-reviewed: a person read the note against the font.",
+          "enum": ["unchecked", "sources-checked", "human-reviewed"]
+        }
+      }
+    }
+  }
+}

@@ -8,10 +8,19 @@ name = "Archivo"
 [class]
 status = "derived"
 primary = "grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "grotesque", detail = "/Sans/Grotesque", score = 70 },
   { source = "measured", says = "grotesque", detail = "contrast 0.8, stress -1°", verdict = "supports" },
+]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: a double-storey g, squarish curves (the o fills 0.85 of its box), tight apertures (c 0.25). Its foundry models it on late-19th-century American grotesques."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivo/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

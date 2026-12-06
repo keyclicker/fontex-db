@@ -1,0 +1,53 @@
+#:schema ../schema/note.schema.json
+id = "pt-sans"
+
+summary = """
+ParaType's public sans for the languages of Russia: narrow and humanist,
+with a full Cyrillic"""
+
+origin = """
+Released by ParaType in 2009 for the Public Types of the Russian
+Federation project, funded by the state press agency and timed to 300
+years of Peter the Great's civil type. Designed by Alexandra Korolkova,
+Olga Umpeleva and Vladimir Yefimov to cover every title language of
+Russia."""
+
+look = """
+Narrow (average width 0.48) with an open c (aperture 0.64),
+double-storey a, single-storey g, round dots, a tailed l, a Q whose long
+tail sweeps under the bowl, ascenders level with the caps. x-height
+0.50, caps 0.70, stem 0.083. Tabular lining figures."""
+
+versus = """
+Source Sans 3 is as narrow (0.48) with shorter caps (0.66), a
+double-storey g and eight weights against two. Ubuntu is wider (0.51)
+and heavier (0.097). PT Sans Caption is the wider, heavier cut for small
+sizes (width 0.56, x-height 0.525); PT Sans Narrow is the condensed one
+(0.39)."""
+compares = ["source-sans-3", "ubuntu", "pt-sans-caption", "pt-sans-narrow"]
+
+use = """
+Text in Russian and the other Cyrillic-script languages of Russia, and
+Latin beside it."""
+avoid = """
+Typography that needs a range of weights: Google serves regular and bold
+only, with italics. No Greek."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ptsans/DESCRIPTION.en_us.html"
+backs = "ParaType, 2009, the project, its funding, the designers"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/PT_Fonts"
+backs = "the commission, caption and condensed styles"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "pt-sans", "source-sans-3", "ubuntu", "pt-sans-caption", "pt-sans-narrow",
+  "nunito", "rubik", "ubuntu-sans", "barlow",
+]
+checked = "sources-checked"

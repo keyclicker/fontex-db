@@ -1,0 +1,52 @@
+#:schema ../schema/note.schema.json
+id = "jost"
+
+summary = """
+Owen Earl's tribute to Futura: a circular o, a low x-height, tall
+ascenders and a narrow set"""
+
+origin = """
+Made by Owen Earl of indestructible type* as a tribute to Paul Renner's
+Futura of 1927; its page credits Heinrich Jost with helping to realise
+that design. It keeps Futura's attitude, not its exact shapes: a larger
+x-height, more balanced capitals. Variable since 2020, with Mirko
+Velimirovic."""
+
+look = """
+An o as wide as it is high (0.99), monoline (contrast 0.93), geometric
+cap widths (E/O 0.70), a splayed M. x-height 0.46 with ascenders well
+above the caps (1.11). Narrow for a geometric: average width 0.47.
+Double-storey a, single-storey g, round dots."""
+
+versus = """
+Outfit has a similar low x-height (0.48) but a single-storey a and
+ascenders level with the caps. Montserrat and Poppins are wider (0.57
+and 0.56 against 0.47) with higher x-heights (0.53 and 0.55): they are
+drawn large for screens, where Jost keeps Futura's small lowercase."""
+compares = ["outfit", "montserrat", "poppins"]
+
+use = """
+Headlines, titles and posters that want the Futura look; nine weights
+with italics, Cyrillic."""
+avoid = """
+Small interface text: the lowercase is small on the body (x-height
+0.46). No Greek."""
+
+[[sources]]
+url = "https://indestructibletype.com/Jost.html"
+backs = "designer's account: Futura, Renner, Heinrich Jost, the departures"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/jost/DESCRIPTION.en_us.html"
+backs = "Owen Earl, variable in 2020 with Velimirovic"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "jost", "outfit", "montserrat", "poppins", "raleway", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"

@@ -1,0 +1,47 @@
+#:schema ../schema/note.schema.json
+id = "rubik"
+
+summary = """
+A sturdy sans with softly rounded corners, made for Chrome's Cube Lab;
+Hebrew, Arabic and Cyrillic included"""
+
+origin = """
+Designed by Philipp Hubert and Sebastian Fischer for Google's Chrome
+Cube Lab project. Meir Sadan redrew the Hebrew in 2015 and Alexei
+Vanyashin the Cyrillic in 2016."""
+
+look = """
+Corners and stroke ends slightly rounded on a compact skeleton: a closed
+c (aperture 0.31), near-uniform cap widths (E/O 0.90), a G with a spur,
+an fl ligature. Heavy at regular (stem 0.098); x-height 0.52.
+Proportional lining figures; tabular figures and a slashed zero are
+options."""
+
+versus = """
+Archivo is the sharp-cornered counterpart: similar weight (0.095) and
+closed apertures, with a double-storey g. Ubuntu is as heavy but
+humanist, with a c open to 0.65 and a tailed l. IBM Plex Sans is lighter
+(0.084) with a double-storey g and a serifed I."""
+compares = ["archivo", "ubuntu", "ibm-plex-sans"]
+
+use = """
+Headings, buttons and short text; weights 300 to 900 with italics; one
+design across Latin, Cyrillic, Hebrew and Arabic."""
+avoid = """
+Light typography: no weight below 300, and the regular is dark. No
+Greek."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/rubik/DESCRIPTION.en_us.html"
+backs = "designers, Chrome Cube Lab, Hebrew and Cyrillic revisions"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "rubik", "archivo", "ubuntu", "ibm-plex-sans", "pt-sans", "work-sans",
+  "barlow",
+]
+checked = "sources-checked"

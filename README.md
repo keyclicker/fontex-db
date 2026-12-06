@@ -2,7 +2,8 @@
 
 An open database of font families: facts with their sources, a formal
 classification, identifiers to recognise a family wherever its files
-come from, popularity a person can read, and groups of look-alikes.
+come from, popularity a person can read, groups of look-alikes, and
+short notes that tell a family from its neighbours.
 It is the data behind [Fontex](https://github.com/keyclicker/fontex)
 and is usable on its own.
 
@@ -68,18 +69,49 @@ Every field, its source and the rules: [docs/schema.md](docs/schema.md).
 How classes are decided, and how sure they are:
 [docs/classification.md](docs/classification.md).
 
+## A note
+
+`notes/cormorant-garamond.toml`, shortened. Notes are written by a
+model, labelled so, and exist for the 50 most viewed families so far:
+
+```toml
+summary = """
+Christian Thalmann's display Garamond: a very small x-height, hairline
+contrast, long tails"""
+
+versus = """
+Cormorant has the same measurements and differs in ten basic glyphs (a,
+e, g, A, B, C, G, K, R, 1), most plainly the 1, drawn here like a small
+capital I. … EB Garamond is the text Garamond: larger x-height (0.41),
+heavier (stem 0.080), less contrast (0.33). …"""
+
+avoid = """
+Body text on screen: the lowercase is tiny (x-height 0.39) and the thin
+strokes are hairlines. EB Garamond is the one for that."""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+```
+
+Fields: [docs/schema.md](docs/schema.md#note). How one is written:
+[docs/notes.md](docs/notes.md).
+
 ## Layout
 
 ```text
 families/<id>.toml          one record per family (generated)
+notes/<id>.toml             a note on the family (written, labelled)
 groups/<id>.toml            look-alike groups (generated)
 popularity/google-views.csv Google's 30-day views, one file to refresh
 sources.toml                pins of every source: commit, dates
 dist/index.json             every family, for lists, search and filters
 dist/match.json             PostScript and family names → record ids
+dist/notes.json             the one-line summary of every note
 schema/                     JSON Schemas and the classification vocabulary
 overrides/                  hand-kept groups and reviewed classes
-docs/                       the schema and the classification method
+docs/                       the schema, the classification method, the
+                            note writer's guide
 tools/fontex_db/            the tools (Python)
 ```
 
@@ -102,10 +134,21 @@ const index = await (await fetch(`${BASE}/dist/index.json`)).json();
 //   writing, mood, group, views_30d, … }]
 
 const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
+
+// Notes: summaries for list rows, the full note when a family opens
+const { summaries } = await (await fetch(`${BASE}/dist/notes.json`)).json();
+if (id in summaries)
+  note = await (await fetch(`${BASE}/notes/${id}.toml`)).text();
+// note.summary, .origin, .look, .versus, .use, .avoid: plain text,
+//   a line break is a space (HTML folds it). note.compares: record ids
+//   to link. note.sources: [{ url, backs }]. note.written: the label
+//   to show, "written by <model>, <date>".
 ```
 
-Records are TOML; any TOML parser reads them. `dist/` is small:
-`index.json` 88 KB and `match.json` 74 KB gzipped.
+Records and notes are TOML; any TOML parser reads them. `dist/` is
+small: `index.json` 88 KB and `match.json` 74 KB gzipped. Summaries are
+kept out of the index so it stays that size: `notes.json` is 3 KB for
+50 notes and would be near 90 KB for every family.
 
 **Recognising an installed font** with `dist/match.json` (load it only
 when local fonts are listed):
@@ -127,6 +170,7 @@ The tools need [uv](https://docs.astral.sh/uv/).
 uv run fontex-db all      # every step, then check
 uv run fontex-db --help   # the steps: fetch, measure, records,
                           # popularity, groups, dist, check
+                          # for note writers: brief, render
 ```
 
 Downloads go to `$FONTEX_DB_CACHE`, else `~/.cache/fontex-db`, never to

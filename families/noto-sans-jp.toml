@@ -8,13 +8,20 @@ name = "Noto Sans JP"
 [class]
 status = "derived"
 primary = "humanist-sans"
-confidence = "medium"
+confidence = "model-reviewed"
 scope = "latin-companion"
 evidence = [
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 100 },
   { source = "panose", says = "lineal", detail = "2-11-2-0-0-0-0-0-0-0" },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.81", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag, on the Latin alone: the letters are Source Sans's, enlarged, with open apertures (c 0.60), a double-storey g and a tailed l."
+sources = ["https://en.wikipedia.org/wiki/Source_Han_Sans"]
 
 [purpose]
 intent = "text"

@@ -1,0 +1,50 @@
+#:schema ../schema/note.schema.json
+id = "lato"
+
+summary = """
+Łukasz Dziedzic's humanist sans: roman capital proportions, open
+apertures, visible stroke contrast"""
+
+origin = """
+Started in the summer of 2010 by Warsaw designer Łukasz Dziedzic as part
+of a corporate identity; when the client took another direction he
+released it under an open licence that year. The name is Polish for
+summer. A 2014 update, Lato 2.0, added glyphs."""
+
+look = """
+An open c (aperture 0.57), cap widths after the roman (E/O 0.72),
+double-storey a and g, round dots. Thick-thin contrast of 0.76, where
+Open Sans and Source Sans 3 have 0.80. Compact: average width 0.49,
+x-height 0.51. Tabular lining figures by default."""
+
+versus = """
+Open Sans is wider (0.52 against 0.49) with a higher x-height (0.54
+against 0.51) and a more open c (0.68). Source Sans 3 is narrower still
+(0.48) with shorter caps (0.66 against 0.72) and a tailed l. Noto Sans
+matches Open Sans's proportions with a single-storey g."""
+compares = ["open-sans", "source-sans-3", "noto-sans"]
+
+use = "Body text and interfaces where a compact humanist sans is wanted."
+avoid = """
+Variable-font setups: Google serves five static weights (100, 300, 400,
+700, 900), none at 500 or 600, and Latin subsets only, though the file
+holds Greek and Cyrillic."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/lato/DESCRIPTION.en_us.html"
+backs = "designer, 2010, the corporate commission, the name"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Lato_(typeface)"
+backs = "2010 release, Lato 2.0 in 2014"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "lato", "open-sans", "source-sans-3", "noto-sans", "roboto", "inter",
+  "arimo",
+]
+checked = "sources-checked"

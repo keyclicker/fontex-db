@@ -1,0 +1,46 @@
+#:schema ../schema/note.schema.json
+id = "quicksand"
+
+summary = """
+A light rounded geometric: circular bowls, a single-storey a, a u-shaped
+y, every stroke end rounded"""
+
+origin = """
+Begun by Andrew Paglinawan in 2008 from geometric shapes, as a display
+face. Thomas Jockin revised it thoroughly with him in 2016, and Mirko
+Velimirovic made it variable in 2019."""
+
+look = """
+Rounded stroke ends on a light, monoline stroke (stem 0.063, contrast
+0.93). Single-storey a and g, a y built like a u with a tail, a Q whose
+tail curls under the bowl, an open c (aperture 0.62). x-height 0.52,
+average width 0.52."""
+
+versus = """
+Nunito is heavier (stem 0.082) and nearer a text face: a double-storey
+a, a tailed l, a lower x-height (0.49), italics. Poppins and Outfit
+share the single-storey a but cut their stroke ends square and have much
+heavier regulars (0.091 and 0.094)."""
+compares = ["nunito", "poppins", "outfit"]
+
+use = """
+Large, short text: headings, logos, packaging; weights 300 to 700,
+Vietnamese."""
+avoid = """
+Body text (a thin regular; a and o look alike), italics (none), weights
+above 700, Greek or Cyrillic."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/quicksand/DESCRIPTION.en_us.html"
+backs = "designer, 2008, the 2016 revision, variable in 2019"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "quicksand", "nunito", "poppins", "outfit", "rubik", "ubuntu",
+  "montserrat",
+]
+checked = "sources-checked"

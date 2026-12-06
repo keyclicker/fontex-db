@@ -19,7 +19,9 @@
         "primary": { "$ref": "#/$defs/term" },
         "secondary": { "$ref": "#/$defs/term" },
         "sub": { "$ref": "#/$defs/term" },
-        "confidence": { "enum": ["high", "medium", "reviewed"] },
+        "confidence": {
+          "enum": ["high", "medium", "reviewed", "model-reviewed"]
+        },
         "reason": {
           "enum": ["no-evidence", "weak-evidence", "google-tie",
                    "google-spread", "measurement-disagrees",
@@ -236,24 +238,6 @@
         "tags_by_script": { "$ref": "#/$defs/keyedScores" },
         "quant": { "$ref": "#/$defs/keyedScores" }
       }
-    },
-
-    "note": {
-      "description": "Reserved for a model-written note; always labelled.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["text", "written_by", "model", "date", "inputs",
-                   "checked"],
-      "properties": {
-        "text": { "type": "string", "minLength": 1 },
-        "written_by": { "const": "model" },
-        "model": { "type": "string", "minLength": 1 },
-        "date": { "$ref": "#/$defs/date" },
-        "inputs": { "$ref": "#/$defs/strings", "minItems": 1 },
-        "checked": {
-          "enum": ["unchecked", "claims-verified", "human-reviewed"]
-        }
-      }
     }
   },
 
@@ -276,11 +260,13 @@
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["by", "date"],
+      "required": ["reviewer", "by", "date"],
       "properties": {
-        "by": { "type": "string" },
+        "reviewer": { "enum": ["person", "model"] },
+        "by": { "type": "string", "minLength": 1 },
         "date": { "$ref": "#/$defs/date" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/url" } }
       }
     }
   }

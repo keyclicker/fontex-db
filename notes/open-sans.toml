@@ -1,0 +1,49 @@
+#:schema ../schema/note.schema.json
+id = "open-sans"
+
+summary = """
+Steve Matteson's humanist sans for Google: wide-open apertures, roman
+capital widths, a double-storey g"""
+
+origin = """
+Designed by Steve Matteson of Ascender on commission from Google and
+released in 2011. It reworks his Droid Sans, the first Android interface
+face, with wider letters and added italics. A 2021 update made it
+variable and added Hebrew."""
+
+look = """
+A very open c (aperture 0.68), cap widths after the roman (E/O 0.71),
+double-storey a and g, round dots. x-height 0.54, average width 0.52.
+Tabular lining figures by default; old-style figures and a slashed zero
+are in the font."""
+
+versus = """
+Noto Sans has the same heights and near-identical proportions: tell them
+apart by the g (single-storey in Noto Sans) and the capital I (serifed
+in Noto Sans). Roboto is narrower and closed (c 0.33). Lato is narrower
+(0.49 against 0.52) with a lower x-height (0.51) and more thick-thin
+contrast."""
+compares = ["noto-sans", "roboto", "lato"]
+
+use = """
+Body text and interfaces in Latin, Greek, Cyrillic or Hebrew; weights
+300 to 800 and a width axis down to 75."""
+avoid = """
+Tight columns: at 0.52 average width it sets wider than Roboto or Lato.
+No weights below 300."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Open_Sans"
+backs = "commission, 2011 release, Droid Sans basis, 2021 update"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/opensans/DESCRIPTION.en_us.html"
+backs = "designer and foundry, humanist design"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["open-sans", "noto-sans", "roboto", "lato", "inter", "arimo"]
+checked = "sources-checked"

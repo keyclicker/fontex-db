@@ -8,7 +8,7 @@ name = "Google Sans"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 scope = "latin-companion"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 85 },
@@ -16,6 +16,13 @@ evidence = [
   { source = "measured", says = "geometric", detail = "contrast 0.91", verdict = "supports" },
   { source = "measured", says = "grotesque", detail = "contrast 0.91", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag, on the Latin alone: a near-circular o (0.97 wide per high), geometric cap widths (E/O 0.66), terminals cut at an angle. Its makers call it geometric."
+sources = ["https://github.com/googlefonts/googlesans"]
 
 [purpose]
 intent = "text"

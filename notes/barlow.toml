@@ -1,0 +1,51 @@
+#:schema ../schema/note.schema.json
+id = "barlow"
+
+summary = """
+Jeremy Tribby's grotesk after California's plates and highway signs:
+narrow, light and straight-sided"""
+
+origin = """
+Designed by Jeremy Tribby of San Francisco after the lettering of
+California's car plates, highway signs, buses and trains, and named for
+John Perry Barlow, co-founder of the Electronic Frontier Foundation.
+Semi Condensed and Condensed families go with it."""
+
+look = """
+Straight-sided rounds (o 0.80 wide per high) and uniform cap widths (E/O
+0.97), as on signage. Light at regular (stem 0.071); average width 0.49,
+x-height 0.51. Double-storey a, single-storey g, round dots, a Q with a
+straight vertical tail, ascenders level with the caps."""
+
+versus = """
+IBM Plex Sans is heavier (0.084) and wider (0.51), with a double-storey
+g and a serifed I. Archivo is heavier still (0.095), with squarish,
+tight forms. Work Sans is much wider (0.55). PT Sans has a similar width
+(0.48) on humanist forms: its c opens to 0.64 against 0.35."""
+compares = ["ibm-plex-sans", "archivo", "work-sans", "pt-sans"]
+
+use = """
+Interfaces, dashboards, wayfinding and data labels; nine weights with
+italics, and two narrower sibling families."""
+avoid = """
+Greek or Cyrillic (Latin only, 525 characters) and variable-font setups
+(static files)."""
+
+[[sources]]
+url = "https://github.com/jpt/barlow"
+backs = "designer, the California models, the name"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/barlow/DESCRIPTION.en_us.html"
+backs = "the Semi Condensed and Condensed families"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "barlow", "ibm-plex-sans", "archivo", "work-sans", "pt-sans", "rubik",
+  "ubuntu", "space-grotesk", "bricolage-grotesque",
+]
+checked = "sources-checked"

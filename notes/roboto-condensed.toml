@@ -1,0 +1,49 @@
+#:schema ../schema/note.schema.json
+id = "roboto-condensed"
+
+summary = """
+Roboto at a narrower width: the same heights and shapes on about 12%
+less line length"""
+
+origin = """
+The condensed cut of Christian Robertson's Roboto, published as a family
+of its own and made variable in 2023. Roboto's own width axis, added in
+2020, reaches the same width, so the two overlap."""
+
+look = """
+Roboto's skeleton with the rounds pressed into straight-sided ovals: o
+0.75 wide per high against 0.88. The same x-height (0.53) and cap height
+(0.71), closed c (0.33), round dots, single-storey g. Average width 0.44
+against 0.50. Tabular lining figures."""
+
+versus = """
+Roboto is the same design at full width. Oswald is narrower again (0.40)
+and much heavier and taller (x-height 0.58, caps 0.81) with a
+double-storey g: a headline face. Bebas Neue is capitals only."""
+compares = ["roboto", "oswald", "bebas-neue"]
+
+use = """
+Tables, captions, navigation and other places where Roboto runs out of
+room; nine weights with italics, Greek and Cyrillic."""
+avoid = """
+Running text, which the full-width Roboto is drawn for. Where Roboto is
+already loaded, its width axis gives the same result."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/robotocondensed/DESCRIPTION.en_us.html"
+backs = "condensed companion of Roboto, variable in 2023"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/roboto/DESCRIPTION.en_us.html"
+backs = "Roboto's width axis since 2020, matching this family"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "roboto-condensed", "roboto", "oswald", "bebas-neue", "smooch-sans",
+  "share-tech", "saira", "roboto-mono", "roboto-slab",
+]
+checked = "sources-checked"

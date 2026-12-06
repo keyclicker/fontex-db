@@ -1,0 +1,45 @@
+#:schema ../schema/note.schema.json
+id = "bebas-neue"
+
+summary = """
+Ryoichi Tsunekawa's all-capitals condensed sans: one weight,
+straight-sided rounds, a tight set"""
+
+origin = """
+Designed by Ryoichi Tsunekawa of Dharma Type. Bebas, a free face he made
+in 2005 as type-design practice, was redrawn as Bebas Neue and first
+released in 2010, with the proportions of the original."""
+
+look = """
+Capitals only: the lowercase keys give the same capitals. Caps 0.70 high
+on an average width of 0.39; the O is a straight-sided oval, 0.46 wide
+per high. A heavy stem (0.110) with strokes thinning at the joins
+(contrast 0.52). An E-shaped ampersand, a G with a spur. Tabular lining
+figures."""
+
+versus = """
+Oswald covers the same narrow, heavy ground with a lowercase and six
+weights. Roboto Condensed is a text face: lighter (stem 0.090), wider
+(0.44), with italics. Smooch Sans is narrower (0.35) and far thinner at
+regular, in nine weights."""
+compares = ["oswald", "roboto-condensed", "smooch-sans"]
+
+use = "Headlines, titles, packaging and captions set in capitals."
+avoid = """
+Anything needing lowercase, a second weight or italics. Latin only (461
+characters)."""
+
+[[sources]]
+url = "https://github.com/dharmatype/Bebas-Neue"
+backs = "designer, Bebas of 2005, Bebas Neue of 2010"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "bebas-neue", "oswald", "roboto-condensed", "smooch-sans", "share-tech",
+  "saira", "archivo-black", "black-ops-one",
+]
+checked = "sources-checked"

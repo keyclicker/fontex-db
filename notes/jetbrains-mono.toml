@@ -1,0 +1,52 @@
+#:schema ../schema/note.schema.json
+id = "jetbrains-mono"
+
+summary = """
+JetBrains's coding monospace: tall lowercase, squared ovals, programming
+ligatures on by default"""
+
+origin = """
+Designed by Philipp Nurullin and Konstantin Bulenkov at JetBrains as the
+default editor font of its IDEs. Its makers raised the lowercase while
+keeping standard widths, squared the ovals to steady the eye down a
+column, and set the italic at 9°."""
+
+look = """
+x-height 0.55 and caps 0.73 on a 0.60 advance. The o is a rounded
+rectangle: 0.77 wide per high, filling 0.87 of its box. A closed c
+(0.34), single-storey g, round dots, a tailed l, a dotted zero,
+ascenders level with the caps. Stem 0.090."""
+
+versus = """
+Roboto Mono is smaller on the body (x-height 0.53) with a rounder o and
+a slashed zero. Source Code Pro is smaller still (0.49) and more open (c
+0.54), with a double-storey g. IBM Plex Mono has a double-storey g and
+slab serifs on i and r."""
+compares = ["roboto-mono", "source-code-pro", "ibm-plex-mono"]
+
+use = """
+Code editors and terminals; eight weights (100 to 800) with italics,
+Greek and Cyrillic."""
+avoid = """
+Text where ligatures would mislead, such as teaching material, unless
+contextual alternates are turned off."""
+
+[[sources]]
+url = "https://www.jetbrains.com/lp/mono/"
+backs = """
+editor default, raised lowercase, squared ovals, 9° italic, ligatures"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/jetbrainsmono/DESCRIPTION.en_us.html"
+backs = "designers"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "jetbrains-mono", "roboto-mono", "source-code-pro", "ibm-plex-mono",
+  "space-mono",
+]
+checked = "sources-checked"

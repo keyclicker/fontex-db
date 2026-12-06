@@ -1,0 +1,46 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans-kr"
+
+summary = """
+Google's Korean sans, the Korean cut of Source Han Sans: 11,739 Hangul
+syllables, Latin from Source Sans"""
+
+origin = """
+The Korean member of the Noto Sans CJK family, developed by Adobe and
+Google and published by Adobe as Source Han Sans. Sandoll Communications
+drew the Korean glyphs on Ryoko Nishizuka's underlying design. The Latin
+comes from Source Sans."""
+
+look = """
+Hangul of even stroke weight in nine weights, with 8,997 Han characters
+for Hanja. The Latin is Source Sans enlarged: x-height 0.54, a
+double-storey g, a tailed l, an open c (aperture 0.60). No italics."""
+
+versus = """
+Noto Sans JP and Noto Sans TC have the identical Latin; they differ in
+Han shapes and in coverage (Noto Sans JP holds 208 Hangul characters
+against 11,739 here). Source Sans 3 is the same Latin at a smaller
+scale, with italics."""
+compares = ["noto-sans-jp", "noto-sans-tc", "source-sans-3"]
+
+use = "Korean text with embedded Latin; nine weights on a variable axis."
+avoid = """
+Latin-only pages (no italics, 23,174 characters to serve) and Japanese
+or Chinese text, which need their own regional family."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+backs = """
+Adobe and Google, Sandoll, Nishizuka, Latin from Source Sans, regional
+shapes"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans-kr", "noto-sans-jp", "noto-sans-tc", "source-sans-3",
+  "noto-sans", "open-sans",
+]
+checked = "sources-checked"

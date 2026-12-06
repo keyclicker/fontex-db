@@ -8,11 +8,17 @@ name = "Rubik"
 [class]
 status = "derived"
 primary = "neo-grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 100 },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.79, stress 0°", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: closed apertures (c 0.31), near-uniform cap widths (E/O 0.90), level terminals. The rounded corners are a finish, not a class."
 
 [purpose]
 intent = "text"

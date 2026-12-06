@@ -2,12 +2,16 @@
 
 Checks, all from the repository alone (no cache, no network):
 
-- every record and group against its JSON Schema;
+- every record, group and note against its JSON Schema;
 - ids match file names and are unique, Google names are unique;
 - every vocabulary term is in `schema/vocabulary.toml`, and a sub-style
   belongs to its class;
 - group members exist and belong to one group only;
 - popularity rows name existing records, once each;
+- a note belongs to a record, names the families it compares with and
+  rendered them, repeats no source, and keeps to the layout
+  (`notes.problems`);
+- a reviewed class says who reviewed it: a person or a model;
 - `dist/` and the vocabulary tables of docs/schema.md are what
   `fontex-db dist` would write now.
 """
@@ -20,9 +24,10 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from . import dist, docs
+from . import dist, docs, notes
+from . import records as records_step
 from .classify import vocabulary
-from .paths import FAMILIES, GROUPS, POPULARITY, ROOT, SCHEMA
+from .paths import FAMILIES, GROUPS, NOTES, POPULARITY, ROOT, SCHEMA
 
 
 class Problems:
@@ -46,6 +51,7 @@ def run() -> list[str]:
     _check_records(records, problems)
     _check_groups(groups, records, problems)
     _check_popularity(records, problems)
+    _check_notes(validators["note"], records, problems)
     if not problems.items:
         _check_dist(problems)
 
@@ -56,7 +62,7 @@ def _validators() -> dict[str, Draft202012Validator]:
     """A validator per schema, resolving references between them."""
     schemas = {
         name: json.loads((SCHEMA / f"{name}.schema.json").read_text())
-        for name in ("family", "group")
+        for name in ("family", "group", "note")
     }
     registry = Registry().with_resources(
         (s["$id"], Resource.from_contents(s)) for s in schemas.values()
@@ -88,6 +94,32 @@ def _load(directory: Path, validator, problems) -> dict[str, tuple]:
     return out
 
 
+def _check_notes(validator, records: dict, problems: Problems) -> None:
+    """Every note: its schema on the folded text, then `notes.problems`."""
+    by_id = {record_id: record for record_id, (_p, record) in records.items()}
+
+    for path in sorted(NOTES.glob("*.toml")):
+        text = path.read_text()
+        try:
+            note = tomllib.loads(text)
+        except tomllib.TOMLDecodeError as error:
+            problems.add(path, f"not valid TOML: {error}")
+            continue
+
+        if note.get("id") != path.stem:
+            problems.add(path, f"id {note.get('id')!r} is not the file name")
+
+        errors = list(validator.iter_errors(notes.folded(note)))
+        for error in errors:
+            where = "/".join(map(str, error.absolute_path)) or "(top)"
+            problems.add(path, f"{where}: {error.message}")
+
+        # The other rules read fields the schema has just refused
+        if not errors:
+            for message in notes.problems(note, text, by_id):
+                problems.add(path, message)
+
+
 def _check_records(records: dict, problems: Problems) -> None:
     vocab = vocabulary()
     moods = set(vocab.moods)
@@ -103,6 +135,15 @@ def _check_records(records: dict, problems: Problems) -> None:
             google_names[google] = record_id
 
         cls = record.get("class", {})
+        # A reviewed confidence and its reviewer come as a pair
+        stated = cls.get("confidence")
+        expected = records_step.REVIEWED.get(
+            cls.get("reviewed", {}).get("reviewer"))
+        if stated != expected and (
+                expected or stated in records_step.REVIEWED.values()):
+            problems.add(path, f"confidence {stated!r} does not match "
+                               "who reviewed the class")
+
         named = [cls[k] for k in ("primary", "secondary") if k in cls]
         named += cls.get("candidates", [])
         named += [e["says"] for e in cls.get("evidence", [])

@@ -1,0 +1,53 @@
+#:schema ../schema/note.schema.json
+id = "ibm-plex-sans"
+
+summary = """
+IBM's corporate sans, after Franklin Gothic: a double-storey g, a
+serifed I, angled terminals"""
+
+origin = """
+Designed by Mike Abbink at IBM with the Dutch foundry Bold Monday, and
+adopted in 2017 as IBM's corporate typeface in place of Helvetica. The
+sans takes its cues from Franklin Gothic: angled terminals, a
+double-storey g, a base on the 1."""
+
+look = """
+Double-storey a and g, a capital I with serifs, an l with a tail and a 1
+with a flat base, so I, l and 1 never collide. An oval o (0.87 wide per
+high), c aperture 0.46, round dots. x-height 0.52, caps 0.70, average
+width 0.51, stem 0.084. Tabular lining figures; a slashed zero is an
+option."""
+
+versus = """
+IBM calls it a grotesque; the font's own embedded class says
+neo-grotesque, which is its class here. Archivo is heavier (0.095) and
+tighter (c 0.25). Work Sans is wider (0.55) and looser. Barlow is
+lighter (0.071) and narrower, with a single-storey g and a plain I."""
+compares = ["archivo", "work-sans", "barlow"]
+
+use = """
+Interfaces, documentation and technical text, with matching Mono, Serif
+and Condensed families; seven weights with italics, Greek and Cyrillic."""
+avoid = """
+Heavy display work: nothing above 700. It is IBM's brand face and
+carries that association."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/IBM_Plex"
+backs = """
+Abbink, Bold Monday, 2017, Helvetica replaced, Franklin Gothic features"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ibmplexsans/DESCRIPTION.en_us.html"
+backs = "IBM's own description as a grotesque"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "ibm-plex-sans", "archivo", "work-sans", "barlow", "rubik", "ubuntu",
+  "space-grotesk", "bricolage-grotesque",
+]
+checked = "sources-checked"

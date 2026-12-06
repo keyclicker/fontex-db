@@ -8,13 +8,22 @@ name = "Kanit"
 [class]
 status = "derived"
 primary = "humanist-sans"
-confidence = "medium"
+confidence = "model-reviewed"
 scope = "latin-companion"
 evidence = [
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 80 },
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 10 },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.84", verdict = "supports" },
   { source = "measured", says = "geometric", detail = "contrast 0.84", verdict = "supports" },
+]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag, on the Latin alone: open apertures (c 0.61) on squarish curves. Its foundry describes a humanist skeleton with capsule-shaped curves, which the superellipse trait carries."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/kanit/DESCRIPTION.en_us.html",
 ]
 
 [traits]

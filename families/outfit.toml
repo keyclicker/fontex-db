@@ -8,11 +8,17 @@ name = "Outfit"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "measured", says = "geometric", detail = "contrast 0.94", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: an o as wide as it is high (1.01), a single-storey a, monoline strokes (contrast 0.94)."
 
 [purpose]
 intent = "text"

@@ -1,0 +1,53 @@
+#:schema ../schema/note.schema.json
+id = "bricolage-grotesque"
+
+summary = """
+Mathieu Triay's variable grotesque mixing Antique Olive with Stephenson
+Blake's Grotesques, with ink traps"""
+
+origin = """
+Designed by Mathieu Triay, starting as a fork of Mayenne Sans by Jérémy
+Landes. He pushed it towards French and British models: Antique Olive in
+the regular widths, Stephenson Blake's Grotesque series in the
+compressed ones. Smaller optical sizes are plainer, with exaggerated ink
+traps."""
+
+look = """
+Three axes: weight (200 to 800), width (75 to 100), optical size (12 to
+96). Its default is the 96 display cut: tightly spaced, with a closed c
+(aperture 0.24). Double-storey a and g, round dots, a Q whose tail is a
+bar under the bowl, a y with a curled hook. Short caps (0.66) over an
+x-height of 0.52; stem 0.092."""
+
+versus = """
+Space Grotesk is wider (0.56 against 0.48) and geometric, with a
+single-storey g. Work Sans looks to the same British grotesques but
+stays even and loose (width 0.55, c 0.40). Archivo has a similar weight
+and width (0.095, 0.50) and a plain Q, without optical sizes."""
+compares = ["space-grotesk", "work-sans", "archivo"]
+
+use = """
+Display and editorial headings; near optical sizes 12 to 14, short text."""
+avoid = """
+Italics (none), Greek or Cyrillic (Latin only, 527 characters). Where
+optical sizing is off, small text gets the tight 96 cut."""
+
+[[sources]]
+url = "https://ateliertriay.github.io/bricolage/"
+backs = """
+designer, Mayenne Sans, Antique Olive, the Stephenson Blake Grotesques"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/bricolagegrotesque/DESCRIPTION.en_us.html"
+backs = "which widths follow which model, ink traps at small optical sizes"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "bricolage-grotesque", "space-grotesk", "work-sans", "archivo",
+  "ibm-plex-sans", "barlow", "kanit",
+]
+checked = "sources-checked"

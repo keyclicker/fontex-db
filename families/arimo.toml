@@ -6,10 +6,20 @@ id = "arimo"
 name = "Arimo"
 
 [class]
-status = "open"
-reason = "no-evidence"
+status = "derived"
+primary = "neo-grotesque"
+confidence = "model-reviewed"
 evidence = [
   { source = "panose", says = "lineal", detail = "2-11-6-4-2-2-2-2-2-4" },
+]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Open for want of a Google tag. Drawn to Arial's widths: square dots, c aperture 0.40, near-uniform cap widths (E/O 0.86), terminals cut level. Arial is the vocabulary's own neo-grotesque example."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/arimo/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

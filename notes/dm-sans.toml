@@ -1,0 +1,51 @@
+#:schema ../schema/note.schema.json
+id = "dm-sans"
+
+summary = """
+Colophon's low-contrast geometric, reworked from Poppins for small text:
+double-storey a and g, optical sizes"""
+
+origin = """
+Commissioned from Colophon Foundry by DeepMind, with creative direction
+from MultiAdaptor, and derived from the Latin of Indian Type Foundry's
+Poppins. A 2023 update extended the weights to 100 through 1000 and
+added an optical-size axis."""
+
+look = """
+Round bowls on a monoline stroke (contrast 0.84), round dots, and both a
+and g double-storey. The o is 0.90 wide per high, the c closed (aperture
+0.36). x-height 0.53, average width 0.53, stem 0.084. An optical-size
+axis from 9 to 40."""
+
+versus = """
+Poppins, its source, is wider (0.56) and heavier (stem 0.091) with
+single-storey a and g and a higher x-height (0.55). Figtree is narrower
+(0.51) with a single-storey g and a curved t and y. Plus Jakarta Sans
+has taller caps (0.745 against 0.70) and square dots."""
+compares = ["poppins", "figtree", "plus-jakarta-sans"]
+
+use = """
+Interface and small text that wants a geometric look; ten weights with
+italics."""
+avoid = """
+Anything beyond Western and Central European Latin: 403 characters, no
+Greek, Cyrillic or Vietnamese."""
+
+[[sources]]
+url = "https://github.com/googlefonts/dm-fonts"
+backs = "commission, Colophon Foundry, derivation from Poppins"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/dmsans/DESCRIPTION.en_us.html"
+backs = "2023 update: weights and optical size"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "dm-sans", "poppins", "figtree", "plus-jakarta-sans", "manrope", "mulish",
+  "nunito-sans", "parkinsans",
+]
+checked = "sources-checked"

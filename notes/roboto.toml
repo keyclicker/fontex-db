@@ -1,0 +1,46 @@
+#:schema ../schema/note.schema.json
+id = "roboto"
+
+summary = """
+Google's Android system sans: a neo-grotesque with closed apertures and
+letters left at their natural widths"""
+
+origin = """
+Drawn in-house at Google by Christian Robertson as Android's system
+face, first shipped in 2011 with Android Ice Cream Sandwich. Redrawn in
+2014 for Android 5.0: slightly wider and rounder, with round dots in
+place of square ones."""
+
+look = """
+Straight-sided o (0.88 wide per high), a closed c (aperture 0.33), cap
+widths evened out (E/O 0.83). Double-storey a, single-storey g, round
+dots, a straight-legged R, a t cut at a slant. x-height 0.53. Tabular
+lining figures by default; small caps and old-style figures are in the
+font."""
+
+versus = """
+Inter is larger on the body (x-height 0.55 against 0.53) and wider
+(average width 0.54 against 0.50), with a more open c (0.41). Arimo
+keeps Arial's square dots and has more thick-thin contrast (0.69 against
+Roboto's 0.82). Open Sans is the humanist alternative: its c opens to
+0.68 and its g is double-storey."""
+compares = ["inter", "arimo", "open-sans"]
+
+use = """
+Interfaces and dense text where Android or Material Design is the
+reference; nine weights, a width axis down to 75, Greek and Cyrillic."""
+avoid = """
+Settings where I, l and 1 must be told apart: capital I and lowercase l
+are near-identical bars."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Roboto"
+backs = "designer, 2011 Android release, 2014 redesign"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["roboto", "inter", "arimo", "open-sans", "noto-sans", "lato"]
+checked = "sources-checked"

@@ -1,0 +1,50 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans"
+
+summary = """
+The Latin, Greek and Cyrillic core of Google's Noto project: Open Sans's
+proportions with far wider coverage"""
+
+origin = """
+Part of Noto, the collection Google commissioned to cover every script
+in Unicode; the name comes from 'no tofu', after the empty boxes shown
+for missing characters. Noto Sans is Steve Matteson's design, based on
+his Droid Sans and Open Sans."""
+
+look = """
+Open Sans's heights exactly (x-height 0.54, caps 0.71) and nearly its
+width (0.53). An open c (aperture 0.65), roman cap widths (E/O 0.71), a
+double-storey a. Its own details: a single-storey g and serifs on the
+capital I. 3,094 characters; small caps, old-style figures and a width
+axis down to 62.5."""
+
+versus = """
+Open Sans has a double-storey g and a plain capital I, and fewer
+characters (1,010) but Hebrew. Roboto is narrower with a closed c
+(0.33). Lato is narrower (0.49) with a lower x-height (0.51). The Noto
+Sans families for other scripts, such as Noto Sans JP, use other Latin
+letters: theirs come from Source Sans."""
+compares = ["open-sans", "roboto", "lato", "noto-sans-jp"]
+
+use = """
+Multilingual text: extended Latin, polytonic Greek, Cyrillic and
+Devanagari in one family, matched in weight to the other Noto families."""
+avoid = """
+Projects wanting a voice of their own: beside Open Sans, the differences
+a reader sees are a g and an I."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Noto_fonts"
+backs = """
+the Noto project, the name, Matteson, basis in Droid Sans and Open Sans"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans", "open-sans", "roboto", "lato", "noto-sans-jp", "inter",
+  "arimo", "source-sans-3",
+]
+checked = "sources-checked"

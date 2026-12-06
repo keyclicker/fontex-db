@@ -8,11 +8,18 @@ name = "Jost"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "measured", says = "geometric", detail = "contrast 0.93", verdict = "supports" },
 ]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: an o as wide as it is high (0.99), a low x-height (0.46), monoline strokes (0.93). Its designer made it as a tribute to Futura."
+sources = ["https://indestructibletype.com/Jost.html"]
 
 [traits]
 rounded = { source = "google-tag", score = 80 }

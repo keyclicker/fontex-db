@@ -1,0 +1,53 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans-tc"
+
+summary = """
+Google's Traditional Chinese sans for Taiwan, the TC cut of Source Han
+Sans, with 18,099 Han characters"""
+
+origin = """
+The Traditional Chinese member of Noto Sans CJK, developed by Adobe and
+Google and published by Adobe as Source Han Sans. Ryoko Nishizuka drew
+the underlying design; Changzhou SinoType and Arphic drew the Chinese
+glyphs. Google names Taiwan and Macau as its regions."""
+
+look = """
+Han characters of even stroke weight in the forms used in Taiwan, in
+nine weights, with Bopomofo. The Latin is Source Sans enlarged: x-height
+0.54, a double-storey g, a tailed l, an open c (aperture 0.60). No
+italics."""
+
+versus = """
+Noto Sans JP and Noto Sans KR have the identical Latin; their Han glyphs
+follow Japanese and Korean conventions, and they hold fewer of them
+(14,086 and 8,997). Source Sans 3 is the same Latin at a smaller scale,
+with italics."""
+compares = ["noto-sans-jp", "noto-sans-kr", "source-sans-3"]
+
+use = """
+Traditional Chinese text for Taiwan with embedded Latin; nine weights on
+a variable axis."""
+avoid = """
+Simplified Chinese or Hong Kong usage, which other Noto families cover,
+and Latin-only pages: no italics, 20,745 characters to serve."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+backs = """
+Adobe and Google, Nishizuka, the Chinese foundries, Latin from Source
+Sans, regional versions"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/notosanstc/DESCRIPTION.en_us.html"
+backs = "Taiwan and Macau"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans-tc", "noto-sans-jp", "noto-sans-kr", "source-sans-3",
+  "noto-sans", "open-sans",
+]
+checked = "sources-checked"

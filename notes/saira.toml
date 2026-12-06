@@ -1,0 +1,51 @@
+#:schema ../schema/note.schema.json
+id = "saira"
+
+summary = """
+Omnibus-Type's square sans system: rectangular bowls, wide-open
+terminals, weight and width axes"""
+
+origin = """
+The original masters were drawn by Héctor Gatti and completed by the
+Omnibus-Type team. Since 2020 the main family is variable in weight and
+width; Semi Condensed, Condensed and Extra Condensed families stand
+beside it."""
+
+look = """
+Bowls are rounded rectangles: the o fills 0.91 of its box. Terminals
+stop short, leaving the c wide open (aperture 0.72). Double-storey a,
+single-storey g, square dots; g and y end in squared hooks; an E-shaped
+ampersand. x-height 0.51, average width 0.53, stem 0.086."""
+
+versus = """
+Share Tech has the same square bowls on a narrower body (0.44), in one
+weight, with a serifed I. Smooch Sans is far narrower (0.35) and thinner
+(0.051). Kanit is heavier (0.109) and softer-cornered (its o fills
+0.84), with Thai."""
+compares = ["share-tech", "smooch-sans", "kanit"]
+
+use = """
+Sport, gaming and technical branding, dashboards, headings; nine weights
+with italics, widths 50 to 125."""
+avoid = """
+Long reading text (Google files it as a display face); Greek or Cyrillic
+(Latin only, 661 characters)."""
+
+[[sources]]
+url = "https://github.com/Omnibus-Type/Saira"
+backs = "Gatti's masters, the Omnibus-Type team"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/saira/DESCRIPTION.en_us.html"
+backs = "variable in 2020, the condensed families"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "saira", "share-tech", "smooch-sans", "kanit", "oswald", "bebas-neue",
+  "space-grotesk", "prompt",
+]
+checked = "sources-checked"

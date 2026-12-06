@@ -2,7 +2,7 @@
 
 Open database of font families, the data behind Fontex. Overview:
 `README.md`. Fields and rules: `docs/schema.md`. Classification:
-`docs/classification.md`.
+`docs/classification.md`. Writing a note: `docs/notes.md`.
 
 ## Rules
 
@@ -10,13 +10,15 @@ Open database of font families, the data behind Fontex. Overview:
   (Google's descriptions, Wikipedia, font `name` table descriptions,
   licence texts): link it.
 - Every fact carries its source: per field in `docs/schema.md`, pinned
-  in `sources.toml`. A model-written `[note]` says so, with its model,
-  date and inputs.
+  in `sources.toml`; in a note, a URL in its `[[sources]]`.
 - No font files in the repository, ever. Caches and downloads live
   outside it (`$FONTEX_DB_CACHE`).
 - Record ids are stable: never rename or reuse one.
 - An ambiguous match or classification stays open with its candidates:
   never guess to fill a field.
+- What a model wrote or decided says so: a note's `[written]` label, a
+  class review's `reviewer = "model"`. Never enter either as a
+  person's.
 - Data is CC0-1.0 (`LICENSE`), tools are MIT (`LICENSE-tools`).
 
 ## Workflow
@@ -29,10 +31,27 @@ Open database of font families, the data behind Fontex. Overview:
 - Rebuild: `uv run fontex-db all` (or one step: `fetch`, `measure`,
   `records`, `popularity`, `groups`, `dist`). Be polite to sources:
   keep the cache warm, never loop `fetch --force`.
-- A class settled by a person goes in `overrides/classes.toml`; a group
-  the rules miss goes in `overrides/groups.toml`.
+- A class settled by a review goes in `overrides/classes.toml`, with
+  who reviewed it (`reviewer`: `person` or `model`); a group the rules
+  miss goes in `overrides/groups.toml`.
 - A new classification term goes in `schema/vocabulary.toml` with a
   definition and examples the data backs; then `fontex-db dist`
   rewrites the tables in `docs/schema.md`.
 - A change to how a font is measured bumps `measure.VERSION`.
 - Before a PR: `uv run fontex-db check` and `uv run pytest` pass.
+
+## Notes
+
+`notes/<id>.toml` is prose, hand-kept: no tool rewrites it. Follow
+`docs/notes.md`; in short:
+
+- Start from `uv run fontex-db brief <id>`, then render the family
+  beside the neighbours it lists (`fontex-db render`) and look.
+- Shape claims come from the sheet and the measures, never from memory;
+  name letters and numbers. Compare only with families you rendered.
+- Origin facts come from pages you read, each listed in `[[sources]]`.
+  A fact without a source is left out.
+- Where two notes compare the same pair, they agree: the brief shows
+  what is already said.
+- One family, one note, one writer's label. After writing:
+  `uv run fontex-db dist`, then `check`.

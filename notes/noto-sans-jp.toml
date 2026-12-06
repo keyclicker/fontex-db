@@ -1,0 +1,48 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans-jp"
+
+summary = """
+Google's Japanese sans, the same design as Adobe's Source Han Sans, with
+Latin letters from Source Sans"""
+
+origin = """
+Developed by Adobe and Google and published by Google as Noto Sans CJK,
+by Adobe as Source Han Sans. Ryoko Nishizuka of Adobe drew the
+underlying design; Iwata drew the Japanese glyphs. The Latin, Greek and
+Cyrillic come from Source Sans, enlarged to sit with the kana and kanji."""
+
+look = """
+Kana and kanji of even stroke weight, with 14,086 Han characters in the
+file. The Latin is Source Sans at a larger scale: x-height 0.54 against
+0.49, with the same double-storey g, tailed l and open c (aperture
+0.60). Nine weights on a variable axis; no italics."""
+
+versus = """
+Noto Sans KR and Noto Sans TC carry the identical Latin; they differ in
+the Han shapes each region expects and in coverage (11,739 Hangul
+syllables in KR, 18,099 Han characters in TC). Source Sans 3 has the
+same Latin at a smaller scale, with italics. Noto Sans, the Latin
+family, is another design: single-storey g, serifed capital I."""
+compares = ["noto-sans-kr", "noto-sans-tc", "source-sans-3", "noto-sans"]
+
+use = "Japanese text with embedded Latin, in interfaces and documents."
+avoid = """
+Latin-only pages: no italics, and 16,732 characters to serve. Chinese or
+Korean text, which need their own regional family."""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+backs = """
+Adobe and Google, the designers and foundries, Latin from Source Sans,
+regional shapes"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans-jp", "noto-sans-kr", "noto-sans-tc", "source-sans-3",
+  "noto-sans", "open-sans",
+]
+checked = "sources-checked"

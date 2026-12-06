@@ -1,10 +1,11 @@
 # Schema
 
 What a record holds, where each fact comes from, and the rules.
-Machine-readable forms: `schema/family.schema.json` and
-`schema/group.schema.json` (JSON Schema 2020-12, also understood by
-TOML editors through the `#:schema` line), and `schema/vocabulary.toml`
-for every classification term. `fontex-db check` enforces all three.
+Machine-readable forms: `schema/family.schema.json`,
+`schema/group.schema.json` and `schema/note.schema.json` (JSON Schema
+2020-12, also understood by TOML editors through the `#:schema` line),
+and `schema/vocabulary.toml` for every classification term.
+`fontex-db check` enforces all of them.
 
 ## Rules
 
@@ -29,6 +30,9 @@ for every classification term. `fontex-db check` enforces all three.
 - **Generated, not hand-edited.** Records, groups, popularity and
   `dist/` are written by the tools; hand-kept decisions live in
   `overrides/`.
+- **Prose lives apart.** A [note](#note) is a file of its own in
+  `notes/`, which no tool rewrites: a rebuild of the records cannot
+  lose it, and a record never carries prose.
 
 ## Record
 
@@ -52,8 +56,8 @@ decided: [classification.md](classification.md).
 | `primary` | The class (derived only) |
 | `secondary` | A second class where the face honestly sits between two |
 | `sub` | A finer sub-style under `primary` |
-| `confidence` | `high`: a second source backs the class itself. `medium`: Google's tag alone, nothing against it. `reviewed`: settled by a person in `overrides/classes.toml` |
-| `reviewed` | `{ by, date, note }` of that person's decision |
+| `confidence` | `high`: a second source backs the class itself. `medium`: Google's tag alone, nothing against it. `reviewed`: settled by a person in `overrides/classes.toml`. `model-reviewed`: settled there by a model, which looked at the letters and says so |
+| `reviewed` | `{ reviewer, by, date, note, sources }` of that decision. `reviewer` is `person` or `model`; `by` is a GitHub handle or the model's name |
 | `reason` | Why it is open or not applicable |
 | `candidates` | Classes an open family might have, for a reviewing pass |
 | `scope` | `latin-companion`: the family is made for another writing system; the class describes its Latin letters |
@@ -141,24 +145,6 @@ fontex-db's reading of them.
 | `tags_by_script` | `tags/all/families-scripts.csv`, rows per writing system |
 | `quant` | `tags/all/quant.csv`: Google's measured stroke widths and optical-size range per location |
 
-### `[note]`: reserved for model-written notes
-
-Not written yet. When it is, it is always labelled:
-
-```toml
-[note]
-text = """…"""
-written_by = "model"                 # always; a person's text goes elsewhere
-model = "claude-sonnet-5-5"          # the exact model id
-date = "2026-12-20"
-inputs = ["record", "google:description", "upstream:README@d20160c",
-          "group:baskerville"]       # everything the writer was given
-checked = "claims-verified"          # unchecked | claims-verified | human-reviewed
-```
-
-The text is written from several inputs, never paraphrases one source
-sentence by sentence, and quotes nothing but names and titles.
-
 ## Group
 
 `groups/<id>.toml`: families a writer should cover together. A family
@@ -176,6 +162,74 @@ patterns, the same first word with a shared designer, then measured
 similarity (same derived class, intent and traits; proportions within a
 tolerance). The leader is not stored: it follows popularity, in
 `dist/index.json`.
+
+## Note
+
+`notes/<id>.toml`: prose on one family, written by a model and
+labelled so. Written by hand (see [notes.md](notes.md)), never by a
+tool. TOML like the records: an app reads both with one parser, the
+fields are named and checked, and wrapped text diffs line by line.
+
+```toml
+id = "noto-sans"
+
+summary = """
+The Latin, Greek and Cyrillic core of Google's Noto project: Open
+Sans's proportions with far wider coverage"""
+
+origin = """…"""
+look = """…"""
+versus = """…"""
+compares = ["open-sans", "roboto", "lato", "noto-sans-jp"]
+
+use = """…"""
+avoid = """…"""
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Noto_fonts"
+backs = "the Noto project, the name, Matteson"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["noto-sans", "open-sans", "roboto", "lato", "noto-sans-jp"]
+checked = "sources-checked"
+```
+
+| Field | Meaning | Length |
+| --- | --- | --- |
+| `id` | The record's id, the file name | |
+| `summary` | One line for a list row: what it is and what sets it apart. No full stop | 40–140 |
+| `origin` | Who made it, when, for what, after what. Sourced facts only | 40–360 |
+| `look` | Its shapes: named letters and measured proportions | 60–400 |
+| `versus` | How it differs from the families in `compares`, each by name | 60–440 |
+| `compares` | Record ids of those families, one to six | |
+| `use` | What to pick it for | 20–200 |
+| `avoid` | Where it is weak, with the reason | 20–200 |
+| `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
+| `[written]` | The label, always present: `by = "model"`, the `model`'s name, the `date`, `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
+
+`checked` is `unchecked` (as written), `sources-checked` (every source
+was opened again and backs its facts) or `human-reviewed` (a person
+read the note against the font).
+
+Rules, enforced by `fontex-db check`:
+
+- The prose fields are plain text, one paragraph each. A line break
+  inside one is a space: lengths count the folded text, and an app
+  folds it the same way (HTML does so by itself).
+- Lines are at most 80 characters, lines with a URL excepted; no line
+  ends in a hyphen.
+- `id`, `compares` and `rendered` name records. `versus` names every
+  family in `compares`, and each of them is in `rendered`: no
+  comparison without a look.
+- A source is listed once.
+- No praise words (`notes.PRAISE`): a note names a feature instead.
+
+Original writing only: a note paraphrases no source and quotes nothing
+but names and titles.
 
 ## Popularity
 

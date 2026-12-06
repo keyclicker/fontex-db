@@ -8,12 +8,21 @@ name = "Open Sans"
 [class]
 status = "derived"
 primary = "humanist-sans"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 80 },
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 20 },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.8", verdict = "supports" },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.8", verdict = "supports" },
+]
+
+[class.reviewed]
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: open apertures (c 0.68), roman cap widths (E/O 0.71), a double-storey g. Its designer calls it a humanist sans."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/opensans/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

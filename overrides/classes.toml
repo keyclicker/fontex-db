@@ -1,11 +1,386 @@
-# Classes settled by a person, read by `fontex-db records`. A family
-# listed here gets `status = "derived"`, `confidence = "reviewed"`,
-# whatever the sources say; their evidence stays in the record.
+# Classes settled by a review, read by `fontex-db records`. A family
+# listed here gets `status = "derived"` whatever the sources say; their
+# evidence stays in the record.
+#
+# `reviewer` says who looked, and sets the confidence the record states:
+#
+#   "person"  → `confidence = "reviewed"`. `by` is a GitHub handle.
+#   "model"   → `confidence = "model-reviewed"`. `by` is the model's
+#               name. A model's review is never entered as a person's;
+#               a person who checks one changes `reviewer` and `by`.
 #
 # [libre-baskerville]
 # primary = "transitional"
 # secondary = "didone"      # optional
 # sub = "scotch"            # optional, a sub-style of `primary`
+# reviewer = "person"
 # by = "github-handle"
 # date = "2026-12-06"
 # note = "Checked against the specimen."
+# sources = ["https://…"]   # optional: pages the decision leans on
+#
+# A model's `note` names what it saw in the letters, with the numbers
+# `fontex-db brief` prints (docs/classification.md, "Reviews").
+
+# ---------------------------------------------------------------------
+# Model review of the 50 most viewed families, 2026-12-06:
+# classes it changed or settled
+# ---------------------------------------------------------------------
+
+[arimo]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Open for want of a Google tag. Drawn to Arial's widths: square dots, c
+aperture 0.40, near-uniform cap widths (E/O 0.86), terminals cut level.
+Arial is the vocabulary's own neo-grotesque example."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/arimo/DESCRIPTION.en_us.html"]
+
+[ubuntu]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google tags it neo-grotesque. Its c opens to 0.65 of its height (Roboto
+0.33, Open Sans 0.68), caps keep roman widths (E/O 0.73), stems join
+without spurs, the l has a tail. Its makers call it humanist."""
+sources = ["https://en.wikipedia.org/wiki/Ubuntu_(typeface)"]
+
+[work-sans]
+primary = "grotesque"
+secondary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google scores neo-grotesque 60, grotesque 50. The designer names early
+grotesques as the model; the double-storey g and loose, uneven widths
+follow them. The middle weights are evened out for screens, hence the
+second class."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"]
+
+[jetbrains-mono]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google tags it geometric. Its o is a rounded rectangle (fills 0.87 of
+its box, 0.77 wide per high), not a circle; the c is closed (0.34) and
+terminals are cut level, as in Roboto Mono."""
+sources = ["https://www.jetbrains.com/lp/mono/"]
+
+[nunito]
+primary = "humanist-sans"
+secondary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google tags it neo-grotesque. Apertures are open (c 0.58, against Roboto
+0.33 and Open Sans 0.68), the l has a tail, cap widths vary (E/O 0.76).
+Bowls are near-round, hence geometric second."""
+
+[nunito-sans]
+primary = "humanist-sans"
+secondary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google tags it neo-grotesque. Nunito's skeleton with cut terminals: open
+apertures (c 0.58, against Roboto 0.33 and Open Sans 0.68), tailed l,
+varied cap widths (E/O 0.76). Bowls are near-round, hence geometric
+second."""
+
+[mulish]
+primary = "geometric"
+secondary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google scores geometric 60, humanist 40. Single-storey a and round bowls
+on the skeleton Nunito shares, with that family's open apertures (c
+0.57): geometric first, humanist second, the mirror of Nunito."""
+
+[prompt]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Google ties geometric and neo-grotesque. The o is wider than high
+(1.07), apertures are open (c 0.59), caps follow geometric widths (E/O
+0.69), and its foundry calls the Latin geometric. Reviewed on the Latin
+alone."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/prompt/DESCRIPTION.en_us.html"]
+
+# ---------------------------------------------------------------------
+# The same review: Google's tag, confirmed on the letters
+# ---------------------------------------------------------------------
+
+[roboto]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: closed apertures (c 0.33), near-uniform cap
+widths (E/O 0.83), a straight-sided o (0.88 wide per high), terminals
+cut level."""
+sources = ["https://en.wikipedia.org/wiki/Roboto"]
+
+[roboto-condensed]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: Roboto's forms at an average width of 0.44
+against 0.50, with the same closed apertures (c 0.33) and uniform caps."""
+
+[roboto-mono]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: Roboto's skeleton on one width, with closed
+apertures (c 0.33) and level terminals. The serifs on i, l and I even
+out the spacing; they do not make it a slab."""
+
+[open-sans]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: open apertures (c 0.68), roman cap widths (E/O
+0.71), a double-storey g. Its designer calls it a humanist sans."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/opensans/DESCRIPTION.en_us.html"]
+
+[noto-sans]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: Open Sans's proportions to the same heights, with
+open apertures (c 0.65) and roman cap widths (E/O 0.71). Its g is
+single-storey."""
+
+[google-sans]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: a near-circular o (0.97 wide
+per high), geometric cap widths (E/O 0.66), terminals cut at an angle.
+Its makers call it geometric."""
+sources = ["https://github.com/googlefonts/googlesans"]
+
+[inter]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: level terminals, a straight-sided o (0.88 wide
+per high), cap widths evened out (E/O 0.79). Its c is a little more open
+(0.41) than Roboto's (0.33)."""
+
+[montserrat]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: an o as wide as it is high (1.00), monoline
+strokes (contrast 0.88), wide round C, G, O and Q."""
+
+[poppins]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: a circular o (0.98 wide per
+high), single-storey a and g, monoline strokes. Its foundry describes it
+as built on circles."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/poppins/DESCRIPTION.en_us.html"]
+
+[lato]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: open apertures (c 0.57), roman cap widths (E/O
+0.72), a double-storey g and visible stroke contrast (0.76)."""
+
+[noto-sans-jp]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: the letters are Source
+Sans's, enlarged, with open apertures (c 0.60), a double-storey g and a
+tailed l."""
+sources = ["https://en.wikipedia.org/wiki/Source_Han_Sans"]
+
+[noto-sans-kr]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: the letters are Source
+Sans's, enlarged, with open apertures (c 0.60), a double-storey g and a
+tailed l."""
+sources = ["https://en.wikipedia.org/wiki/Source_Han_Sans"]
+
+[noto-sans-tc]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: the letters are Source
+Sans's, enlarged, with open apertures (c 0.60), a double-storey g and a
+tailed l."""
+sources = ["https://en.wikipedia.org/wiki/Source_Han_Sans"]
+
+[oswald]
+primary = "grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: a condensed gothic after Alternate Gothic, by its
+designer's account, with a double-storey g and strokes that thin at the
+joins (contrast 0.53)."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/oswald/DESCRIPTION.en_us.html"]
+
+[dm-sans]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: derived from Poppins and called geometric by its
+foundry, with round bowls and monoline strokes (0.84). Looser than
+Poppins: o 0.90 wide per high, double-storey a and g."""
+sources = [
+  "https://github.com/googlefonts/dm-fonts",
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/dmsans/DESCRIPTION.en_us.html",
+]
+
+[rubik]
+primary = "neo-grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: closed apertures (c 0.31), near-uniform cap
+widths (E/O 0.90), level terminals. The rounded corners are a finish,
+not a class."""
+
+[outfit]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: an o as wide as it is high (1.01), a
+single-storey a, monoline strokes (contrast 0.94)."""
+
+[kanit]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag, on the Latin alone: open apertures (c 0.61) on
+squarish curves. Its foundry describes a humanist skeleton with
+capsule-shaped curves, which the superellipse trait carries."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/kanit/DESCRIPTION.en_us.html"]
+
+[plus-jakarta-sans]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: a near-circular o (0.97 wide per high), geometric
+cap widths (E/O 0.70), monoline strokes (0.93). Its designer names
+Futura and Neuzeit Grotesk as models."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"]
+
+[figtree]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: a round o (0.95 wide per high) and monoline
+strokes (0.91). Its designer calls it geometric."""
+sources = ["https://www.erikdkennedy.com/projects/figtree.html"]
+
+[archivo]
+primary = "grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: a double-storey g, squarish curves (the o fills
+0.85 of its box), tight apertures (c 0.25). Its foundry models it on
+late-19th-century American grotesques."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivo/DESCRIPTION.en_us.html"]
+
+[archivo-black]
+primary = "grotesque"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: the heaviest Archivo as its own family, with the
+same double-storey g and squarish curves and apertures nearly shut (c
+0.18)."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html"]
+
+[jost]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: an o as wide as it is high (0.99), a low x-height
+(0.46), monoline strokes (0.93). Its designer made it as a tribute to
+Futura."""
+sources = ["https://indestructibletype.com/Jost.html"]
+
+[quicksand]
+primary = "geometric"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: single-storey a and g, round bowls (o 0.95 wide
+per high), monoline strokes (0.93). Built from geometric shapes, by its
+designer's account."""
+sources = ["https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/quicksand/DESCRIPTION.en_us.html"]
+
+[source-sans-3]
+primary = "humanist-sans"
+reviewer = "model"
+by = "Fable 5.2"
+date = "2026-12-06"
+note = """
+Confirms Google's tag: open apertures (c 0.60), a double-storey g, a
+tailed l, ascenders well above the short caps."""

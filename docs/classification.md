@@ -75,8 +75,27 @@ Rules, in order:
    siblings. Measurements tell serif classes apart, but only the branch
    of a lineal: a low contrast fits every sans.
 
-An open family keeps its `candidates` for a reviewing pass; a person
-settles it in `overrides/classes.toml` (`confidence = "reviewed"`).
+An open family keeps its `candidates` for a reviewing pass, which
+settles it in `overrides/classes.toml`.
+
+### Reviews
+
+A review replaces the derived class and keeps the sources' evidence in
+the record. It states who looked:
+
+| `reviewer` | `confidence` | `by` |
+| --- | --- | --- |
+| `person` | `reviewed` | a GitHub handle |
+| `model` | `model-reviewed` | the model's name |
+
+A model's review is a second look, not a person's verdict: it rendered
+the family beside its neighbours, read the shape hints of
+`fontex-db brief` (aperture of the `c`, roundness of the `o`, cap
+widths, storeys of `a` and `g`) and the sources its `note` and
+`sources` name. Its `note` gives the features and numbers, so a person
+can check it; a person who does changes `reviewer` and `by`. A model
+settles a class only where the letters or a sourced fact decide it, and
+otherwise leaves the record as it is.
 
 ### Measured signatures
 
@@ -119,19 +138,29 @@ rule, they stay open for review rather than being overruled.
 | Status | Families |
 | --- | --- |
 | derived, high | 151 |
-| derived, medium | 1,181 |
-| open | 594 |
+| derived, medium | 1,150 |
+| derived, model-reviewed | 33 |
+| open | 592 |
 | not applicable | 35 |
 
-Open: 361 no Google class tag, 143 weak tags only, 39 the file
-disagrees, 28 Google tie, 23 the measurement disagrees. Not applicable:
+Open: 360 no Google class tag, 143 weak tags only, 39 the file
+disagrees, 27 Google tie, 23 the measurement disagrees. Not applicable:
 26 symbols, 9 without Latin. 589 families are classed (or left open)
 as Latin companions.
 
-Derived classes: script 372, humanist-sans 359, transitional 122,
-geometric 106, neo-grotesque 86, grotesque 79, slab 54, didone 48,
+Derived classes: script 372, humanist-sans 362, transitional 122,
+geometric 106, neo-grotesque 84, grotesque 80, slab 54, didone 48,
 garalde 46, humanist 30, glyphic 17, blackletter 13. No family is
 derived `graphic`: no source names it.
+
+The model review of the 50 most viewed families (2026-12-06) settled
+33: it confirmed Google's tag for 25 and changed or settled 8 (Arimo
+and Prompt from open; Ubuntu, Nunito and Nunito Sans to humanist-sans;
+JetBrains Mono to neo-grotesque; Work Sans to grotesque; a second class
+for Mulish). It left 11 as they were: Merriweather, Saira, Smooch Sans
+and Black Ops One open, and Google's tag unconfirmed for Raleway,
+Manrope, Bebas Neue, Barlow, Space Grotesk, Bricolage Grotesque and
+Share Tech. The six already `high` were not touched.
 
 ## Known weak spots
 
@@ -151,3 +180,12 @@ derived `graphic`: no source names it.
 - **Lineals cannot reach `high`** without an embedded class: nothing
   measured yet tells a geometric from a neo-grotesque. Candidates: the
   roundness of the `o`, single- or double-storey `a` and `g`, aperture.
+  `fontex-db brief` already reads these off the letters as hints
+  (`look.py`); the model review leaned on them, and of the 38 lineals
+  it found at `medium` it changed the class of 6. They are not record
+  fields yet.
+- **Squared and capitals-only sans have no clear class.** Saira and
+  Smooch Sans (rounded-rectangle bowls) sit between the lineal classes;
+  Bebas Neue has no lowercase to decide grotesque from neo-grotesque.
+  A review can settle a class but cannot yet record "looked, still
+  unclear".

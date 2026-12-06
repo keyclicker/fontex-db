@@ -1,0 +1,47 @@
+#:schema ../schema/note.schema.json
+id = "roboto-mono"
+
+summary = """
+The monospaced Roboto: its heights and skeleton, with serifs on i and I,
+a footed l and a slashed zero"""
+
+origin = """
+Christian Robertson's fixed-width companion to Roboto, drawn for reading
+code: the characters most easily confused (1, l and I; 0 and O) are made
+distinct, and punctuation is enlarged."""
+
+look = """
+Roboto's x-height (0.53) and cap height (0.71) on a 0.60 advance. Serifs
+on i and I, an l with a curved foot, a 1 with a flat base, a slashed
+zero. Single-storey g, round dots, closed c (0.33). Lighter than Roboto:
+stem 0.085 against 0.094."""
+
+versus = """
+JetBrains Mono is larger on the body (x-height 0.55) with a squarer o
+and a dotted zero. IBM Plex Mono and Source Code Pro both have a
+double-storey g and a dotted zero; Source Code Pro is smaller (x-height
+0.49) and more open (c 0.54). Roboto is the proportional design it comes
+from."""
+compares = ["jetbrains-mono", "ibm-plex-mono", "source-code-pro", "roboto"]
+
+use = """
+Code and tabular data beside Roboto; seven weights (100 to 700) with
+italics, Greek and Cyrillic."""
+avoid = """
+Editors where programming ligatures are wanted: it has none. No weight
+above 700."""
+
+[[sources]]
+url = "https://github.com/googlefonts/RobotoMono"
+backs = "designer, monospaced companion to Roboto, forms adapted for code"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "roboto-mono", "jetbrains-mono", "ibm-plex-mono", "source-code-pro",
+  "roboto", "space-mono", "roboto-condensed", "roboto-slab",
+]
+checked = "sources-checked"

@@ -14,7 +14,7 @@ dependencies = [
 fontex-db = "fontex_db.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pillow>=11"]
 
 [build-system]
 requires = ["uv_build>=0.9,<0.14"]

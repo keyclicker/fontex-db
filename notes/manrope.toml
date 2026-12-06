@@ -1,0 +1,45 @@
+#:schema ../schema/note.schema.json
+id = "manrope"
+
+summary = """
+Mikhail Sharanda's light sans with a tall x-height, an oval o and square
+dots; no italics"""
+
+origin = """
+Designed by Mikhail Sharanda in 2018; in 2019 Mirko Velimirovic worked
+with him to make it a variable font."""
+
+look = """
+Light at regular (stem 0.073) with a high x-height (0.54) and caps of
+0.72. An oval o (0.90 wide per high), double-storey a, single-storey g,
+square dots, a G with a spur, an fl ligature. c aperture 0.43.
+Proportional lining figures; tabular ones are an option."""
+
+versus = """
+DM Sans is heavier (stem 0.084) with round dots and a double-storey g.
+Plus Jakarta Sans has rounder bowls (o 0.97 wide per high) and taller
+caps. Figtree is rounder too (0.95), with a lower x-height (0.50) and
+italics, which Manrope lacks."""
+compares = ["dm-sans", "plus-jakarta-sans", "figtree"]
+
+use = """
+Interface text and headings in Latin, Greek or Cyrillic; weights 200 to
+800."""
+avoid = """
+Text that needs italics: there are none. At small sizes the light
+regular (stem 0.073) sets paler than DM Sans or Figtree (0.084)."""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/manrope/DESCRIPTION.en_us.html"
+backs = "designer, 2018, variable version in 2019"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "manrope", "dm-sans", "plus-jakarta-sans", "figtree", "mulish",
+  "nunito-sans",
+]
+checked = "sources-checked"
