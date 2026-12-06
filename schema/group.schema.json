@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/keyclicker/fontex-db/schema/group.schema.json",
+  "title": "fontex-db group",
+  "description": "Families a writer should cover together: groups/<id>.toml. See docs/schema.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "rule", "members"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["lineage", "superfamily", "similar"] },
+    "rule": { "type": "string", "minLength": 1 },
+    "members": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "note": { "$ref": "family.schema.json#/properties/note" }
+  }
+}

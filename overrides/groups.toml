@@ -1,0 +1,33 @@
+# Hand-kept group rules, read by `fontex-db groups`.
+# Members are record ids. See docs/schema.md, "Groups".
+
+# First words that do not make a superfamily, though the families
+# share a designer (Libre Baskerville and Libre Franklin do).
+generic_words = ["Libre", "Big", "Old", "New", "The", "Open", "Sorts"]
+
+# A historical model named in the family name. A family whose name
+# matches `pattern` (a regular expression) joins the lineage group.
+[lineage]
+baskerville = { name = "Baskerville", pattern = "Baskerv" }
+garamond = { name = "Garamond", pattern = "Garamond" }
+caslon = { name = "Caslon", pattern = "\\bCaslon\\b" }
+bodoni = { name = "Bodoni", pattern = "\\bBodoni\\b" }
+fell = { name = "Fell types", pattern = "\\bIM Fell\\b" }
+goudy = { name = "Goudy", pattern = "\\bGoudy\\b" }
+
+# Groups the rules cannot see. They win over every rule.
+[[group]]
+id = "garamond"
+name = "Garamond"
+kind = "lineage"
+rule = "Cormorant Garamond is a style of the Cormorant superfamily, so its sibling families join the Garamonds."
+members = ["cormorant", "cormorant-garamond", "cormorant-infant",
+           "cormorant-sc", "cormorant-unicase", "cormorant-upright",
+           "eb-garamond"]
+
+[[group]]
+id = "source"
+name = "Source"
+kind = "superfamily"
+rule = "Adobe's Source superfamily; its families share no designer in Google's data."
+members = ["source-code-pro", "source-sans-3", "source-serif-4"]

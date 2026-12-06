@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/keyclicker/fontex-db/schema/family.schema.json",
+  "title": "fontex-db family record",
+  "description": "One font family: families/<id>.toml. Fields are explained in docs/schema.md. Vocabulary terms are checked against schema/vocabulary.toml by `fontex-db check`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "class", "purpose", "facts", "ids", "google"],
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "type": "string", "minLength": 1 },
+
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["derived", "open", "not-applicable"] },
+        "primary": { "$ref": "#/$defs/term" },
+        "secondary": { "$ref": "#/$defs/term" },
+        "sub": { "$ref": "#/$defs/term" },
+        "confidence": { "enum": ["high", "medium", "reviewed"] },
+        "reason": {
+          "enum": ["no-evidence", "weak-evidence", "google-tie",
+                   "google-spread", "measurement-disagrees",
+                   "embedded-disagrees", "symbols", "no-latin"]
+        },
+        "candidates": { "$ref": "#/$defs/terms" },
+        "scope": { "const": "latin-companion" },
+        "reviewed": { "$ref": "#/$defs/review" },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "says", "detail"],
+            "properties": {
+              "source": {
+                "enum": ["google-tag", "os2-family-class", "panose",
+                         "measured"]
+              },
+              "says": { "$ref": "#/$defs/term" },
+              "detail": { "type": "string" },
+              "score": { "type": "number", "minimum": 0, "maximum": 100 },
+              "verdict": { "enum": ["supports", "contradicts"] }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "derived" } } },
+          "then": { "required": ["primary", "confidence"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "open" } } },
+          "then": {
+            "required": ["reason"],
+            "not": { "required": ["primary"] }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "not-applicable" } } },
+          "then": {
+            "required": ["reason"],
+            "not": { "required": ["primary"] }
+          }
+        }
+      ]
+    },
+
+    "traits": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/term" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source"],
+        "properties": {
+          "source": { "enum": ["google-tag", "measured"] },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent", "intent_source"],
+      "properties": {
+        "intent": { "enum": ["text", "display", "symbols"] },
+        "intent_source": {
+          "enum": ["google", "name", "embedded", "measured"]
+        },
+        "writing": { "type": "string", "pattern": "^[A-Z][a-z]{3}$" },
+        "writing_source": { "enum": ["google", "measured"] },
+        "uses": { "$ref": "#/$defs/terms" }
+      }
+    },
+
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designers", "added", "modified"],
+      "properties": {
+        "designers": { "$ref": "#/$defs/strings" },
+        "license": { "enum": ["OFL-1.1", "Apache-2.0", "UFL-1.0"] },
+        "added": { "$ref": "#/$defs/date" },
+        "modified": { "$ref": "#/$defs/date" },
+        "weights": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 1000 }
+        },
+        "italic": { "type": "boolean" },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tag", "min", "max", "default"],
+            "properties": {
+              "tag": { "type": "string", "pattern": "^[A-Za-z0-9 ]{4}$" },
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "default": { "type": "number" }
+            }
+          }
+        },
+        "subsets": { "$ref": "#/$defs/strings" },
+        "color": { "$ref": "#/$defs/strings" },
+        "upstream": { "$ref": "#/$defs/url" },
+        "upstream_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "website": { "$ref": "#/$defs/url" }
+      }
+    },
+
+    "measures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "upm", "chars"],
+      "properties": {
+        "file": { "type": "string" },
+        "location": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "upm": { "type": "integer", "minimum": 16, "maximum": 16384 },
+        "x_height": { "$ref": "#/$defs/em" },
+        "cap_height": { "$ref": "#/$defs/em" },
+        "ascender": { "$ref": "#/$defs/em" },
+        "descender": { "$ref": "#/$defs/em" },
+        "avg_width": { "$ref": "#/$defs/em" },
+        "stem": { "$ref": "#/$defs/em" },
+        "contrast": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stress": { "type": "integer", "minimum": -90, "maximum": 90 },
+        "italic_angle": { "type": "number" },
+        "monospaced": { "type": "boolean" },
+        "chars": { "type": "integer", "minimum": 0 },
+        "scripts": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Z][a-z]{3}$" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "features": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9 ]{4}$" }
+        }
+      }
+    },
+
+    "ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "google": { "type": "string" },
+        "fontsource": { "type": "string" },
+        "postscript": { "$ref": "#/$defs/strings" },
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from"],
+            "properties": {
+              "from": { "enum": ["google"] },
+              "family": { "type": "string" },
+              "vendor": { "type": "string", "maxLength": 4 },
+              "manufacturer": { "type": "string" },
+              "version": { "type": "string" },
+              "copyright": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "mood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": { "const": "google-tags" },
+        "feeling": { "$ref": "#/$defs/scores" },
+        "season": { "$ref": "#/$defs/scores" }
+      }
+    },
+
+    "google": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["specimen", "category"],
+      "properties": {
+        "specimen": { "$ref": "#/$defs/url" },
+        "about": { "$ref": "#/$defs/url" },
+        "dir": { "type": "string", "pattern": "^(ofl|apache|ufl)/[a-z0-9_]+$" },
+        "category": { "type": "string" },
+        "stroke": { "type": "string" },
+        "classifications": { "$ref": "#/$defs/strings" },
+        "display_name": { "type": "string" },
+        "primary_script": { "type": "string" },
+        "primary_language": { "type": "string" },
+        "languages": { "$ref": "#/$defs/strings" },
+        "is_noto": { "type": "boolean" },
+        "is_brand_font": { "type": "boolean" },
+        "shape": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        },
+        "tags": { "$ref": "#/$defs/scores" },
+        "tags_at": { "$ref": "#/$defs/keyedScores" },
+        "tags_by_script": { "$ref": "#/$defs/keyedScores" },
+        "quant": { "$ref": "#/$defs/keyedScores" }
+      }
+    },
+
+    "note": {
+      "description": "Reserved for a model-written note; always labelled.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "written_by", "model", "date", "inputs",
+                   "checked"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "written_by": { "const": "model" },
+        "model": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date" },
+        "inputs": { "$ref": "#/$defs/strings", "minItems": 1 },
+        "checked": {
+          "enum": ["unchecked", "claims-verified", "human-reviewed"]
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "term": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "terms": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "em": { "type": "number", "minimum": -4, "maximum": 4 },
+    "scores": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "keyedScores": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/scores" }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "date"],
+      "properties": {
+        "by": { "type": "string" },
+        "date": { "$ref": "#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
