@@ -1,0 +1,34 @@
+#:schema ../schema/outside.schema.json
+id = "arial"
+name = "Arial"
+
+designers = ["Robin Nicholas", "Patricia Saunders"]
+foundry = "Monotype"
+year = 1982
+licence = "commercial"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "substitute-for"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Arial"
+
+[[predecessors]]
+name = "Monotype Grotesque"
+id = "monotype-grotesque"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Arial"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Arial"
+backs = """
+Nicholas and Saunders, Monotype, 1982; Helvetica's widths, details from
+Monotype Grotesque"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

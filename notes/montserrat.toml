@@ -22,7 +22,19 @@ Cyrillic, Vietnamese, small caps."""
 avoid = """
 Long text in narrow columns: it sets noticeably wider than Roboto."""
 
-predecessors = []
+[[predecessors]]
+name = "Gotham"
+id = "gotham"
+relation = "alternative-to"
+kind = "stated"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+
+[[predecessors]]
+name = "Avenir"
+id = "avenir"
+relation = "alternative-to"
+kind = "stated"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
 
 [[similar]]
 name = "Poppins"
@@ -57,6 +69,10 @@ backs = "start in 2010, the university, Kickstarter in 2011"
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/montserrat/DESCRIPTION.en_us.html"
 backs = "the neighbourhood's signage, 2017 redraw, Cyrillic"
 
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+backs = "taken as a free alternative to Gotham and Avenir"
+
 [written]
 by = "model"
 model = "Fable 5.2"
@@ -73,3 +89,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Gotham and Avenir alternative-to"

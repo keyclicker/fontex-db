@@ -7,9 +7,11 @@
   vendor and manufacturer of each candidate's sources.
 - `notes.json`: per note, by record id, what a list row shows: the
   one-line summary, the predecessors and the similar families (names,
-  ids to link, the predecessor's relation and kind). It is a file of
-  its own so the index stays small: an app loads it when it shows
-  notes, and `notes/<id>.toml` when a family is opened.
+  ids to link, the predecessor's relation and kind). Then every
+  outside typeface, by id: who made it, when, its licence and its own
+  predecessors, so a family tree is drawn from this file alone. It is
+  a file of its own so the index stays small: an app loads it when it
+  shows notes, and `notes/<id>.toml` when a family is opened.
 
 All are built from the committed records, groups, popularity and notes,
 so `fontex-db check` can tell when they are stale.
@@ -20,7 +22,7 @@ import unicodedata
 from collections import Counter
 
 from . import groups as groups_step
-from . import notes, popularity
+from . import notes, outside, popularity
 from .classify import vocabulary
 from .paths import DIST
 
@@ -36,7 +38,7 @@ def build() -> dict[str, str]:
     return {
         "index.json": _index(records, groups, views),
         "match.json": _match(records),
-        "notes.json": _notes(notes.load()),
+        "notes.json": _notes(notes.load(), outside.load()),
     }
 
 
@@ -220,24 +222,38 @@ def _match(records: dict) -> str:
 # notes.json
 # ----------------------------------------------------------------------
 
-def _notes(notes: dict[str, dict]) -> str:
-    """Record id → summary, predecessors and similar, one note per line."""
-    def row(note):
+def _notes(notes: dict[str, dict], others: dict[str, dict]) -> str:
+    """Record id → summary, predecessors and similar, one note per line;
+    then outside id → who, when, licence and predecessors, one per line.
+    """
+    def links(entries):
+        return [_pick(p, ("name", "id", "relation", "kind"))
+                for p in entries]
+
+    def note_row(note):
         return {
             "summary": note["summary"],
-            "predecessors": [_pick(p, ("name", "id", "relation", "kind"))
-                             for p in note["predecessors"]],
+            "predecessors": links(note["predecessors"]),
             "similar": [_pick(s, ("name", "id")) for s in note["similar"]],
         }
 
-    lines = [
-        json.dumps(note_id, ensure_ascii=False) + ":"
-        + json.dumps(row(note), ensure_ascii=False, separators=(",", ":"))
-        for note_id, note in notes.items()
-    ]
-    head = json.dumps({"format": FORMAT}, separators=(",", ":"))
+    def outside_row(record):
+        return _pick(record, ("name", "designers", "foundry", "year",
+                              "circa", "licence")) \
+            | {"predecessors": links(record["predecessors"])}
 
-    return head[:-1] + ',"notes":{\n' + ",\n".join(lines) + "\n}}\n"
+    def lines(rows):
+        return ",\n".join(
+            json.dumps(row_id, ensure_ascii=False) + ":"
+            + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+            for row_id, row in rows)
+
+    head = json.dumps({"format": FORMAT}, separators=(",", ":"))
+    body = lines((i, note_row(n)) for i, n in notes.items())
+    tail = lines((i, outside_row(r)) for i, r in others.items())
+
+    return (head[:-1] + ',"notes":{\n' + body + '\n},"outside":{\n'
+            + tail + "\n}}\n")
 
 
 def _pick(entry: dict, keys: tuple) -> dict:

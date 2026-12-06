@@ -22,7 +22,33 @@ avoid = """
 Text that needs italics: there are none. At small sizes the light
 regular sets paler than DM Sans or Figtree."""
 
-predecessors = []
+[[predecessors]]
+name = "Eina"
+id = "eina"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "Maison Neue"
+id = "maison-neue"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "Circular"
+id = "circular"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "GT Walsheim"
+id = "gt-walsheim"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
 
 [[similar]]
 name = "DM Sans"
@@ -43,6 +69,10 @@ differs = "rounder, heavier, smaller lowercase, with italics"
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/manrope/DESCRIPTION.en_us.html"
 backs = "designer, 2018, variable version in 2019"
 
+[[sources]]
+url = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+backs = "the designer names Eina, Maison Neue, Circular, GT Walsheim"
+
 [written]
 by = "model"
 model = "Fable 5.2"
@@ -59,3 +89,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: its designer's four models, influenced-by"

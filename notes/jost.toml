@@ -26,6 +26,7 @@ Small interface text: the lowercase is small. No Greek."""
 
 [[predecessors]]
 name = "Futura"
+id = "futura"
 relation = "modelled-on"
 kind = "documented"
 source = "https://indestructibletype.com/Jost.html"
@@ -79,3 +80,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

@@ -25,7 +25,8 @@ Long reading text (Google files it as a display face); Greek or Cyrillic
 
 [[predecessors]]
 name = "Eurostile"
-relation = "modelled-on"
+id = "eurostile"
+relation = "resembles"
 kind = "resemblance"
 
 [[similar]]
@@ -67,3 +68,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Eurostile resembles"

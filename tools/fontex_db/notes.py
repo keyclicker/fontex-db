@@ -13,6 +13,7 @@ or speaks in type-design jargon (`JARGON`) is refused.
 import re
 import tomllib
 
+from . import lineage
 from .paths import NOTES
 
 # The prose fields, in reading order
@@ -122,17 +123,21 @@ def rendered(note: dict) -> list[str]:
 # Rules
 # ----------------------------------------------------------------------
 
-def problems(note: dict, text: str, records: dict[str, dict]) -> list[str]:
+def problems(note: dict, text: str, records: dict[str, dict],
+             outside: dict[str, dict] | None = None) -> list[str]:
     """What is wrong with one note beyond its schema.
 
     Args:
         note: The note as parsed, its prose still wrapped.
         text: The file as written, for the layout rules.
         records: Every family record, by id.
+        outside: Every outside record, by id.
 
     Returns:
         Messages, empty when the note is sound.
     """
+    outside = outside or {}
+    names = {i: r["name"] for i, r in (records | outside).items()}
     out = []
     note_id = note.get("id")
     if note_id not in records:
@@ -149,62 +154,31 @@ def problems(note: dict, text: str, records: dict[str, dict]) -> list[str]:
     for url in sorted({u for u in urls if urls.count(u) > 1}):
         out.append(f"source {url} is listed twice")
 
-    out += _names("predecessors", note, records)
-    out += _names("similar", note, records)
-    out += _predecessors(note, set(urls))
-    out += _similar(note, seen)
+    for key in ("predecessors", "similar"):
+        out += lineage.entries(key, note_id, note.get(key, []), names)
+    out += lineage.sourced(note.get("predecessors", []), set(urls))
+    out += _similar(note, seen, outside)
     out += _prose(note)
-
-    for number, line in enumerate(text.splitlines(), start=1):
-        if len(line) > WIDTH and "https://" not in line:
-            out.append(f"line {number} is longer than {WIDTH} characters")
+    out += long_lines(text)
 
     return out
 
 
-def _names(key: str, note: dict, records: dict) -> list[str]:
-    """An entry's `id` is a record of that `name`; a `name` that is a
-    record's comes with its `id`, so an app can link it."""
-    out = []
-    by_name = {r["name"]: i for i, r in records.items()}
-    entries = note.get(key, [])
-
-    for entry in entries:
-        name, entry_id = entry.get("name"), entry.get("id")
-        if entry_id is None:
-            if name in by_name:
-                out.append(f"{key}: {name} is a record: give its id "
-                           f"{by_name[name]!r}")
-        elif entry_id not in records:
-            out.append(f"{key}: {entry_id!r} has no record; leave `id` "
-                       "out for a family not in the database")
-        elif records[entry_id]["name"] != name:
-            out.append(f"{key}: {entry_id!r} is named "
-                       f"{records[entry_id]['name']!r}, not {name!r}")
-        if entry_id == note.get("id"):
-            out.append(f"{key}: the note's own family")
-
-    names = [e.get("name") for e in entries]
-    for name in sorted({n for n in names if names.count(n) > 1}):
-        out.append(f"{key}: {name} is listed twice")
-
-    return out
+def long_lines(text: str) -> list[str]:
+    """Lines over `WIDTH`, a line holding a URL excepted."""
+    return [f"line {number} is longer than {WIDTH} characters"
+            for number, line in enumerate(text.splitlines(), start=1)
+            if len(line) > WIDTH and "https://" not in line]
 
 
-def _predecessors(note: dict, urls: set[str]) -> list[str]:
-    """A predecessor's source is a page the note lists."""
-    return [f"predecessors: {p['name']}'s source {p['source']} is not in "
-            "`[[sources]]`: list the page there with what it backs"
-            for p in note.get("predecessors", [])
-            if p.get("source") and p["source"] not in urls]
-
-
-def _similar(note: dict, seen: list[str]) -> list[str]:
-    """No comparison without a look."""
+def _similar(note: dict, seen: list[str], outside: dict) -> list[str]:
+    """No comparison without a look, where a look is possible: an
+    outside typeface has no files to render."""
     return [f"similar: {e['id']} was not rendered: add it to a sheet, "
             "look, then to `rendered`"
             for e in note.get("similar", [])
-            if e.get("id") and e["id"] not in seen]
+            if e.get("id") and e["id"] not in seen
+            and e["id"] not in outside]
 
 
 def _prose(note: dict) -> list[str]:

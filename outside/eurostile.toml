@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "eurostile"
+name = "Eurostile"
+
+designers = ["Aldo Novarese"]
+foundry = "Nebiolo"
+year = 1962
+licence = "commercial"
+
+[[predecessors]]
+name = "Microgramma"
+id = "microgramma"
+relation = "successor-of"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Eurostile"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Eurostile"
+backs = "Novarese, Nebiolo, 1962; a successor to Microgramma"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

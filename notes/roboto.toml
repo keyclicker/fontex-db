@@ -26,9 +26,17 @@ are near-identical bars."""
 
 [[predecessors]]
 name = "Droid Sans"
+id = "droid-sans"
 relation = "replaces"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Roboto"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "similar-to"
+kind = "stated"
+source = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
 
 [[similar]]
 name = "Inter"
@@ -59,6 +67,10 @@ differs = "humanist: wider, a far more open c, a serifed capital I"
 url = "https://en.wikipedia.org/wiki/Roboto"
 backs = "designer, 2011 Android release, Droid Sans replaced, 2014 redesign"
 
+[[sources]]
+url = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
+backs = "its grotesque side likened to Helvetica"
+
 [written]
 by = "model"
 model = "Fable 5.2"
@@ -73,3 +85,9 @@ model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
 rendered = ["roboto", "roboto-condensed"]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Helvetica similar-to (stated)"

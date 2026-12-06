@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "ff-din"
+name = "FF DIN"
+
+designers = ["Albert-Jan Pool"]
+foundry = "FontShop International"
+year = 1995
+licence = "commercial"
+
+[[predecessors]]
+name = "DIN 1451"
+id = "din-1451"
+relation = "revival-of"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/FF_DIN"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/FF_DIN"
+backs = "Pool, FontShop, 1995; a revival of DIN 1451"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

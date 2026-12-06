@@ -1,0 +1,26 @@
+#:schema ../schema/outside.schema.json
+id = "garamond"
+name = "Garamond"
+
+designers = ["Claude Garamond"]
+year = 1549
+circa = true
+licence = "historical"
+
+[[predecessors]]
+name = "Aldine roman"
+id = "aldine-roman"
+relation = "modelled-on"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Garamond"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Garamond"
+backs = """
+Claude Garamond, around 1549; followed Griffo's type for Aldus Manutius"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

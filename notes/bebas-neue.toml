@@ -23,6 +23,7 @@ Anything needing lowercase, a second weight or italics. Latin only."""
 
 [[predecessors]]
 name = "Bebas"
+id = "bebas"
 relation = "successor-of"
 kind = "documented"
 source = "https://github.com/dharmatype/Bebas-Neue"
@@ -62,3 +63,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

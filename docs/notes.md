@@ -108,7 +108,7 @@ capital I.
   italics, scripts.
 - **`avoid`**: where it is weak, with the reason: a missing script, no
   italics, a thin regular, a wide set.
-- **`predecessors`**: the typefaces it comes from. See below.
+- **`predecessors`**: its family tree. See below.
 - **`similar`**: the families a reader could pick instead. See below.
   The only place a note compares: `look` describes this family alone.
 
@@ -125,58 +125,94 @@ never break a line at a hyphen.
 
 ## Predecessors
 
-The typefaces this family comes from, replaces, revives or was drawn
-after, most direct first. A reader wants to know "this is the free
-Futura" or "this is what Android used before". An empty list,
-`predecessors = []`, is a valid answer: most families have none
-anyone wrote down. Never pad it.
+The family tree: the typefaces this family comes from, and the ones a
+source calls it close to, most direct first. A reader wants to know
+"this is the free Futura" or "this started on Roboto". An empty list,
+`predecessors = []`, is a valid answer. Never pad it.
 
-Each entry has a `name`, the record `id` when that family is in this
-database (never a made-up one), a `relation` and a `kind`:
+Each entry has a `name`, the `id` of its record, a `kind` (what is
+known) and a `relation` (the link, in that kind's words). Three kinds,
+never blurred:
 
-| `relation` | Means |
-| --- | --- |
-| `revival-of` | redraws that historical face |
-| `successor-of` | a later version by the same makers |
-| `derived-from` | built from its outlines or sources: a fork, a companion cut |
-| `substitute-for` | drawn to its widths to stand in for it |
-| `replaces` | took over its job as a brand or system face |
-| `modelled-on` | openly drawn after it |
-| `influenced-by` | takes cues from it |
+| `kind` | When | `relation` |
+| --- | --- | --- |
+| `documented` | The maker or a reliable source says it comes from that face | `revival-of`, `successor-of`, `derived-from`, `started-from`, `substitute-for`, `replaces`, `modelled-on`, `influenced-by` |
+| `stated` | The designer or a reliable source says it is similar to it, or made or taken as a stand-in for it; nothing about descent | `similar-to`, `alternative-to` |
+| `resemblance` | Nobody says so; the letters plainly follow a widely known model. Your judgement, used sparingly | `resembles` |
 
-- **`documented`**: a maker or a reliable source says so. `source` is
-  that page's URL, listed in `[[sources]]` too. Google Sans:
+Pick the relation that says what the link is:
 
-  ```toml
-  [[predecessors]]
-  name = "Product Sans"
-  relation = "derived-from"
-  kind = "documented"
-  source = "https://github.com/googlefonts/googlesans"
-  ```
+| `relation` | Means | Example |
+| --- | --- | --- |
+| `revival-of` | redraws that historical face | FF DIN ← DIN 1451 |
+| `successor-of` | a later version by the same makers | Bebas Neue ← Bebas |
+| `derived-from` | built from its outlines: a fork, a companion cut | Noto Sans ← Open Sans |
+| `started-from` | began on its metrics or glyphs, then was redrawn its own way | Inter ← Roboto |
+| `substitute-for` | drawn to its widths to stand in for it | Arimo ← Arial |
+| `replaces` | took over its job as a brand or system face | Roboto ← Droid Sans |
+| `modelled-on` | openly drawn after it | Helvetica ← Akzidenz-Grotesk |
+| `influenced-by` | takes cues from it | San Francisco ← Helvetica |
+| `similar-to` | a source calls the two similar | Inter ~ San Francisco |
+| `alternative-to` | made or taken as a stand-in, without its widths | Montserrat ~ Gotham |
+| `resembles` | the letters follow it, by your reading alone | Saira ~ Eurostile |
 
-- **`resemblance`**: nobody documents it, but the letters plainly
-  follow a widely known model. It is your judgement and says so; its
-  relation is `modelled-on` or `influenced-by`. Saira's bowls, rounded
-  rectangles, and its open, short-cut c are Eurostile's:
+- **`documented` and `stated` cite their page**: `source` is its URL,
+  listed in `[[sources]]` too. When a source names many faces in
+  passing ("similar to Roboto, San Francisco, Akkurat, Asap…"), keep
+  those a second source confirms: San Francisco, not Akkurat.
+- **A resemblance has no source** and says so. Being in the same genre
+  is not enough: Inter is a neo-grotesque like Helvetica, but it does
+  not follow Helvetica's R, G, a or t. When unsure, leave it out.
+- **Every entry has a record.** A family in the catalogue has one; any
+  other typeface gets an outside record first (below).
+- A designer's comparison of purpose ("as Helvetica was for print") is
+  not a link; a genre ("1920s German sans-serifs") or a source of
+  lettering (road signs, a wordmark) is not a typeface. Put those in
+  `origin`, which may tell the lineage in a sentence but never against
+  the list.
 
-  ```toml
-  [[predecessors]]
-  name = "Eurostile"
-  relation = "modelled-on"
-  kind = "resemblance"
-  ```
+### Outside typefaces
 
-  Use it sparingly, for models a designer would name at a glance.
-  Being in the same genre is not enough: Inter is a neo-grotesque like
-  Helvetica, but it does not follow Helvetica's R, G, a or t. When
-  unsure, leave it out.
+Most famous models are not in the catalogue: Helvetica, Futura, San
+Francisco. Each gets `outside/<id>.toml`, a reference point a tree
+passes through: who made it, when, its licence and its own
+predecessors, by the same rules. No prose, no measurements. Fields:
+[schema.md](schema.md#outside-typeface).
 
-A designer's comparison of purpose ("as Helvetica was for print") is
-not a predecessor; a genre ("1920s German sans-serifs") or a source of
-lettering (road signs, a wordmark) is not a typeface. Put those in
-`origin`. `origin` may tell the lineage in a sentence, but never
-against the list.
+Follow a tree up as far as the sources go, and stop where they stop.
+Inter's, three records deep:
+
+```toml
+# notes/inter.toml
+[[predecessors]]
+name = "San Francisco"
+id = "san-francisco"
+relation = "similar-to"
+kind = "stated"
+source = "https://github.com/rsms/inter/blob/v1.0/README.md"
+
+# outside/san-francisco.toml: Apple, 2014, proprietary
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+
+# outside/helvetica.toml: Miedinger and Hoffmann, Haas, 1957
+[[predecessors]]
+name = "Akzidenz-Grotesk"
+id = "akzidenz-grotesk"
+relation = "modelled-on"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Helvetica"
+
+# outside/akzidenz-grotesk.toml: Berthold, 1898. Sources hedge on
+# what came before: predecessors = []
+```
+
+An app reads it as Inter ~ San Francisco ← Helvetica ←
+Akzidenz-Grotesk: a stated link, then two documented ones.
 
 ## Similar
 
@@ -193,8 +229,8 @@ differs = "smaller lowercase, narrower, a more closed c"
 
 - **Choose by eye** on the sheet and by what people confuse or swap,
   not by the brief's look-alike list. Prefer families in this database
-  (an app links them); a famous commercial look-alike may go by name
-  alone, never with a made-up `id`, and only if you could compare it.
+  (an app links them); a famous commercial look-alike goes by its
+  outside record's `id`, and only if you could compare it.
 - **`differs` describes the listed family as seen from this one**:
   what changes when a reader switches to it. Plain words, no numbers,
   no full stop, one short phrase.
@@ -278,6 +314,6 @@ on narrow letters) and in `avoid` (one style, basic Latin only).
 - Read the note once more next to the sheet: every shape claim shows,
   and no claim is vaguer than the truth.
 - Open each source once more: every fact in `origin` and every
-  documented predecessor is on its page.
+  documented or stated link is on its page.
 - Move each sentence, in your head, to the family's nearest neighbour.
   If it still holds there, it says too little: sharpen it or cut it.

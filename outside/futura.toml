@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "futura"
+name = "Futura"
+
+designers = ["Paul Renner"]
+foundry = "Bauersche Gießerei"
+year = 1927
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Futura_(typeface)"
+backs = "Renner, Bauer, 1927"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

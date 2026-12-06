@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "gotham"
+name = "Gotham"
+
+designers = ["Tobias Frere-Jones", "Jesse Ragan"]
+foundry = "Hoefler & Frere-Jones"
+year = 2002
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Gotham_(typeface)"
+backs = "Frere-Jones with Ragan, released by Hoefler & Frere-Jones in 2002"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

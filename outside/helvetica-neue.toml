@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "helvetica-neue"
+name = "Helvetica Neue"
+
+designers = []
+foundry = "D. Stempel AG"
+year = 1983
+licence = "commercial"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "successor-of"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Helvetica"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Helvetica"
+backs = "a 1983 reworking of Helvetica at D. Stempel AG for Linotype"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

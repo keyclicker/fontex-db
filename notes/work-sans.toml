@@ -25,18 +25,21 @@ Cyrillic, which it lacks."""
 
 [[predecessors]]
 name = "Stephenson Blake Grotesques"
+id = "stephenson-blake-grotesques"
 relation = "influenced-by"
 kind = "documented"
 source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
 
 [[predecessors]]
 name = "Miller & Richard Grotesques"
+id = "miller-richard-grotesques"
 relation = "influenced-by"
 kind = "documented"
 source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
 
 [[predecessors]]
 name = "Bauer Grotesques"
+id = "bauer-grotesques"
 relation = "influenced-by"
 kind = "documented"
 source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
@@ -86,3 +89,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

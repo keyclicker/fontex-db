@@ -24,6 +24,7 @@ Tight columns: it sets wider than Roboto or Lato. No weights below 300."""
 
 [[predecessors]]
 name = "Droid Sans"
+id = "droid-sans"
 relation = "derived-from"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Open_Sans"
@@ -75,3 +76,9 @@ model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
 rendered = ["open-sans", "source-sans-3"]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

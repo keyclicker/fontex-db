@@ -1,0 +1,19 @@
+#:schema ../schema/outside.schema.json
+id = "baskerville"
+name = "Baskerville"
+
+designers = ["John Baskerville"]
+year = 1757
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Baskerville"
+backs = "John Baskerville, 1757"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

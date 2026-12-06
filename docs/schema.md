@@ -2,8 +2,9 @@
 
 What a record holds, where each fact comes from, and the rules.
 Machine-readable forms: `schema/family.schema.json`,
-`schema/group.schema.json` and `schema/note.schema.json` (JSON Schema
-2020-12, also understood by TOML editors through the `#:schema` line),
+`schema/group.schema.json`, `schema/note.schema.json` and
+`schema/outside.schema.json` (JSON Schema 2020-12, also understood by
+TOML editors through the `#:schema` line),
 and `schema/vocabulary.toml` for every classification term.
 `fontex-db check` enforces all of them.
 
@@ -33,6 +34,10 @@ and `schema/vocabulary.toml` for every classification term.
 - **Prose lives apart.** A [note](#note) is a file of its own in
   `notes/`, which no tool rewrites: a rebuild of the records cannot
   lose it, and a record never carries prose.
+- **Outside typefaces are references.** A typeface a family tree
+  passes through but the catalogue lacks (Helvetica, San Francisco)
+  has an [outside record](#outside-typeface) in `outside/`, kept by
+  hand like a note: who made it, when, its licence, its predecessors.
 
 ## Record
 
@@ -221,22 +226,28 @@ changed = "plain words, no measurements; predecessors and similar as lists"
 | `look` | What the eye sees, in plain words: named letters, proportions, what is in the font | 60–360 |
 | `use` | What to pick it for | 20–200 |
 | `avoid` | Where it is weak, with the reason | 20–200 |
-| `[[predecessors]]` | Typefaces it comes from, most direct first; `predecessors = []` when none is known. `name`, `id` when it has a record, `relation`, `kind`, `source` | up to 5 |
-| `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record, `differs` | 1–5 |
+| `[[predecessors]]` | Its family tree, most direct first; `predecessors = []` when none is known. `name`, `id` (a family or an outside record), `relation`, `kind`, and `source` unless a resemblance | up to 5 |
+| `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record (a family or an outside record), `differs` | 1–5 |
 | `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
 | `[written]` | The label, always present: `by = "model"`, the first writer's `model` and `date`, `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
 | `[[written.revisions]]` | Later passes: `by`, `model`, `date`, what it `changed`, and the families it `rendered` | |
 
-A predecessor's `relation` is one of `revival-of` (redraws that
-historical face), `successor-of` (a later version by the same makers),
-`derived-from` (built from its outlines or sources: a fork, a
-companion cut), `substitute-for` (drawn to its widths to stand in for
-it), `replaces` (took over its job as a brand or system face),
-`modelled-on` (openly drawn after it) and `influenced-by` (takes cues
-from it). Its `kind` is `documented` (a maker or a reliable source
-says so, at `source`) or `resemblance` (the writing model's judgement
-on the letters, for a widely known model nobody documents; only
-`modelled-on` or `influenced-by`).
+A predecessor's `kind` says what is known of the link, its `relation`
+names it in that kind's words (`lineage.KINDS`):
+
+- `documented`: a maker or a reliable source, at `source`, says it
+  comes from that face. `revival-of` (redraws that historical face),
+  `successor-of` (a later version by the same makers), `derived-from`
+  (built from its outlines: a fork, a companion cut), `started-from`
+  (began on its metrics or glyphs, then was redrawn its own way),
+  `substitute-for` (drawn to its widths to stand in for it), `replaces`
+  (took over its job as a brand or system face), `modelled-on` (openly
+  drawn after it), `influenced-by` (takes cues from it).
+- `stated`: the designer or a reliable source, at `source`, says it is
+  similar to that face or a stand-in for it, and no more. `similar-to`,
+  `alternative-to`.
+- `resemblance`: the writing model's reading of the letters alone, for
+  a widely known model; no `source`. `resembles`.
 
 A similar family's `differs` says, in a short phrase without a full
 stop, how that family differs from this one: what a reader sees when
@@ -259,16 +270,73 @@ Rules, enforced by `fontex-db check`:
   folds it the same way (HTML does so by itself).
 - Lines are at most 80 characters, lines with a URL excepted; no line
   ends in a hyphen.
-- `id`, `rendered` and every `id` in `predecessors` and `similar` name
-  records, and an entry's `name` is its record's; a `name` that is a
-  record's comes with its `id`. A similar family was rendered by one
-  of the note's writers: no comparison without a look.
-- A documented predecessor's `source` is one of the note's
-  `[[sources]]`; a source is listed once; no entry is listed twice or
-  is the family itself.
+- `id` and `rendered` name family records; every `id` in
+  `predecessors` and `similar` names a family or an outside record,
+  and an entry's `name` is its record's; a `name` that is a record's
+  comes with its `id`. A similar family in the catalogue was rendered
+  by one of the note's writers: no comparison without a look.
+- A predecessor's `relation` belongs to its `kind`; a documented or
+  stated one cites one of the note's `[[sources]]`, a resemblance
+  cites none; a source is listed once; no entry is listed twice or is
+  the family itself.
+- Following predecessors from note to record never comes back to where
+  it started.
 
 Original writing only: a note paraphrases no source and quotes nothing
 but names and titles.
+
+## Outside typeface
+
+`outside/<id>.toml`: a typeface outside the catalogue that a family
+tree passes through (Helvetica, Futura, San Francisco), so a tree reads
+up past it: Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. A
+reference point, not a catalogue entry: no measurements, no prose,
+nothing about files. Written by a model and labelled so, from the
+sources it lists.
+
+```toml
+id = "san-francisco"
+name = "San Francisco"
+
+designers = []
+foundry = "Apple"
+year = 2014
+licence = "proprietary"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+backs = "Apple, 2014; inspired by Helvetica and FF DIN; …"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable, never reused, the file name; never a family's id |
+| `name` | The name it is known by; never a family's name |
+| `designers` | The people the sources credit; empty when they name only a company |
+| `foundry` | The foundry or company that made or first issued it. It or `designers` names a maker |
+| `year`, `circa` | First release as the source gives it, the first year of a range; `circa = true` when the source says "around". Left out when no source dates it |
+| `licence` | `commercial` (sold under licence by its owner), `proprietary` (kept for its owner's own products), `free` (an open licence or freeware), `historical` (old type whose maker no longer sells it: what is used is others' revivals) |
+| `[[predecessors]]` | As in a note, same kinds and relations |
+| `[[sources]]` | `url` and `backs`: who, when, licence and each link come from these |
+| `[written]` | `by = "model"`, `model`, `date`, `checked` |
+
+Rules, enforced by `fontex-db check`: the predecessor rules of a note;
+no family's id or name; lines of at most 80 characters; and every
+outside record is named by a note or another outside record: one
+nobody names is deleted, not kept.
 
 ## Popularity
 

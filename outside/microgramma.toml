@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "microgramma"
+name = "Microgramma"
+
+designers = ["Aldo Novarese", "Alessandro Butti"]
+foundry = "Nebiolo"
+year = 1952
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Microgramma_(typeface)"
+backs = "Novarese and Butti, Nebiolo, 1952"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

@@ -12,6 +12,8 @@ RECORDS = {
     "eb-garamond": {"name": "EB Garamond"},
 }
 
+OUTSIDE = {"garamond": {"name": "Garamond"}}
+
 NOTE = '''\
 id = "lora"
 summary = "A text serif with calligraphic roots"
@@ -19,6 +21,7 @@ look = "Moderate thick-thin contrast; the o leans a little."
 
 [[predecessors]]
 name = "Garamond"
+id = "garamond"
 relation = "influenced-by"
 kind = "documented"
 source = "https://example.org/lora"
@@ -43,7 +46,7 @@ rendered = ["lora", "merriweather", "eb-garamond"]
 
 
 def _problems(text: str) -> list[str]:
-    return notes.problems(tomllib.loads(text), text, RECORDS)
+    return notes.problems(tomllib.loads(text), text, RECORDS, OUTSIDE)
 
 
 def test_a_sound_note_has_no_problems():
@@ -149,18 +152,41 @@ def test_an_id_has_a_record_of_that_name():
     assert _problems(text) == [
         "similar: 'merriweather' is named 'Merriweather', not "
         "'Merriwether'",
-        "similar: 'eb-garamond-x' has no record; leave `id` out for a "
-        "family not in the database",
+        "similar: 'eb-garamond-x' has no record: write "
+        "outside/eb-garamond-x.toml first",
         "similar: eb-garamond-x was not rendered: add it to a sheet, look, "
         "then to `rendered`",
     ]
 
 
 def test_a_record_named_without_its_id_is_refused():
-    text = NOTE.replace('name = "Garamond"', 'name = "EB Garamond"')
+    text = NOTE + '''
+[[similar]]
+name = "Garamond"
+differs = "the historical model, smaller and more delicate"
+'''
 
     assert _problems(text) == [
-        "predecessors: EB Garamond is a record: give its id 'eb-garamond'"]
+        "similar: Garamond is a record: give its id 'garamond'"]
+
+
+def test_a_predecessor_points_at_an_outside_record_by_name():
+    text = NOTE.replace('id = "garamond"', 'id = "garamond-x"')
+
+    assert _problems(text) == [
+        "predecessors: 'garamond-x' has no record: write "
+        "outside/garamond-x.toml first"]
+
+
+def test_an_outside_typeface_needs_no_render():
+    text = NOTE + '''
+[[similar]]
+name = "Garamond"
+id = "garamond"
+differs = "the historical model, smaller and more delicate"
+'''
+
+    assert _problems(text) == []
 
 
 def test_a_documented_predecessor_cites_a_listed_source():
@@ -185,7 +211,7 @@ differs = "heavier and wider again"
 '''
 
     assert _problems(text) == [
-        "similar: the note's own family",
+        "similar: the record itself",
         "similar: Merriweather is listed twice",
     ]
 

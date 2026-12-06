@@ -28,9 +28,16 @@ lowercase l are near-identical bars by default."""
 [[predecessors]]
 name = "Roboto"
 id = "roboto"
-relation = "influenced-by"
+relation = "started-from"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Inter_(typeface)"
+
+[[predecessors]]
+name = "San Francisco"
+id = "san-francisco"
+relation = "similar-to"
+kind = "stated"
+source = "https://github.com/rsms/inter/blob/v1.0/README.md"
 
 [[similar]]
 name = "Roboto"
@@ -62,6 +69,10 @@ backs = """
 made to read better than Roboto, earlier names, Roboto metrics until
 2018"""
 
+[[sources]]
+url = "https://github.com/rsms/inter/blob/v1.0/README.md"
+backs = "the designer calls it similar to San Francisco"
+
 [written]
 by = "model"
 model = "Fable 5.2"
@@ -78,3 +89,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Roboto started-from, San Francisco similar-to"

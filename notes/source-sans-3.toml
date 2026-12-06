@@ -27,18 +27,21 @@ smaller than Open Sans or Inter, so set it a step larger."""
 
 [[predecessors]]
 name = "News Gothic"
+id = "news-gothic"
 relation = "influenced-by"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Source_Sans"
 
 [[predecessors]]
 name = "Lightline Gothic"
+id = "lightline-gothic"
 relation = "influenced-by"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Source_Sans"
 
 [[predecessors]]
 name = "Franklin Gothic"
+id = "franklin-gothic"
 relation = "influenced-by"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Source_Sans"
@@ -92,3 +95,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

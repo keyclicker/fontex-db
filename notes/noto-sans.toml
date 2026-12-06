@@ -33,6 +33,7 @@ source = "https://en.wikipedia.org/wiki/Noto_fonts"
 
 [[predecessors]]
 name = "Droid Sans"
+id = "droid-sans"
 relation = "derived-from"
 kind = "documented"
 source = "https://en.wikipedia.org/wiki/Noto_fonts"
@@ -78,3 +79,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

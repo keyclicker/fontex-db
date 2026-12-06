@@ -2,7 +2,8 @@
 
 Open database of font families, the data behind Fontex. Overview:
 `README.md`. Fields and rules: `docs/schema.md`. Classification:
-`docs/classification.md`. Writing a note: `docs/notes.md`.
+`docs/classification.md`. Writing a note and its family tree:
+`docs/notes.md`.
 
 ## Rules
 
@@ -27,7 +28,7 @@ Open database of font families, the data behind Fontex. Overview:
   imperative titles, 72 characters per line.
 - Records, groups, popularity, `sources.toml` and `dist/` are
   generated: change the tools or `overrides/`, then rebuild. Never edit
-  them by hand.
+  them by hand. `notes/` and `outside/` are hand-kept.
 - Rebuild: `uv run fontex-db all` (or one step: `fetch`, `measure`,
   `records`, `popularity`, `groups`, `dist`). Be polite to sources:
   keep the cache warm, never loop `fetch --force`.
@@ -53,10 +54,18 @@ Open database of font families, the data behind Fontex. Overview:
   it with (`fontex-db render`), and look.
 - Shape claims come from the sheet and the measures, never from memory.
   List as `similar` only families you rendered, closest first.
-- Origin facts and documented predecessors come from pages you read,
-  each listed in `[[sources]]`. A fact without a source is left out; a
-  `resemblance` predecessor is a judgement, used sparingly. No
-  predecessor known: `predecessors = []`.
+- Origin facts come from pages you read, each listed in
+  `[[sources]]`. A fact without a source is left out.
+- Predecessors are the family tree, in three kinds never blurred:
+  `documented` (a source says it comes from that face), `stated` (a
+  source calls it similar or a stand-in: `similar-to`,
+  `alternative-to`) and `resemblance` (your reading of the letters,
+  `resembles`, sparingly, no source). The first two cite their page.
+  No predecessor known: `predecessors = []`.
+- Every predecessor has a record: a family, or an outside typeface in
+  `outside/<id>.toml` (who made it, when, licence, its own
+  predecessors, all sourced). Write that first, and follow the tree up
+  as far as the sources go.
 - Where two notes compare the same pair, they agree: the brief shows
   what is already said.
 - One family, one note, one writer's label; a later pass adds a

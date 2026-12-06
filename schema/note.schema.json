@@ -33,7 +33,7 @@
     },
 
     "predecessors": {
-      "description": "Typefaces it comes from, replaces, revives or was modelled on, most direct first. Empty when none is known.",
+      "description": "Typefaces it comes from, or that a source calls it similar to, most direct first: each a family record or an outside record (outside/<id>.toml). Empty when none is known.",
       "type": "array", "maxItems": 5,
       "items": { "$ref": "#/$defs/predecessor" }
     },
@@ -46,18 +46,7 @@
     "sources": {
       "description": "Where the facts in `origin` and `predecessors` (and any elsewhere) come from.",
       "type": "array", "minItems": 1,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["url", "backs"],
-        "properties": {
-          "url": { "$ref": "#/$defs/url" },
-          "backs": {
-            "description": "The facts this page supports, in a few words.",
-            "type": "string", "minLength": 3, "maxLength": 120
-          }
-        }
-      }
+      "items": { "$ref": "#/$defs/source" }
     },
 
     "written": {
@@ -115,42 +104,75 @@
       "items": { "$ref": "family.schema.json#/$defs/id" }
     },
 
-    "predecessor": {
+    "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "relation", "kind"],
+      "required": ["url", "backs"],
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "backs": {
+          "description": "The facts this page supports, in a few words.",
+          "type": "string", "minLength": 3, "maxLength": 120
+        }
+      }
+    },
+
+    "predecessor": {
+      "description": "A link of a family tree. `kind` says what is known of it, `relation` names it in that kind's words.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "id", "relation", "kind"],
       "properties": {
         "name": { "$ref": "#/$defs/name" },
         "id": {
-          "description": "Its record, when the family is in this database. Never made up.",
+          "description": "Its record: a family (families/) or an outside typeface (outside/). Never made up: write the outside record first.",
           "$ref": "family.schema.json#/$defs/id"
         },
         "relation": {
-          "description": "revival-of: redraws that historical face. successor-of: a later version by the same makers. derived-from: built from its outlines or sources (a fork, a companion cut). substitute-for: drawn to its widths to stand in for it. replaces: took over its job as a brand or system face. modelled-on: openly drawn after it. influenced-by: takes cues from it.",
+          "description": "documented: revival-of (redraws that historical face), successor-of (a later version by the same makers), derived-from (built from its outlines: a fork, a companion cut), started-from (began on its metrics or glyphs, then was redrawn its own way), substitute-for (drawn to its widths to stand in for it), replaces (took over its job as a brand or system face), modelled-on (openly drawn after it), influenced-by (takes cues from it). stated: similar-to, alternative-to (made or taken as a stand-in for it). resemblance: resembles.",
           "enum": ["revival-of", "successor-of", "derived-from",
-                   "substitute-for", "replaces", "modelled-on",
-                   "influenced-by"]
+                   "started-from", "substitute-for", "replaces",
+                   "modelled-on", "influenced-by",
+                   "similar-to", "alternative-to",
+                   "resembles"]
         },
         "kind": {
-          "description": "documented: a maker or a reliable source says so, at `source`. resemblance: the writing model's judgement on the letters, for a widely recognised model nobody documents.",
-          "enum": ["documented", "resemblance"]
+          "description": "documented: a maker or a reliable source says it comes from that face. stated: the designer or a reliable source says it is similar to it or an alternative to it, and no more. resemblance: the writing model's reading of the letters alone, for a widely known model.",
+          "enum": ["documented", "stated", "resemblance"]
         },
         "source": {
-          "description": "The page that states it: one of the note's `[[sources]]`.",
+          "description": "The page that says it: one of the same file's `[[sources]]`.",
           "$ref": "#/$defs/url"
         }
       },
       "allOf": [
         {
           "if": { "properties": { "kind": { "const": "documented" } } },
-          "then": { "required": ["source"] }
+          "then": {
+            "required": ["source"],
+            "properties": {
+              "relation": {
+                "enum": ["revival-of", "successor-of", "derived-from",
+                         "started-from", "substitute-for", "replaces",
+                         "modelled-on", "influenced-by"]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "stated" } } },
+          "then": {
+            "required": ["source"],
+            "properties": {
+              "relation": { "enum": ["similar-to", "alternative-to"] }
+            }
+          }
         },
         {
           "if": { "properties": { "kind": { "const": "resemblance" } } },
           "then": {
-            "properties": {
-              "relation": { "enum": ["modelled-on", "influenced-by"] }
-            }
+            "not": { "required": ["source"] },
+            "properties": { "relation": { "const": "resembles" } }
           }
         }
       ]
@@ -163,7 +185,7 @@
       "properties": {
         "name": { "$ref": "#/$defs/name" },
         "id": {
-          "description": "Its record, when the family is in this database. Never made up.",
+          "description": "Its record, when it has one: a family (families/) or an outside typeface (outside/). Never made up.",
           "$ref": "family.schema.json#/$defs/id"
         },
         "differs": {

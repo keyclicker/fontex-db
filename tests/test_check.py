@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ["families", "groups", "notes", "popularity", "dist", "schema",
-        "overrides", "docs"]
+DATA = ["families", "groups", "notes", "outside", "popularity", "dist",
+        "schema", "overrides", "docs"]
 
 
 def _copy(tmp_path: Path) -> Path:
@@ -120,3 +120,78 @@ def test_fails_on_a_model_review_passed_off_as_a_persons(tmp_path):
     assert result.returncode == 1
     assert "ubuntu.toml: confidence 'reviewed' does not match who " \
         "reviewed the class" in result.stderr
+
+
+# ----------------------------------------------------------------------
+# Family trees
+# ----------------------------------------------------------------------
+
+def test_fails_on_a_loop_in_a_tree(tmp_path):
+    root = _copy(tmp_path)
+    record = root / "outside" / "akzidenz-grotesk.toml"
+    record.write_text(record.read_text().replace(
+        "predecessors = []\n", '''
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "resembles"
+kind = "resemblance"
+'''))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "outside/akzidenz-grotesk.toml: predecessors loop: " \
+        "akzidenz-grotesk ← helvetica ← akzidenz-grotesk" in result.stderr
+
+
+def test_fails_on_a_kind_its_relation_does_not_belong_to(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "inter.toml"
+    note.write_text(note.read_text().replace(
+        'relation = "similar-to"\nkind = "stated"',
+        'relation = "similar-to"\nkind = "documented"'))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/inter.toml: predecessors/1/relation: 'similar-to' is not " \
+        "one of" in result.stderr
+
+
+def test_fails_on_a_sourced_resemblance(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "saira.toml"
+    note.write_text(note.read_text().replace(
+        'kind = "resemblance"\n',
+        'kind = "resemblance"\nsource = "https://example.org/saira"\n'))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/saira.toml: predecessors/0: {'name': 'Eurostile'" \
+        in result.stderr
+
+
+def test_fails_on_an_outside_record_nobody_names(tmp_path):
+    root = _copy(tmp_path)
+    text = (root / "outside" / "futura.toml").read_text()
+    (root / "outside" / "kabel.toml").write_text(
+        text.replace('id = "futura"', 'id = "kabel"')
+            .replace('name = "Futura"', 'name = "Kabel"'))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "outside/kabel.toml: no note or record names it" in result.stderr
+
+
+def test_fails_on_a_predecessor_without_its_record(tmp_path):
+    root = _copy(tmp_path)
+    (root / "outside" / "san-francisco.toml").unlink()
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/inter.toml: predecessors: 'san-francisco' has no record" \
+        in result.stderr

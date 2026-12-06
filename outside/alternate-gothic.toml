@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "alternate-gothic"
+name = "Alternate Gothic"
+
+designers = ["Morris Fuller Benton"]
+foundry = "American Type Founders"
+year = 1903
+licence = "historical"
+
+[[predecessors]]
+name = "Franklin Gothic"
+id = "franklin-gothic"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Franklin_Gothic"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Franklin_Gothic"
+backs = "Benton, ATF, 1903; a condensed Franklin Gothic"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "jaune-grande"
+name = "Jaune Grande"
+
+designers = ["Jérémy Landes"]
+foundry = "Studio Triple"
+year = 2020
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://luc.devroye.org/fonts-86284.html"
+backs = "Studio Triple at Future Fonts, 2020"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

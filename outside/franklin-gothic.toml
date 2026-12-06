@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "franklin-gothic"
+name = "Franklin Gothic"
+
+designers = ["Morris Fuller Benton"]
+foundry = "American Type Founders"
+year = 1902
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Franklin_Gothic"
+backs = "Benton, ATF, 1902; Alternate Gothic and Lightline Gothic"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"
