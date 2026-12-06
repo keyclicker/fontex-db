@@ -58,7 +58,10 @@ features = [
 google = "Faustina"
 fontsource = "faustina"
 postscript = [
-  "Faustina-Light", "Faustina-LightItalic", "FaustinaRoman-Bold",
+  "Faustina-Light", "Faustina-LightItalic", "FaustinaItalic-Bold",
+  "FaustinaItalic-ExtraBold", "FaustinaItalic-Light",
+  "FaustinaItalic-Medium", "FaustinaItalic-Regular",
+  "FaustinaItalic-SemiBold", "FaustinaRoman-Bold",
   "FaustinaRoman-ExtraBold", "FaustinaRoman-Light", "FaustinaRoman-Medium",
   "FaustinaRoman-Regular", "FaustinaRoman-SemiBold",
 ]

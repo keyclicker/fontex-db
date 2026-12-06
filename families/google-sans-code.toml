@@ -60,9 +60,12 @@ features = ["aalt", "ccmp", "locl", "mark", "ss01"]
 google = "Google Sans Code"
 fontsource = "google-sans-code"
 postscript = [
-  "GoogleSansCode-Bold", "GoogleSansCode-ExtraBold",
-  "GoogleSansCode-Italic", "GoogleSansCode-Light", "GoogleSansCode-Medium",
-  "GoogleSansCode-Regular", "GoogleSansCode-SemiBold",
+  "GoogleSansCode-Bold", "GoogleSansCode-BoldItalic",
+  "GoogleSansCode-ExtraBold", "GoogleSansCode-ExtraBoldItalic",
+  "GoogleSansCode-Italic", "GoogleSansCode-Light",
+  "GoogleSansCode-LightItalic", "GoogleSansCode-Medium",
+  "GoogleSansCode-MediumItalic", "GoogleSansCode-Regular",
+  "GoogleSansCode-SemiBold", "GoogleSansCode-SemiBoldItalic",
 ]
 
 [[ids.source]]

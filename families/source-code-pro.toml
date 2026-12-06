@@ -66,10 +66,14 @@ features = [
 google = "Source Code Pro"
 fontsource = "source-code-pro"
 postscript = [
-  "SourceCodePro-Black", "SourceCodePro-Bold", "SourceCodePro-ExtraBold",
-  "SourceCodePro-ExtraLight", "SourceCodePro-ExtraLightItalic",
-  "SourceCodePro-Light", "SourceCodePro-Medium", "SourceCodePro-Regular",
-  "SourceCodePro-SemiBold",
+  "SourceCodePro-Black", "SourceCodePro-BlackItalic", "SourceCodePro-Bold",
+  "SourceCodePro-BoldItalic", "SourceCodePro-ExtraBold",
+  "SourceCodePro-ExtraBoldItalic", "SourceCodePro-ExtraLight",
+  "SourceCodePro-ExtraLightItalic", "SourceCodePro-Italic",
+  "SourceCodePro-Light", "SourceCodePro-LightItalic",
+  "SourceCodePro-Medium", "SourceCodePro-MediumItalic",
+  "SourceCodePro-Regular", "SourceCodePro-SemiBold",
+  "SourceCodePro-SemiBoldItalic",
 ]
 
 [[ids.source]]

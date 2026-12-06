@@ -60,10 +60,13 @@ features = [
 google = "Montserrat"
 fontsource = "montserrat"
 postscript = [
-  "Montserrat-Black", "Montserrat-Bold", "Montserrat-ExtraBold",
-  "Montserrat-ExtraLight", "Montserrat-Light", "Montserrat-Medium",
-  "Montserrat-Regular", "Montserrat-SemiBold", "Montserrat-Thin",
-  "Montserrat-ThinItalic",
+  "Montserrat-Black", "Montserrat-BlackItalic", "Montserrat-Bold",
+  "Montserrat-BoldItalic", "Montserrat-ExtraBold",
+  "Montserrat-ExtraBoldItalic", "Montserrat-ExtraLight",
+  "Montserrat-ExtraLightItalic", "Montserrat-Italic", "Montserrat-Light",
+  "Montserrat-LightItalic", "Montserrat-Medium", "Montserrat-MediumItalic",
+  "Montserrat-Regular", "Montserrat-SemiBold", "Montserrat-SemiBoldItalic",
+  "Montserrat-Thin", "Montserrat-ThinItalic",
 ]
 
 [[ids.source]]

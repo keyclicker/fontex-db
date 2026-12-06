@@ -56,11 +56,16 @@ features = [
 google = "Albert Sans"
 fontsource = "albert-sans"
 postscript = [
-  "AlbertSans-Italic", "AlbertSans-Regular", "AlbertSansRoman-Black",
-  "AlbertSansRoman-Bold", "AlbertSansRoman-ExtraBold",
-  "AlbertSansRoman-ExtraLight", "AlbertSansRoman-Light",
-  "AlbertSansRoman-Medium", "AlbertSansRoman-Regular",
-  "AlbertSansRoman-SemiBold", "AlbertSansRoman-Thin",
+  "AlbertSans-Italic", "AlbertSans-Regular", "AlbertSansItalic-Black",
+  "AlbertSansItalic-Bold", "AlbertSansItalic-ExtraBold",
+  "AlbertSansItalic-ExtraLight", "AlbertSansItalic-Light",
+  "AlbertSansItalic-Medium", "AlbertSansItalic-Regular",
+  "AlbertSansItalic-SemiBold", "AlbertSansItalic-Thin",
+  "AlbertSansRoman-Black", "AlbertSansRoman-Bold",
+  "AlbertSansRoman-ExtraBold", "AlbertSansRoman-ExtraLight",
+  "AlbertSansRoman-Light", "AlbertSansRoman-Medium",
+  "AlbertSansRoman-Regular", "AlbertSansRoman-SemiBold",
+  "AlbertSansRoman-Thin",
 ]
 
 [[ids.source]]

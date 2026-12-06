@@ -56,7 +56,9 @@ features = ["calt", "kern", "liga", "mark", "onum", "ss01", "tnum"]
 google = "Besley"
 fontsource = "besley"
 postscript = [
-  "Besley-Italic", "Besley-Regular", "BesleyRoman-Black",
+  "Besley-Italic", "Besley-Regular", "BesleyItalic-Black",
+  "BesleyItalic-Bold", "BesleyItalic-ExtraBold", "BesleyItalic-Medium",
+  "BesleyItalic-Regular", "BesleyItalic-SemiBold", "BesleyRoman-Black",
   "BesleyRoman-Bold", "BesleyRoman-ExtraBold", "BesleyRoman-Medium",
   "BesleyRoman-Regular", "BesleyRoman-SemiBold",
 ]

@@ -73,7 +73,7 @@ specimen = "https://fonts.google.com/specimen/Square+Peg"
 about = "https://fonts.google.com/specimen/Square+Peg/about"
 dir = "ofl/squarepeg"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

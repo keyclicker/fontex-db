@@ -61,7 +61,11 @@ features = [
 google = "Archivo"
 fontsource = "archivo"
 postscript = [
-  "Archivo-SemiBold", "Archivo-SemiBoldItalic", "ArchivoRoman-Black",
+  "Archivo-SemiBold", "Archivo-SemiBoldItalic", "ArchivoItalic-Black",
+  "ArchivoItalic-Bold", "ArchivoItalic-ExtraBold",
+  "ArchivoItalic-ExtraLight", "ArchivoItalic-Light",
+  "ArchivoItalic-Medium", "ArchivoItalic-Regular",
+  "ArchivoItalic-SemiBold", "ArchivoItalic-Thin", "ArchivoRoman-Black",
   "ArchivoRoman-Bold", "ArchivoRoman-ExtraBold", "ArchivoRoman-ExtraLight",
   "ArchivoRoman-Light", "ArchivoRoman-Medium", "ArchivoRoman-Regular",
   "ArchivoRoman-SemiBold", "ArchivoRoman-Thin",

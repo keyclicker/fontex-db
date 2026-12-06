@@ -61,8 +61,10 @@ features = [
 google = "Kufam"
 fontsource = "kufam"
 postscript = [
-  "Kufam-Italic", "Kufam-Regular", "KufamRoman-Black", "KufamRoman-Bold",
-  "KufamRoman-Medium", "KufamRoman-Regular", "KufamRoman-SemiBold",
+  "Kufam-Italic", "Kufam-Regular", "KufamItalic-Black", "KufamItalic-Bold",
+  "KufamItalic-Medium", "KufamItalic-Regular", "KufamItalic-SemiBold",
+  "KufamRoman-Black", "KufamRoman-Bold", "KufamRoman-Medium",
+  "KufamRoman-Regular", "KufamRoman-SemiBold",
 ]
 
 [[ids.source]]

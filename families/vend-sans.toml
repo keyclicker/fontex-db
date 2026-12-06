@@ -59,8 +59,10 @@ features = [
 google = "Vend Sans"
 fontsource = "vend-sans"
 postscript = [
-  "VendSans-Bold", "VendSans-Light", "VendSans-LightItalic",
-  "VendSans-Medium", "VendSans-Regular", "VendSans-SemiBold",
+  "VendSans-Bold", "VendSans-BoldItalic", "VendSans-Italic",
+  "VendSans-Light", "VendSans-LightItalic", "VendSans-Medium",
+  "VendSans-MediumItalic", "VendSans-Regular", "VendSans-SemiBold",
+  "VendSans-SemiBoldItalic",
 ]
 
 [[ids.source]]

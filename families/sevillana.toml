@@ -59,7 +59,7 @@ specimen = "https://fonts.google.com/specimen/Sevillana"
 about = "https://fonts.google.com/specimen/Sevillana/about"
 dir = "ofl/sevillana"
 category = "Display"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

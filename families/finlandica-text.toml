@@ -60,11 +60,15 @@ features = [
 google = "Finlandica Text"
 fontsource = "finlandica-text"
 postscript = [
-  "FinlandicaText-Black", "FinlandicaText-Bold",
-  "FinlandicaText-ExtraBold", "FinlandicaText-ExtraLight",
-  "FinlandicaText-Light", "FinlandicaText-Medium",
+  "FinlandicaText-Black", "FinlandicaText-BlackItalic",
+  "FinlandicaText-Bold", "FinlandicaText-BoldItalic",
+  "FinlandicaText-ExtraBold", "FinlandicaText-ExtraBoldItalic",
+  "FinlandicaText-ExtraLight", "FinlandicaText-ExtraLightItalic",
+  "FinlandicaText-Italic", "FinlandicaText-Light",
+  "FinlandicaText-LightItalic", "FinlandicaText-Medium",
   "FinlandicaText-MediumItalic", "FinlandicaText-Regular",
-  "FinlandicaText-SemiBold", "FinlandicaText-Thin",
+  "FinlandicaText-SemiBold", "FinlandicaText-SemiBoldItalic",
+  "FinlandicaText-Thin", "FinlandicaText-ThinItalic",
 ]
 
 [[ids.source]]

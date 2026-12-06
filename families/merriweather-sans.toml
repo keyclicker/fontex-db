@@ -59,6 +59,8 @@ google = "Merriweather Sans"
 fontsource = "merriweather-sans"
 postscript = [
   "MerriweatherSans-Italic", "MerriweatherSans-Regular",
+  "MerriweatherSansItalic-Bold", "MerriweatherSansItalic-ExtraBold",
+  "MerriweatherSansItalic-Light", "MerriweatherSansItalic-Regular",
   "MerriweatherSansRoman-Bold", "MerriweatherSansRoman-ExtraBold",
   "MerriweatherSansRoman-Light", "MerriweatherSansRoman-Regular",
 ]

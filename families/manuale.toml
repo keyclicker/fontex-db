@@ -58,7 +58,9 @@ features = [
 google = "Manuale"
 fontsource = "manuale"
 postscript = [
-  "Manuale-Italic", "Manuale-Regular", "ManualeRoman-Bold",
+  "Manuale-Italic", "Manuale-Regular", "ManualeItalic-Bold",
+  "ManualeItalic-ExtraBold", "ManualeItalic-Light", "ManualeItalic-Medium",
+  "ManualeItalic-Regular", "ManualeItalic-SemiBold", "ManualeRoman-Bold",
   "ManualeRoman-ExtraBold", "ManualeRoman-Light", "ManualeRoman-Medium",
   "ManualeRoman-Regular", "ManualeRoman-SemiBold",
 ]

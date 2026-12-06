@@ -60,9 +60,11 @@ features = [
 google = "Cormorant Infant"
 fontsource = "cormorant-infant"
 postscript = [
-  "CormorantInfant-Bold", "CormorantInfant-Light",
+  "CormorantInfant-Bold", "CormorantInfant-BoldItalic",
+  "CormorantInfant-Italic", "CormorantInfant-Light",
   "CormorantInfant-LightItalic", "CormorantInfant-Medium",
-  "CormorantInfant-Regular", "CormorantInfant-SemiBold",
+  "CormorantInfant-MediumItalic", "CormorantInfant-Regular",
+  "CormorantInfant-SemiBold", "CormorantInfant-SemiBoldItalic",
 ]
 
 [[ids.source]]

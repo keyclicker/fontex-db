@@ -63,9 +63,11 @@ google = "Spline Sans Mono"
 fontsource = "spline-sans-mono"
 postscript = [
   "SplineSansMono-Italic", "SplineSansMono-Regular",
-  "SplineSansMonoRoman-Bold", "SplineSansMonoRoman-Light",
-  "SplineSansMonoRoman-Medium", "SplineSansMonoRoman-Regular",
-  "SplineSansMonoRoman-SemiBold",
+  "SplineSansMonoItalic-Bold", "SplineSansMonoItalic-Light",
+  "SplineSansMonoItalic-Medium", "SplineSansMonoItalic-Regular",
+  "SplineSansMonoItalic-SemiBold", "SplineSansMonoRoman-Bold",
+  "SplineSansMonoRoman-Light", "SplineSansMonoRoman-Medium",
+  "SplineSansMonoRoman-Regular", "SplineSansMonoRoman-SemiBold",
 ]
 
 [[ids.source]]

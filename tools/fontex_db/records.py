@@ -264,7 +264,8 @@ def _google(family: Family) -> dict:
         "dir": family.dir,
         "category": api["category"],
         "stroke": api.get("stroke"),
-        "classifications": api.get("classifications") or [],
+        # Sorted: Google's order alternates between fetches
+        "classifications": sorted(api.get("classifications") or []),
         "display_name": api.get("displayName"),
         "primary_script": api.get("primaryScript") or None,
         "primary_language": api.get("primaryLanguage") or None,

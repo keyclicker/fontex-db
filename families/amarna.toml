@@ -56,8 +56,11 @@ features = [
 google = "Amarna"
 fontsource = "amarna"
 postscript = [
-  "Amarna-Bold", "Amarna-ExtraLight", "Amarna-Italic", "Amarna-Light",
-  "Amarna-Medium", "Amarna-Regular", "Amarna-SemiBold", "Amarna-Thin",
+  "Amarna-Bold", "Amarna-BoldItalic", "Amarna-ExtraLight",
+  "Amarna-ExtraLightItalic", "Amarna-Italic", "Amarna-Light",
+  "Amarna-LightItalic", "Amarna-Medium", "Amarna-MediumItalic",
+  "Amarna-Regular", "Amarna-SemiBold", "Amarna-SemiBoldItalic",
+  "Amarna-Thin", "Amarna-ThinItalic",
 ]
 
 [[ids.source]]

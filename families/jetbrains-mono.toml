@@ -63,10 +63,13 @@ google = "JetBrains Mono"
 fontsource = "jetbrains-mono"
 postscript = [
   "JetBrainsMono-Italic", "JetBrainsMono-Regular",
-  "JetBrainsMonoRoman-Bold", "JetBrainsMonoRoman-ExtraBold",
-  "JetBrainsMonoRoman-ExtraLight", "JetBrainsMonoRoman-Light",
-  "JetBrainsMonoRoman-Medium", "JetBrainsMonoRoman-Regular",
-  "JetBrainsMonoRoman-Thin",
+  "JetBrainsMonoItalic-Bold", "JetBrainsMonoItalic-ExtraBold",
+  "JetBrainsMonoItalic-ExtraLight", "JetBrainsMonoItalic-Light",
+  "JetBrainsMonoItalic-Medium", "JetBrainsMonoItalic-Regular",
+  "JetBrainsMonoItalic-Thin", "JetBrainsMonoRoman-Bold",
+  "JetBrainsMonoRoman-ExtraBold", "JetBrainsMonoRoman-ExtraLight",
+  "JetBrainsMonoRoman-Light", "JetBrainsMonoRoman-Medium",
+  "JetBrainsMonoRoman-Regular", "JetBrainsMonoRoman-Thin",
 ]
 
 [[ids.source]]

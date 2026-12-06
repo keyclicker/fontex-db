@@ -58,9 +58,12 @@ features = ["ccmp", "kern", "mark", "mkmk"]
 google = "Tiny5"
 fontsource = "tiny5"
 postscript = [
-  "Tiny5-Black", "Tiny5-Bold", "Tiny5-ExtraBold", "Tiny5-ExtraLight",
-  "Tiny5-Italic", "Tiny5-Light", "Tiny5-Medium", "Tiny5-Regular",
-  "Tiny5-SemiBold", "Tiny5-Thin",
+  "Tiny5-Black", "Tiny5-BlackItalic", "Tiny5-Bold", "Tiny5-BoldItalic",
+  "Tiny5-ExtraBold", "Tiny5-ExtraBoldItalic", "Tiny5-ExtraLight",
+  "Tiny5-ExtraLightItalic", "Tiny5-Italic", "Tiny5-Light",
+  "Tiny5-LightItalic", "Tiny5-Medium", "Tiny5-MediumItalic",
+  "Tiny5-Regular", "Tiny5-SemiBold", "Tiny5-SemiBoldItalic", "Tiny5-Thin",
+  "Tiny5-ThinItalic",
 ]
 
 [[ids.source]]

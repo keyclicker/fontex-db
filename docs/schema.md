@@ -116,7 +116,7 @@ places.
 | --- | --- | --- |
 | `google` | Google's family name | Google catalogue |
 | `fontsource` | Fontsource's id | `api.fontsource.org/v1/fonts` |
-| `postscript` | PostScript names of every served face and named instance | `METADATA.pb` `post_script_name`, `fvar` instances |
+| `postscript` | PostScript names of every served face, and of named instances where a variable file stores them (derived names are left out) | `METADATA.pb` `post_script_name`, `fvar` instances |
 | `[[source]]` | Per source: `from`, the file's `family` (name ID 16, else 1), `vendor` (`OS/2` `achVendID`), `manufacturer` (name ID 8), `version` (name ID 5), `copyright`; email addresses removed from both | the measured file; `copyright` from `METADATA.pb` |
 
 ### `[mood]`: tier 3, Google's opinion

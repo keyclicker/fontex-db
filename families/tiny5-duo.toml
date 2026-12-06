@@ -52,10 +52,12 @@ features = ["ccmp", "kern", "mark", "mkmk"]
 [ids]
 google = "Tiny5 Duo"
 postscript = [
-  "Tiny5Duo-Black", "Tiny5Duo-Bold", "Tiny5Duo-ExtraBold",
-  "Tiny5Duo-ExtraLight", "Tiny5Duo-Italic", "Tiny5Duo-Light",
-  "Tiny5Duo-Medium", "Tiny5Duo-Regular", "Tiny5Duo-SemiBold",
-  "Tiny5Duo-Thin",
+  "Tiny5Duo-Black", "Tiny5Duo-BlackItalic", "Tiny5Duo-Bold",
+  "Tiny5Duo-BoldItalic", "Tiny5Duo-ExtraBold", "Tiny5Duo-ExtraBoldItalic",
+  "Tiny5Duo-ExtraLight", "Tiny5Duo-ExtraLightItalic", "Tiny5Duo-Italic",
+  "Tiny5Duo-Light", "Tiny5Duo-LightItalic", "Tiny5Duo-Medium",
+  "Tiny5Duo-MediumItalic", "Tiny5Duo-Regular", "Tiny5Duo-SemiBold",
+  "Tiny5Duo-SemiBoldItalic", "Tiny5Duo-Thin", "Tiny5Duo-ThinItalic",
 ]
 
 [[ids.source]]

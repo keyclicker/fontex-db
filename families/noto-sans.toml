@@ -66,10 +66,12 @@ features = [
 google = "Noto Sans"
 fontsource = "noto-sans"
 postscript = [
-  "NotoSans-Black", "NotoSans-Bold", "NotoSans-ExtraBold",
-  "NotoSans-ExtraLight", "NotoSans-Italic", "NotoSans-Light",
-  "NotoSans-Medium", "NotoSans-Regular", "NotoSans-SemiBold",
-  "NotoSans-Thin",
+  "NotoSans-Black", "NotoSans-BlackItalic", "NotoSans-Bold",
+  "NotoSans-BoldItalic", "NotoSans-ExtraBold", "NotoSans-ExtraBoldItalic",
+  "NotoSans-ExtraLight", "NotoSans-ExtraLightItalic", "NotoSans-Italic",
+  "NotoSans-Light", "NotoSans-LightItalic", "NotoSans-Medium",
+  "NotoSans-MediumItalic", "NotoSans-Regular", "NotoSans-SemiBold",
+  "NotoSans-SemiBoldItalic", "NotoSans-Thin", "NotoSans-ThinItalic",
 ]
 
 [[ids.source]]

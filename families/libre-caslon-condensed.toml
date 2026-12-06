@@ -55,9 +55,10 @@ features = [
 google = "Libre Caslon Condensed"
 fontsource = "libre-caslon-condensed"
 postscript = [
-  "LibreCaslonCondensed-Bold", "LibreCaslonCondensed-Italic",
-  "LibreCaslonCondensed-Medium", "LibreCaslonCondensed-Regular",
-  "LibreCaslonCondensed-SemiBold",
+  "LibreCaslonCondensed-Bold", "LibreCaslonCondensed-BoldItalic",
+  "LibreCaslonCondensed-Italic", "LibreCaslonCondensed-Medium",
+  "LibreCaslonCondensed-MediumItalic", "LibreCaslonCondensed-Regular",
+  "LibreCaslonCondensed-SemiBold", "LibreCaslonCondensed-SemiBoldItalic",
 ]
 
 [[ids.source]]

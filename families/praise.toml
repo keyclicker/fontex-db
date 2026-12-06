@@ -73,7 +73,7 @@ specimen = "https://fonts.google.com/specimen/Praise"
 about = "https://fonts.google.com/specimen/Praise/about"
 dir = "ofl/praise"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

@@ -59,8 +59,11 @@ features = [
 google = "Bitter"
 fontsource = "bitter"
 postscript = [
-  "Bitter-Black", "Bitter-Bold", "Bitter-ExtraBold", "Bitter-ExtraLight",
-  "Bitter-Light", "Bitter-Medium", "Bitter-Regular", "Bitter-SemiBold",
+  "Bitter-Black", "Bitter-BlackItalic", "Bitter-Bold", "Bitter-BoldItalic",
+  "Bitter-ExtraBold", "Bitter-ExtraBoldItalic", "Bitter-ExtraLight",
+  "Bitter-ExtraLightItalic", "Bitter-Italic", "Bitter-Light",
+  "Bitter-LightItalic", "Bitter-Medium", "Bitter-MediumItalic",
+  "Bitter-Regular", "Bitter-SemiBold", "Bitter-SemiBoldItalic",
   "Bitter-Thin", "Bitter-ThinItalic",
 ]
 

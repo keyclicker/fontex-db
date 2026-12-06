@@ -58,11 +58,16 @@ features = [
 google = "Piazzolla"
 fontsource = "piazzolla"
 postscript = [
-  "Piazzolla-Thin", "Piazzolla-ThinItalic", "PiazzollaRoman-Black",
-  "PiazzollaRoman-Bold", "PiazzollaRoman-ExtraBold",
-  "PiazzollaRoman-ExtraLight", "PiazzollaRoman-Light",
-  "PiazzollaRoman-Medium", "PiazzollaRoman-Regular",
-  "PiazzollaRoman-SemiBold", "PiazzollaRoman-Thin",
+  "Piazzolla-Thin", "Piazzolla-ThinItalic", "PiazzollaItalic-Black",
+  "PiazzollaItalic-Bold", "PiazzollaItalic-ExtraBold",
+  "PiazzollaItalic-ExtraLight", "PiazzollaItalic-Light",
+  "PiazzollaItalic-Medium", "PiazzollaItalic-Regular",
+  "PiazzollaItalic-SemiBold", "PiazzollaItalic-Thin",
+  "PiazzollaRoman-Black", "PiazzollaRoman-Bold",
+  "PiazzollaRoman-ExtraBold", "PiazzollaRoman-ExtraLight",
+  "PiazzollaRoman-Light", "PiazzollaRoman-Medium",
+  "PiazzollaRoman-Regular", "PiazzollaRoman-SemiBold",
+  "PiazzollaRoman-Thin",
 ]
 
 [[ids.source]]

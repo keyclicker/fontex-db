@@ -63,7 +63,9 @@ features = [
 google = "Brygada 1918"
 fontsource = "brygada-1918"
 postscript = [
-  "Brygada1918-Italic", "Brygada1918-Regular", "Brygada1918Roman-Bold",
+  "Brygada1918-Italic", "Brygada1918-Regular", "Brygada1918Italic-Bold",
+  "Brygada1918Italic-Medium", "Brygada1918Italic-Regular",
+  "Brygada1918Italic-SemiBold", "Brygada1918Roman-Bold",
   "Brygada1918Roman-Medium", "Brygada1918Roman-Regular",
   "Brygada1918Roman-SemiBold",
 ]

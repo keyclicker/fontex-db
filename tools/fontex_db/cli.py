@@ -78,5 +78,5 @@ def _run(step: str, args) -> None:
         for problem in problems:
             print(problem, file=sys.stderr)
         if problems:
-            sys.exit(f"check failed: {len(problems)} problems")
+            sys.exit(f"check failed: {len(problems)} problem(s)")
         print("  all files valid", file=sys.stderr)

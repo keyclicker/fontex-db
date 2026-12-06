@@ -53,11 +53,16 @@ features = [
 google = "Azeret Mono"
 fontsource = "azeret-mono"
 postscript = [
-  "AzeretMono-Thin", "AzeretMono-ThinItalic", "AzeretMonoRoman-Black",
-  "AzeretMonoRoman-Bold", "AzeretMonoRoman-ExtraBold",
-  "AzeretMonoRoman-ExtraLight", "AzeretMonoRoman-Light",
-  "AzeretMonoRoman-Medium", "AzeretMonoRoman-Regular",
-  "AzeretMonoRoman-SemiBold", "AzeretMonoRoman-Thin",
+  "AzeretMono-Thin", "AzeretMono-ThinItalic", "AzeretMonoItalic-Black",
+  "AzeretMonoItalic-Bold", "AzeretMonoItalic-ExtraBold",
+  "AzeretMonoItalic-ExtraLight", "AzeretMonoItalic-Light",
+  "AzeretMonoItalic-Medium", "AzeretMonoItalic-Regular",
+  "AzeretMonoItalic-SemiBold", "AzeretMonoItalic-Thin",
+  "AzeretMonoRoman-Black", "AzeretMonoRoman-Bold",
+  "AzeretMonoRoman-ExtraBold", "AzeretMonoRoman-ExtraLight",
+  "AzeretMonoRoman-Light", "AzeretMonoRoman-Medium",
+  "AzeretMonoRoman-Regular", "AzeretMonoRoman-SemiBold",
+  "AzeretMonoRoman-Thin",
 ]
 
 [[ids.source]]

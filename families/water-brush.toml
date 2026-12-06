@@ -79,7 +79,7 @@ specimen = "https://fonts.google.com/specimen/Water+Brush"
 about = "https://fonts.google.com/specimen/Water+Brush/about"
 dir = "ofl/waterbrush"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

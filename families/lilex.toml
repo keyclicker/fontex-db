@@ -67,8 +67,11 @@ features = [
 google = "Lilex"
 fontsource = "lilex"
 postscript = [
-  "Lilex-Bold", "Lilex-ExtraLight", "Lilex-Italic", "Lilex-Light",
-  "Lilex-Medium", "Lilex-Regular", "Lilex-SemiBold", "Lilex-Thin",
+  "Lilex-Bold", "Lilex-BoldItalic", "Lilex-ExtraLight",
+  "Lilex-ExtraLightItalic", "Lilex-Italic", "Lilex-Light",
+  "Lilex-LightItalic", "Lilex-Medium", "Lilex-MediumItalic",
+  "Lilex-Regular", "Lilex-SemiBold", "Lilex-SemiBoldItalic", "Lilex-Thin",
+  "Lilex-ThinItalic",
 ]
 
 [[ids.source]]

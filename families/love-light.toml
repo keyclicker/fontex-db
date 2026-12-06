@@ -80,7 +80,7 @@ specimen = "https://fonts.google.com/specimen/Love+Light"
 about = "https://fonts.google.com/specimen/Love+Light/about"
 dir = "ofl/lovelight"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

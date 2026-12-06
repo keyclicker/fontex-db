@@ -63,8 +63,9 @@ features = [
 google = "Cal Sans"
 fontsource = "cal-sans"
 postscript = [
-  "CalSans-Bold", "CalSans-Italic", "CalSans-Medium", "CalSans-Regular",
-  "CalSans-SemiBold",
+  "CalSans-Bold", "CalSans-BoldItalic", "CalSans-Italic", "CalSans-Medium",
+  "CalSans-MediumItalic", "CalSans-Regular", "CalSans-SemiBold",
+  "CalSans-SemiBoldItalic",
 ]
 
 [[ids.source]]

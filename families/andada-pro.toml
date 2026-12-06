@@ -61,9 +61,12 @@ features = [
 google = "Andada Pro"
 fontsource = "andada-pro"
 postscript = [
-  "AndadaPro-Italic", "AndadaPro-Regular", "AndadaProRoman-Bold",
-  "AndadaProRoman-ExtraBold", "AndadaProRoman-Medium",
-  "AndadaProRoman-Regular", "AndadaProRoman-SemiBold",
+  "AndadaPro-Italic", "AndadaPro-Regular", "AndadaProItalic-Bold",
+  "AndadaProItalic-ExtraBold", "AndadaProItalic-Medium",
+  "AndadaProItalic-Regular", "AndadaProItalic-SemiBold",
+  "AndadaProRoman-Bold", "AndadaProRoman-ExtraBold",
+  "AndadaProRoman-Medium", "AndadaProRoman-Regular",
+  "AndadaProRoman-SemiBold",
 ]
 
 [[ids.source]]

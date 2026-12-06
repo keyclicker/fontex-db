@@ -57,7 +57,11 @@ features = [
 google = "Urbanist"
 fontsource = "urbanist"
 postscript = [
-  "Urbanist-Italic", "Urbanist-Regular", "UrbanistRoman-Black",
+  "Urbanist-Italic", "Urbanist-Regular", "UrbanistItalic-Black",
+  "UrbanistItalic-Bold", "UrbanistItalic-ExtraBold",
+  "UrbanistItalic-ExtraLight", "UrbanistItalic-Light",
+  "UrbanistItalic-Medium", "UrbanistItalic-Regular",
+  "UrbanistItalic-SemiBold", "UrbanistItalic-Thin", "UrbanistRoman-Black",
   "UrbanistRoman-Bold", "UrbanistRoman-ExtraBold",
   "UrbanistRoman-ExtraLight", "UrbanistRoman-Light",
   "UrbanistRoman-Medium", "UrbanistRoman-Regular",

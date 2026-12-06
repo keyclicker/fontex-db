@@ -60,7 +60,10 @@ features = [
 google = "Exo"
 fontsource = "exo"
 postscript = [
-  "Exo-Italic", "Exo-Regular", "ExoRoman-Black", "ExoRoman-Bold",
+  "Exo-Italic", "Exo-Regular", "ExoItalic-Black", "ExoItalic-Bold",
+  "ExoItalic-ExtraBold", "ExoItalic-ExtraLight", "ExoItalic-Light",
+  "ExoItalic-Medium", "ExoItalic-Regular", "ExoItalic-SemiBold",
+  "ExoItalic-Thin", "ExoRoman-Black", "ExoRoman-Bold",
   "ExoRoman-ExtraBold", "ExoRoman-ExtraLight", "ExoRoman-Light",
   "ExoRoman-Medium", "ExoRoman-Regular", "ExoRoman-SemiBold",
   "ExoRoman-Thin",

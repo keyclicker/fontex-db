@@ -56,8 +56,10 @@ features = [
 google = "Geom"
 fontsource = "geom"
 postscript = [
-  "Geom-Black", "Geom-Bold", "Geom-ExtraBold", "Geom-Italic", "Geom-Light",
-  "Geom-Medium", "Geom-Regular", "Geom-SemiBold",
+  "Geom-Black", "Geom-BlackItalic", "Geom-Bold", "Geom-BoldItalic",
+  "Geom-ExtraBold", "Geom-ExtraBoldItalic", "Geom-Italic", "Geom-Light",
+  "Geom-LightItalic", "Geom-Medium", "Geom-MediumItalic", "Geom-Regular",
+  "Geom-SemiBold", "Geom-SemiBoldItalic",
 ]
 
 [[ids.source]]

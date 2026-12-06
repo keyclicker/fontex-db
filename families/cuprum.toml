@@ -56,8 +56,8 @@ features = [
 google = "Cuprum"
 fontsource = "cuprum"
 postscript = [
-  "Cuprum-Italic", "Cuprum-Regular", "CuprumRoman-Bold",
-  "CuprumRoman-Regular",
+  "Cuprum-Italic", "Cuprum-Regular", "CuprumItalic-Bold",
+  "CuprumItalic-Regular", "CuprumRoman-Bold", "CuprumRoman-Regular",
 ]
 
 [[ids.source]]

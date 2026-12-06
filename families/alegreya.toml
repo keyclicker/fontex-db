@@ -63,7 +63,9 @@ features = [
 google = "Alegreya"
 fontsource = "alegreya"
 postscript = [
-  "Alegreya-Italic", "Alegreya-Regular", "AlegreyaRoman-Black",
+  "Alegreya-Italic", "Alegreya-Regular", "AlegreyaItalic-Black",
+  "AlegreyaItalic-Bold", "AlegreyaItalic-ExtraBold",
+  "AlegreyaItalic-Medium", "AlegreyaItalic-Regular", "AlegreyaRoman-Black",
   "AlegreyaRoman-Bold", "AlegreyaRoman-ExtraBold", "AlegreyaRoman-Medium",
   "AlegreyaRoman-Regular",
 ]

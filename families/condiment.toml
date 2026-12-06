@@ -68,7 +68,7 @@ specimen = "https://fonts.google.com/specimen/Condiment"
 about = "https://fonts.google.com/specimen/Condiment/about"
 dir = "ofl/condiment"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

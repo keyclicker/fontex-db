@@ -77,7 +77,7 @@ about = "https://fonts.google.com/specimen/Major+Mono+Display/about"
 dir = "ofl/majormonodisplay"
 category = "Monospace"
 stroke = "Sans Serif"
-classifications = ["Monospace", "Display"]
+classifications = ["Display", "Monospace"]
 is_noto = false
 is_brand_font = false
 

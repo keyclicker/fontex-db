@@ -58,11 +58,15 @@ google = "MuseoModerno"
 fontsource = "museomoderno"
 postscript = [
   "MuseoModerno-Thin", "MuseoModerno-ThinItalic",
-  "MuseoModernoRoman-Black", "MuseoModernoRoman-Bold",
-  "MuseoModernoRoman-ExtraBold", "MuseoModernoRoman-ExtraLight",
-  "MuseoModernoRoman-Light", "MuseoModernoRoman-Medium",
-  "MuseoModernoRoman-Regular", "MuseoModernoRoman-SemiBold",
-  "MuseoModernoRoman-Thin",
+  "MuseoModernoItalic-Black", "MuseoModernoItalic-Bold",
+  "MuseoModernoItalic-ExtraBold", "MuseoModernoItalic-ExtraLight",
+  "MuseoModernoItalic-Light", "MuseoModernoItalic-Medium",
+  "MuseoModernoItalic-Regular", "MuseoModernoItalic-SemiBold",
+  "MuseoModernoItalic-Thin", "MuseoModernoRoman-Black",
+  "MuseoModernoRoman-Bold", "MuseoModernoRoman-ExtraBold",
+  "MuseoModernoRoman-ExtraLight", "MuseoModernoRoman-Light",
+  "MuseoModernoRoman-Medium", "MuseoModernoRoman-Regular",
+  "MuseoModernoRoman-SemiBold", "MuseoModernoRoman-Thin",
 ]
 
 [[ids.source]]

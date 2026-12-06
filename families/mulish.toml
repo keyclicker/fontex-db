@@ -59,7 +59,10 @@ features = [
 google = "Mulish"
 fontsource = "mulish"
 postscript = [
-  "Mulish-ExtraLight", "Mulish-ExtraLightItalic", "MulishRoman-Black",
+  "Mulish-ExtraLight", "Mulish-ExtraLightItalic", "MulishItalic-Black",
+  "MulishItalic-Bold", "MulishItalic-ExtraBlack", "MulishItalic-ExtraBold",
+  "MulishItalic-ExtraLight", "MulishItalic-Light", "MulishItalic-Medium",
+  "MulishItalic-Regular", "MulishItalic-SemiBold", "MulishRoman-Black",
   "MulishRoman-Bold", "MulishRoman-ExtraBlack", "MulishRoman-ExtraBold",
   "MulishRoman-ExtraLight", "MulishRoman-Light", "MulishRoman-Medium",
   "MulishRoman-Regular", "MulishRoman-SemiBold",

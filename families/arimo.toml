@@ -55,8 +55,9 @@ features = ["aalt", "ccmp", "dlig", "kern", "locl", "mark", "mkmk"]
 google = "Arimo"
 fontsource = "arimo"
 postscript = [
-  "Arimo-Bold", "Arimo-Italic", "Arimo-Medium", "Arimo-Regular",
-  "Arimo-SemiBold",
+  "Arimo-Bold", "Arimo-BoldItalic", "Arimo-Italic", "Arimo-Medium",
+  "Arimo-MediumItalic", "Arimo-Regular", "Arimo-SemiBold",
+  "Arimo-SemiBoldItalic",
 ]
 
 [[ids.source]]

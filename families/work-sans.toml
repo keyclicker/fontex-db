@@ -62,7 +62,11 @@ features = [
 google = "Work Sans"
 fontsource = "work-sans"
 postscript = [
-  "WorkSans-Italic", "WorkSans-Regular", "WorkSansRoman-Black",
+  "WorkSans-Italic", "WorkSans-Regular", "WorkSansItalic-Black",
+  "WorkSansItalic-Bold", "WorkSansItalic-ExtraBold",
+  "WorkSansItalic-ExtraLight", "WorkSansItalic-Light",
+  "WorkSansItalic-Medium", "WorkSansItalic-Regular",
+  "WorkSansItalic-SemiBold", "WorkSansItalic-Thin", "WorkSansRoman-Black",
   "WorkSansRoman-Bold", "WorkSansRoman-ExtraBold",
   "WorkSansRoman-ExtraLight", "WorkSansRoman-Light",
   "WorkSansRoman-Medium", "WorkSansRoman-Regular",

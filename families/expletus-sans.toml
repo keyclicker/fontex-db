@@ -59,7 +59,9 @@ features = [
 google = "Expletus Sans"
 fontsource = "expletus-sans"
 postscript = [
-  "ExpletusSans-Italic", "ExpletusSans-Regular", "ExpletusSansRoman-Bold",
+  "ExpletusSans-Italic", "ExpletusSans-Regular", "ExpletusSansItalic-Bold",
+  "ExpletusSansItalic-Medium", "ExpletusSansItalic-Regular",
+  "ExpletusSansItalic-SemiBold", "ExpletusSansRoman-Bold",
   "ExpletusSansRoman-Medium", "ExpletusSansRoman-Regular",
   "ExpletusSansRoman-SemiBold",
 ]

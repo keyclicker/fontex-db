@@ -65,7 +65,10 @@ fontsource = "nunito"
 postscript = [
   "Nunito-Black", "Nunito-Bold", "Nunito-ExtraBold", "Nunito-ExtraLight",
   "Nunito-ExtraLightItalic", "Nunito-Light", "Nunito-Medium",
-  "Nunito-Regular", "Nunito-SemiBold",
+  "Nunito-Regular", "Nunito-SemiBold", "NunitoItalic-Black",
+  "NunitoItalic-Bold", "NunitoItalic-ExtraBold", "NunitoItalic-ExtraLight",
+  "NunitoItalic-Light", "NunitoItalic-Medium", "NunitoItalic-Regular",
+  "NunitoItalic-SemiBold",
 ]
 
 [[ids.source]]

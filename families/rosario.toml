@@ -58,9 +58,10 @@ features = [
 google = "Rosario"
 fontsource = "rosario"
 postscript = [
-  "Rosario-Italic", "Rosario-Regular", "RosarioRoman-Bold",
-  "RosarioRoman-Light", "RosarioRoman-Medium", "RosarioRoman-Regular",
-  "RosarioRoman-SemiBold",
+  "Rosario-Italic", "Rosario-Regular", "RosarioItalic-Bold",
+  "RosarioItalic-Light", "RosarioItalic-Medium", "RosarioItalic-Regular",
+  "RosarioItalic-SemiBold", "RosarioRoman-Bold", "RosarioRoman-Light",
+  "RosarioRoman-Medium", "RosarioRoman-Regular", "RosarioRoman-SemiBold",
 ]
 
 [[ids.source]]

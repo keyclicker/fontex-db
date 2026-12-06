@@ -74,10 +74,13 @@ Latn = 551
 google = "Chiron Sung HK"
 fontsource = "chiron-sung-hk"
 postscript = [
-  "ChironSungHK-Black", "ChironSungHK-Bold", "ChironSungHK-ExtraBold",
-  "ChironSungHK-ExtraLight", "ChironSungHK-ExtraLightItalic",
-  "ChironSungHK-Light", "ChironSungHK-Medium", "ChironSungHK-Regular",
-  "ChironSungHK-SemiBold",
+  "ChironSungHK-Black", "ChironSungHK-BlackItalic", "ChironSungHK-Bold",
+  "ChironSungHK-BoldItalic", "ChironSungHK-ExtraBold",
+  "ChironSungHK-ExtraBoldItalic", "ChironSungHK-ExtraLight",
+  "ChironSungHK-ExtraLightItalic", "ChironSungHK-Italic",
+  "ChironSungHK-Light", "ChironSungHK-LightItalic", "ChironSungHK-Medium",
+  "ChironSungHK-MediumItalic", "ChironSungHK-Regular",
+  "ChironSungHK-SemiBold", "ChironSungHK-SemiBoldItalic",
 ]
 
 [[ids.source]]

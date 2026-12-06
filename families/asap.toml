@@ -63,9 +63,11 @@ features = [
 google = "Asap"
 fontsource = "asap"
 postscript = [
-  "Asap-Black", "Asap-Bold", "Asap-ExtraBold", "Asap-ExtraLight",
-  "Asap-Italic", "Asap-Light", "Asap-Medium", "Asap-Regular",
-  "Asap-SemiBold", "Asap-Thin",
+  "Asap-Black", "Asap-BlackItalic", "Asap-Bold", "Asap-BoldItalic",
+  "Asap-ExtraBold", "Asap-ExtraBoldItalic", "Asap-ExtraLight",
+  "Asap-ExtraLightItalic", "Asap-Italic", "Asap-Light", "Asap-LightItalic",
+  "Asap-Medium", "Asap-MediumItalic", "Asap-Regular", "Asap-SemiBold",
+  "Asap-SemiBoldItalic", "Asap-Thin", "Asap-ThinItalic",
 ]
 
 [[ids.source]]

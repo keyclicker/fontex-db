@@ -56,10 +56,13 @@ features = [
 google = "Saira"
 fontsource = "saira"
 postscript = [
-  "Saira-Thin", "Saira-ThinItalic", "SairaRoman-Black", "SairaRoman-Bold",
-  "SairaRoman-ExtraBold", "SairaRoman-ExtraLight", "SairaRoman-Light",
-  "SairaRoman-Medium", "SairaRoman-Regular", "SairaRoman-SemiBold",
-  "SairaRoman-Thin",
+  "Saira-Thin", "Saira-ThinItalic", "SairaItalic-Black",
+  "SairaItalic-Bold", "SairaItalic-ExtraBold", "SairaItalic-ExtraLight",
+  "SairaItalic-Light", "SairaItalic-Medium", "SairaItalic-Regular",
+  "SairaItalic-SemiBold", "SairaItalic-Thin", "SairaRoman-Black",
+  "SairaRoman-Bold", "SairaRoman-ExtraBold", "SairaRoman-ExtraLight",
+  "SairaRoman-Light", "SairaRoman-Medium", "SairaRoman-Regular",
+  "SairaRoman-SemiBold", "SairaRoman-Thin",
 ]
 
 [[ids.source]]

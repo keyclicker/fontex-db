@@ -58,9 +58,11 @@ features = [
 google = "Epunda Sans"
 fontsource = "epunda-sans"
 postscript = [
-  "EpundaSans-Black", "EpundaSans-Bold", "EpundaSans-ExtraBold",
-  "EpundaSans-Light", "EpundaSans-LightItalic", "EpundaSans-Medium",
-  "EpundaSans-Regular", "EpundaSans-SemiBold",
+  "EpundaSans-Black", "EpundaSans-BlackItalic", "EpundaSans-Bold",
+  "EpundaSans-BoldItalic", "EpundaSans-ExtraBold",
+  "EpundaSans-ExtraBoldItalic", "EpundaSans-Italic", "EpundaSans-Light",
+  "EpundaSans-LightItalic", "EpundaSans-Medium", "EpundaSans-MediumItalic",
+  "EpundaSans-Regular", "EpundaSans-SemiBold", "EpundaSans-SemiBoldItalic",
 ]
 
 [[ids.source]]

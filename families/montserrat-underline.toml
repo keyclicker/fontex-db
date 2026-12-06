@@ -58,10 +58,14 @@ features = [
 google = "Montserrat Underline"
 fontsource = "montserrat-underline"
 postscript = [
-  "MontserratUnderline-Black", "MontserratUnderline-Bold",
-  "MontserratUnderline-ExtraBold", "MontserratUnderline-ExtraLight",
-  "MontserratUnderline-Light", "MontserratUnderline-Medium",
-  "MontserratUnderline-Regular", "MontserratUnderline-SemiBold",
+  "MontserratUnderline-Black", "MontserratUnderline-BlackItalic",
+  "MontserratUnderline-Bold", "MontserratUnderline-BoldItalic",
+  "MontserratUnderline-ExtraBold", "MontserratUnderline-ExtraBoldItalic",
+  "MontserratUnderline-ExtraLight", "MontserratUnderline-ExtraLightItalic",
+  "MontserratUnderline-Italic", "MontserratUnderline-Light",
+  "MontserratUnderline-LightItalic", "MontserratUnderline-Medium",
+  "MontserratUnderline-MediumItalic", "MontserratUnderline-Regular",
+  "MontserratUnderline-SemiBold", "MontserratUnderline-SemiBoldItalic",
   "MontserratUnderline-Thin", "MontserratUnderline-ThinItalic",
 ]
 

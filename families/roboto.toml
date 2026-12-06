@@ -63,13 +63,20 @@ features = [
 google = "Roboto"
 fontsource = "roboto"
 postscript = [
-  "Roboto-Black", "Roboto-Bold", "Roboto-CondensedBlack",
-  "Roboto-CondensedBold", "Roboto-CondensedExtraBold",
-  "Roboto-CondensedExtraLight", "Roboto-CondensedLight",
-  "Roboto-CondensedMedium", "Roboto-CondensedRegular",
-  "Roboto-CondensedSemiBold", "Roboto-CondensedThin", "Roboto-ExtraBold",
-  "Roboto-ExtraLight", "Roboto-Italic", "Roboto-Light", "Roboto-Medium",
-  "Roboto-Regular", "Roboto-SemiBold", "Roboto-Thin",
+  "Roboto-Black", "Roboto-BlackItalic", "Roboto-Bold", "Roboto-BoldItalic",
+  "Roboto-CondensedBlack", "Roboto-CondensedBlackItalic",
+  "Roboto-CondensedBold", "Roboto-CondensedBoldItalic",
+  "Roboto-CondensedExtraBold", "Roboto-CondensedExtraBoldItalic",
+  "Roboto-CondensedExtraLight", "Roboto-CondensedExtraLightItalic",
+  "Roboto-CondensedItalic", "Roboto-CondensedLight",
+  "Roboto-CondensedLightItalic", "Roboto-CondensedMedium",
+  "Roboto-CondensedMediumItalic", "Roboto-CondensedRegular",
+  "Roboto-CondensedSemiBold", "Roboto-CondensedSemiBoldItalic",
+  "Roboto-CondensedThin", "Roboto-CondensedThinItalic", "Roboto-ExtraBold",
+  "Roboto-ExtraBoldItalic", "Roboto-ExtraLight", "Roboto-ExtraLightItalic",
+  "Roboto-Italic", "Roboto-Light", "Roboto-LightItalic", "Roboto-Medium",
+  "Roboto-MediumItalic", "Roboto-Regular", "Roboto-SemiBold",
+  "Roboto-SemiBoldItalic", "Roboto-Thin", "Roboto-ThinItalic",
 ]
 
 [[ids.source]]

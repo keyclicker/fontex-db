@@ -61,11 +61,16 @@ features = [
 google = "Public Sans"
 fontsource = "public-sans"
 postscript = [
-  "PublicSans-Thin", "PublicSans-ThinItalic", "PublicSansRoman-Black",
-  "PublicSansRoman-Bold", "PublicSansRoman-ExtraBold",
-  "PublicSansRoman-ExtraLight", "PublicSansRoman-Light",
-  "PublicSansRoman-Medium", "PublicSansRoman-Regular",
-  "PublicSansRoman-SemiBold", "PublicSansRoman-Thin",
+  "PublicSans-Thin", "PublicSans-ThinItalic", "PublicSansItalic-Black",
+  "PublicSansItalic-Bold", "PublicSansItalic-ExtraBold",
+  "PublicSansItalic-ExtraLight", "PublicSansItalic-Light",
+  "PublicSansItalic-Medium", "PublicSansItalic-Regular",
+  "PublicSansItalic-SemiBold", "PublicSansItalic-Thin",
+  "PublicSansRoman-Black", "PublicSansRoman-Bold",
+  "PublicSansRoman-ExtraBold", "PublicSansRoman-ExtraLight",
+  "PublicSansRoman-Light", "PublicSansRoman-Medium",
+  "PublicSansRoman-Regular", "PublicSansRoman-SemiBold",
+  "PublicSansRoman-Thin",
 ]
 
 [[ids.source]]

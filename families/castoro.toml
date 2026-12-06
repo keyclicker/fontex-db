@@ -60,8 +60,9 @@ features = [
 google = "Castoro"
 fontsource = "castoro"
 postscript = [
-  "Castoro-Bold", "Castoro-Italic", "Castoro-Medium", "Castoro-Regular",
-  "Castoro-SemiBold",
+  "Castoro-Bold", "Castoro-BoldItalic", "Castoro-Italic", "Castoro-Medium",
+  "Castoro-MediumItalic", "Castoro-Regular", "Castoro-SemiBold",
+  "Castoro-SemiBoldItalic",
 ]
 
 [[ids.source]]

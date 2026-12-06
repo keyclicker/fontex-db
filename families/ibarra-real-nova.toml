@@ -58,8 +58,9 @@ google = "Ibarra Real Nova"
 fontsource = "ibarra-real-nova"
 postscript = [
   "IbarraRealNova-Italic", "IbarraRealNova-Regular",
-  "IbarraRealNovaRoman-Bold", "IbarraRealNovaRoman-Regular",
-  "IbarraRealNovaRoman-SemiBold",
+  "IbarraRealNovaItalic-Bold", "IbarraRealNovaItalic-Regular",
+  "IbarraRealNovaItalic-SemiBold", "IbarraRealNovaRoman-Bold",
+  "IbarraRealNovaRoman-Regular", "IbarraRealNovaRoman-SemiBold",
 ]
 
 [[ids.source]]

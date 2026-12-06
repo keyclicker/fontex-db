@@ -105,7 +105,7 @@ const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
 ```
 
 Records are TOML; any TOML parser reads them. `dist/` is small:
-`index.json` 86 KB and `match.json` 72 KB gzipped.
+`index.json` 88 KB and `match.json` 74 KB gzipped.
 
 **Recognising an installed font** with `dist/match.json` (load it only
 when local fonts are listed):
@@ -135,7 +135,7 @@ is old (a day for Google's catalogue and repository, six days for view
 counts); `fontex-db fetch --force` asks anyway. Google's repository is a
 shallow clone without file contents: only the blobs a step reads are
 downloaded, in batches, and a font is measured once per version. A
-first run downloads about 600 MB and takes a few minutes; a warm rerun
+first run downloads about 700 MB and takes about a minute; a warm rerun
 makes no requests.
 
 ## Sources

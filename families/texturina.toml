@@ -59,11 +59,16 @@ features = [
 google = "Texturina"
 fontsource = "texturina"
 postscript = [
-  "Texturina-Medium", "Texturina-MediumItalic", "TexturinaRoman-Black",
-  "TexturinaRoman-Bold", "TexturinaRoman-ExtraBold",
-  "TexturinaRoman-ExtraLight", "TexturinaRoman-Light",
-  "TexturinaRoman-Medium", "TexturinaRoman-Regular",
-  "TexturinaRoman-SemiBold", "TexturinaRoman-Thin",
+  "Texturina-Medium", "Texturina-MediumItalic", "TexturinaItalic-Black",
+  "TexturinaItalic-Bold", "TexturinaItalic-ExtraBold",
+  "TexturinaItalic-ExtraLight", "TexturinaItalic-Light",
+  "TexturinaItalic-Medium", "TexturinaItalic-Regular",
+  "TexturinaItalic-SemiBold", "TexturinaItalic-Thin",
+  "TexturinaRoman-Black", "TexturinaRoman-Bold",
+  "TexturinaRoman-ExtraBold", "TexturinaRoman-ExtraLight",
+  "TexturinaRoman-Light", "TexturinaRoman-Medium",
+  "TexturinaRoman-Regular", "TexturinaRoman-SemiBold",
+  "TexturinaRoman-Thin",
 ]
 
 [[ids.source]]

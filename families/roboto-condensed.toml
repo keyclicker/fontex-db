@@ -60,11 +60,15 @@ features = [
 google = "Roboto Condensed"
 fontsource = "roboto-condensed"
 postscript = [
-  "RobotoCondensed-Black", "RobotoCondensed-Bold",
-  "RobotoCondensed-ExtraBold", "RobotoCondensed-ExtraLight",
+  "RobotoCondensed-Black", "RobotoCondensed-BlackItalic",
+  "RobotoCondensed-Bold", "RobotoCondensed-BoldItalic",
+  "RobotoCondensed-ExtraBold", "RobotoCondensed-ExtraBoldItalic",
+  "RobotoCondensed-ExtraLight", "RobotoCondensed-ExtraLightItalic",
   "RobotoCondensed-Italic", "RobotoCondensed-Light",
-  "RobotoCondensed-Medium", "RobotoCondensed-Regular",
-  "RobotoCondensed-SemiBold", "RobotoCondensed-Thin",
+  "RobotoCondensed-LightItalic", "RobotoCondensed-Medium",
+  "RobotoCondensed-MediumItalic", "RobotoCondensed-Regular",
+  "RobotoCondensed-SemiBold", "RobotoCondensed-SemiBoldItalic",
+  "RobotoCondensed-Thin", "RobotoCondensed-ThinItalic",
 ]
 
 [[ids.source]]

@@ -53,10 +53,14 @@ features = [
 google = "Saira Stencil"
 fontsource = "saira-stencil"
 postscript = [
-  "SairaStencil-Black", "SairaStencil-Bold", "SairaStencil-ExtraBold",
-  "SairaStencil-ExtraLight", "SairaStencil-Light", "SairaStencil-Medium",
-  "SairaStencil-Regular", "SairaStencil-SemiBold", "SairaStencil-Thin",
-  "SairaStencil-ThinItalic",
+  "SairaStencil-Black", "SairaStencil-BlackItalic", "SairaStencil-Bold",
+  "SairaStencil-BoldItalic", "SairaStencil-ExtraBold",
+  "SairaStencil-ExtraBoldItalic", "SairaStencil-ExtraLight",
+  "SairaStencil-ExtraLightItalic", "SairaStencil-Italic",
+  "SairaStencil-Light", "SairaStencil-LightItalic", "SairaStencil-Medium",
+  "SairaStencil-MediumItalic", "SairaStencil-Regular",
+  "SairaStencil-SemiBold", "SairaStencil-SemiBoldItalic",
+  "SairaStencil-Thin", "SairaStencil-ThinItalic",
 ]
 
 [[ids.source]]

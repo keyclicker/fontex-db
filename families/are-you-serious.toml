@@ -64,7 +64,7 @@ specimen = "https://fonts.google.com/specimen/Are+You+Serious"
 about = "https://fonts.google.com/specimen/Are+You+Serious/about"
 dir = "ofl/areyouserious"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

@@ -64,9 +64,12 @@ features = [
 google = "IBM Plex Sans"
 fontsource = "ibm-plex-sans"
 postscript = [
-  "IBMPlexSans-Bold", "IBMPlexSans-ExtraLight", "IBMPlexSans-Italic",
-  "IBMPlexSans-Light", "IBMPlexSans-Medium", "IBMPlexSans-Regular",
-  "IBMPlexSans-SemiBold", "IBMPlexSans-Thin",
+  "IBMPlexSans-Bold", "IBMPlexSans-BoldItalic", "IBMPlexSans-ExtraLight",
+  "IBMPlexSans-ExtraLightItalic", "IBMPlexSans-Italic",
+  "IBMPlexSans-Light", "IBMPlexSans-LightItalic", "IBMPlexSans-Medium",
+  "IBMPlexSans-MediumItalic", "IBMPlexSans-Regular",
+  "IBMPlexSans-SemiBold", "IBMPlexSans-SemiBoldItalic", "IBMPlexSans-Thin",
+  "IBMPlexSans-ThinItalic",
 ]
 
 [[ids.source]]

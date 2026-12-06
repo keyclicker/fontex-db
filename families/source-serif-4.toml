@@ -64,7 +64,11 @@ features = [
 google = "Source Serif 4"
 fontsource = "source-serif-4"
 postscript = [
-  "SourceSerif4Italic-Italic", "SourceSerif4Roman-Black",
+  "SourceSerif4Italic-Black", "SourceSerif4Italic-Bold",
+  "SourceSerif4Italic-ExtraBold", "SourceSerif4Italic-ExtraLight",
+  "SourceSerif4Italic-Italic", "SourceSerif4Italic-Light",
+  "SourceSerif4Italic-Medium", "SourceSerif4Italic-Regular",
+  "SourceSerif4Italic-SemiBold", "SourceSerif4Roman-Black",
   "SourceSerif4Roman-Bold", "SourceSerif4Roman-ExtraBold",
   "SourceSerif4Roman-ExtraLight", "SourceSerif4Roman-Light",
   "SourceSerif4Roman-Medium", "SourceSerif4Roman-Regular",

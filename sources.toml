@@ -1,6 +1,6 @@
 # Pins of every source the data was built from. Written by `fontex-db records`.
 
-measures = { tool = "fontex-db measure v3", fonttools = "4.69.1" }
+measures = { tool = "fontex-db measure v5", fonttools = "4.69.1" }
 
 [google-fonts-repo]
 url = "https://github.com/google/fonts"

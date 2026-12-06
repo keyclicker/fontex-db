@@ -62,8 +62,11 @@ features = [
 google = "Pliant"
 fontsource = "pliant"
 postscript = [
-  "Pliant-Black", "Pliant-Bold", "Pliant-ExtraBold", "Pliant-ExtraLight",
-  "Pliant-Light", "Pliant-Medium", "Pliant-Regular", "Pliant-SemiBold",
+  "Pliant-Black", "Pliant-BlackItalic", "Pliant-Bold", "Pliant-BoldItalic",
+  "Pliant-ExtraBold", "Pliant-ExtraBoldItalic", "Pliant-ExtraLight",
+  "Pliant-ExtraLightItalic", "Pliant-Italic", "Pliant-Light",
+  "Pliant-LightItalic", "Pliant-Medium", "Pliant-MediumItalic",
+  "Pliant-Regular", "Pliant-SemiBold", "Pliant-SemiBoldItalic",
   "Pliant-Thin", "Pliant-ThinItalic",
 ]
 

@@ -53,9 +53,10 @@ features = [
 google = "Mohave"
 fontsource = "mohave"
 postscript = [
-  "Mohave-Light", "Mohave-LightItalic", "MohaveRoman-Bold",
-  "MohaveRoman-Light", "MohaveRoman-Medium", "MohaveRoman-Regular",
-  "MohaveRoman-SemiBold",
+  "Mohave-Light", "Mohave-LightItalic", "MohaveItalic-Bold",
+  "MohaveItalic-Light", "MohaveItalic-Medium", "MohaveItalic-Regular",
+  "MohaveItalic-SemiBold", "MohaveRoman-Bold", "MohaveRoman-Light",
+  "MohaveRoman-Medium", "MohaveRoman-Regular", "MohaveRoman-SemiBold",
 ]
 
 [[ids.source]]

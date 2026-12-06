@@ -56,10 +56,14 @@ features = [
 google = "Josefin Sans"
 fontsource = "josefin-sans"
 postscript = [
-  "JosefinSans-Thin", "JosefinSans-ThinItalic", "JosefinSansRoman-Bold",
-  "JosefinSansRoman-ExtraLight", "JosefinSansRoman-Light",
-  "JosefinSansRoman-Medium", "JosefinSansRoman-Regular",
-  "JosefinSansRoman-SemiBold", "JosefinSansRoman-Thin",
+  "JosefinSans-Thin", "JosefinSans-ThinItalic", "JosefinSansItalic-Bold",
+  "JosefinSansItalic-ExtraLight", "JosefinSansItalic-Light",
+  "JosefinSansItalic-Medium", "JosefinSansItalic-Regular",
+  "JosefinSansItalic-SemiBold", "JosefinSansItalic-Thin",
+  "JosefinSansRoman-Bold", "JosefinSansRoman-ExtraLight",
+  "JosefinSansRoman-Light", "JosefinSansRoman-Medium",
+  "JosefinSansRoman-Regular", "JosefinSansRoman-SemiBold",
+  "JosefinSansRoman-Thin",
 ]
 
 [[ids.source]]

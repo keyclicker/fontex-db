@@ -50,10 +50,13 @@ features = [
 google = "Valley Sans"
 fontsource = "valley-sans"
 postscript = [
-  "ValleySans-Black", "ValleySans-Bold", "ValleySans-ExtraBold",
-  "ValleySans-ExtraLight", "ValleySans-Light", "ValleySans-Medium",
-  "ValleySans-Regular", "ValleySans-SemiBold", "ValleySans-Thin",
-  "ValleySans-ThinItalic",
+  "ValleySans-Black", "ValleySans-BlackItalic", "ValleySans-Bold",
+  "ValleySans-BoldItalic", "ValleySans-ExtraBold",
+  "ValleySans-ExtraBoldItalic", "ValleySans-ExtraLight",
+  "ValleySans-ExtraLightItalic", "ValleySans-Italic", "ValleySans-Light",
+  "ValleySans-LightItalic", "ValleySans-Medium", "ValleySans-MediumItalic",
+  "ValleySans-Regular", "ValleySans-SemiBold", "ValleySans-SemiBoldItalic",
+  "ValleySans-Thin", "ValleySans-ThinItalic",
 ]
 
 [[ids.source]]

@@ -64,9 +64,13 @@ features = [
 google = "Zalando Sans"
 fontsource = "zalando-sans"
 postscript = [
-  "ZalandoSans-Black", "ZalandoSans-Bold", "ZalandoSans-ExtraBold",
-  "ZalandoSans-ExtraLight", "ZalandoSans-Italic", "ZalandoSans-Light",
-  "ZalandoSans-Medium", "ZalandoSans-Regular", "ZalandoSans-SemiBold",
+  "ZalandoSans-Black", "ZalandoSans-BlackItalic", "ZalandoSans-Bold",
+  "ZalandoSans-BoldItalic", "ZalandoSans-ExtraBold",
+  "ZalandoSans-ExtraBoldItalic", "ZalandoSans-ExtraLight",
+  "ZalandoSans-ExtraLightItalic", "ZalandoSans-Italic",
+  "ZalandoSans-Light", "ZalandoSans-LightItalic", "ZalandoSans-Medium",
+  "ZalandoSans-MediumItalic", "ZalandoSans-Regular",
+  "ZalandoSans-SemiBold", "ZalandoSans-SemiBoldItalic",
 ]
 
 [[ids.source]]

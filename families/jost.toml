@@ -57,7 +57,10 @@ features = ["kern", "ss01", "tnum"]
 google = "Jost"
 fontsource = "jost"
 postscript = [
-  "Jost-Italic", "Jost-Regular", "JostRoman-Black", "JostRoman-Bold",
+  "Jost-Italic", "Jost-Regular", "JostItalic-Black", "JostItalic-Bold",
+  "JostItalic-ExtraBold", "JostItalic-ExtraLight", "JostItalic-Light",
+  "JostItalic-Medium", "JostItalic-Regular", "JostItalic-SemiBold",
+  "JostItalic-Thin", "JostRoman-Black", "JostRoman-Bold",
   "JostRoman-ExtraBold", "JostRoman-ExtraLight", "JostRoman-Light",
   "JostRoman-Medium", "JostRoman-Regular", "JostRoman-SemiBold",
   "JostRoman-Thin",

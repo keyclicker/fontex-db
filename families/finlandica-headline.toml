@@ -60,10 +60,14 @@ features = [
 google = "Finlandica Headline"
 fontsource = "finlandica-headline"
 postscript = [
-  "FinlandicaHeadline-Black", "FinlandicaHeadline-Bold",
-  "FinlandicaHeadline-ExtraBold", "FinlandicaHeadline-ExtraLight",
-  "FinlandicaHeadline-Light", "FinlandicaHeadline-Medium",
-  "FinlandicaHeadline-Regular", "FinlandicaHeadline-SemiBold",
+  "FinlandicaHeadline-Black", "FinlandicaHeadline-BlackItalic",
+  "FinlandicaHeadline-Bold", "FinlandicaHeadline-BoldItalic",
+  "FinlandicaHeadline-ExtraBold", "FinlandicaHeadline-ExtraBoldItalic",
+  "FinlandicaHeadline-ExtraLight", "FinlandicaHeadline-ExtraLightItalic",
+  "FinlandicaHeadline-Italic", "FinlandicaHeadline-Light",
+  "FinlandicaHeadline-LightItalic", "FinlandicaHeadline-Medium",
+  "FinlandicaHeadline-MediumItalic", "FinlandicaHeadline-Regular",
+  "FinlandicaHeadline-SemiBold", "FinlandicaHeadline-SemiBoldItalic",
   "FinlandicaHeadline-Thin", "FinlandicaHeadline-ThinItalic",
 ]
 

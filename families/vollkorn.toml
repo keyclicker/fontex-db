@@ -62,8 +62,11 @@ features = [
 google = "Vollkorn"
 fontsource = "vollkorn"
 postscript = [
-  "Vollkorn-Italic", "Vollkorn-Regular", "VollkornRoman-Black",
-  "VollkornRoman-Bold", "VollkornRoman-ExtraBold", "VollkornRoman-Medium",
+  "Vollkorn-Italic", "Vollkorn-Regular", "VollkornItalic-Black",
+  "VollkornItalic-Bold", "VollkornItalic-ExtraBold",
+  "VollkornItalic-Medium", "VollkornItalic-Regular",
+  "VollkornItalic-SemiBold", "VollkornRoman-Black", "VollkornRoman-Bold",
+  "VollkornRoman-ExtraBold", "VollkornRoman-Medium",
   "VollkornRoman-Regular", "VollkornRoman-SemiBold",
 ]
 

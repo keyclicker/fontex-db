@@ -61,9 +61,11 @@ features = [
 google = "Host Grotesk"
 fontsource = "host-grotesk"
 postscript = [
-  "HostGrotesk-Bold", "HostGrotesk-ExtraBold", "HostGrotesk-Light",
-  "HostGrotesk-LightItalic", "HostGrotesk-Medium", "HostGrotesk-Regular",
-  "HostGrotesk-SemiBold",
+  "HostGrotesk-Bold", "HostGrotesk-BoldItalic", "HostGrotesk-ExtraBold",
+  "HostGrotesk-ExtraBoldItalic", "HostGrotesk-Italic", "HostGrotesk-Light",
+  "HostGrotesk-LightItalic", "HostGrotesk-Medium",
+  "HostGrotesk-MediumItalic", "HostGrotesk-Regular",
+  "HostGrotesk-SemiBold", "HostGrotesk-SemiBoldItalic",
 ]
 
 [[ids.source]]

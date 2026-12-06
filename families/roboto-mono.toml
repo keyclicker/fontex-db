@@ -58,9 +58,11 @@ features = ["smcp"]
 google = "Roboto Mono"
 fontsource = "roboto-mono"
 postscript = [
-  "RobotoMono-Bold", "RobotoMono-ExtraLight", "RobotoMono-Italic",
-  "RobotoMono-Light", "RobotoMono-Medium", "RobotoMono-Regular",
-  "RobotoMono-SemiBold", "RobotoMono-Thin",
+  "RobotoMono-Bold", "RobotoMono-BoldItalic", "RobotoMono-ExtraLight",
+  "RobotoMono-ExtraLightItalic", "RobotoMono-Italic", "RobotoMono-Light",
+  "RobotoMono-LightItalic", "RobotoMono-Medium", "RobotoMono-MediumItalic",
+  "RobotoMono-Regular", "RobotoMono-SemiBold", "RobotoMono-SemiBoldItalic",
+  "RobotoMono-Thin", "RobotoMono-ThinItalic",
 ]
 
 [[ids.source]]

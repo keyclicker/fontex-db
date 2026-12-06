@@ -58,7 +58,11 @@ features = [
 google = "Crimson Pro"
 fontsource = "crimson-pro"
 postscript = [
-  "CrimsonPro-Italic", "CrimsonPro-Regular", "CrimsonProRoman-Black",
+  "CrimsonPro-Italic", "CrimsonPro-Regular", "CrimsonProItalic-Black",
+  "CrimsonProItalic-Bold", "CrimsonProItalic-ExtraBold",
+  "CrimsonProItalic-ExtraLight", "CrimsonProItalic-Light",
+  "CrimsonProItalic-Medium", "CrimsonProItalic-Regular",
+  "CrimsonProItalic-SemiBold", "CrimsonProRoman-Black",
   "CrimsonProRoman-Bold", "CrimsonProRoman-ExtraBold",
   "CrimsonProRoman-ExtraLight", "CrimsonProRoman-Light",
   "CrimsonProRoman-Medium", "CrimsonProRoman-Regular",

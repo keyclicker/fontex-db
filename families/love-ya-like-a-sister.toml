@@ -62,7 +62,7 @@ specimen = "https://fonts.google.com/specimen/Love+Ya+Like+A+Sister"
 about = "https://fonts.google.com/specimen/Love+Ya+Like+A+Sister/about"
 dir = "ofl/loveyalikeasister"
 category = "Display"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

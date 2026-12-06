@@ -47,9 +47,12 @@ features = [
 [ids]
 google = "Xmind"
 postscript = [
-  "Xmind-Black", "Xmind-Bold", "Xmind-ExtraBold", "Xmind-ExtraLight",
-  "Xmind-Italic", "Xmind-Light", "Xmind-Medium", "Xmind-Regular",
-  "Xmind-SemiBold", "Xmind-Thin",
+  "Xmind-Black", "Xmind-BlackItalic", "Xmind-Bold", "Xmind-BoldItalic",
+  "Xmind-ExtraBold", "Xmind-ExtraBoldItalic", "Xmind-ExtraLight",
+  "Xmind-ExtraLightItalic", "Xmind-Italic", "Xmind-Light",
+  "Xmind-LightItalic", "Xmind-Medium", "Xmind-MediumItalic",
+  "Xmind-Regular", "Xmind-SemiBold", "Xmind-SemiBoldItalic", "Xmind-Thin",
+  "Xmind-ThinItalic",
 ]
 
 [[ids.source]]

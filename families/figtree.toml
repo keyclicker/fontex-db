@@ -58,9 +58,11 @@ features = [
 google = "Figtree"
 fontsource = "figtree"
 postscript = [
-  "Figtree-Black", "Figtree-Bold", "Figtree-ExtraBold", "Figtree-Light",
-  "Figtree-LightItalic", "Figtree-Medium", "Figtree-Regular",
-  "Figtree-SemiBold",
+  "Figtree-Black", "Figtree-BlackItalic", "Figtree-Bold",
+  "Figtree-BoldItalic", "Figtree-ExtraBold", "Figtree-ExtraBoldItalic",
+  "Figtree-Italic", "Figtree-Light", "Figtree-LightItalic",
+  "Figtree-Medium", "Figtree-MediumItalic", "Figtree-Regular",
+  "Figtree-SemiBold", "Figtree-SemiBoldItalic",
 ]
 
 [[ids.source]]

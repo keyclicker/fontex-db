@@ -60,7 +60,11 @@ features = [
 google = "Overpass"
 fontsource = "overpass"
 postscript = [
-  "Overpass-Italic", "Overpass-Regular", "OverpassRoman-Black",
+  "Overpass-Italic", "Overpass-Regular", "OverpassItalic-Black",
+  "OverpassItalic-Bold", "OverpassItalic-ExtraBold",
+  "OverpassItalic-ExtraLight", "OverpassItalic-Light",
+  "OverpassItalic-Medium", "OverpassItalic-Regular",
+  "OverpassItalic-SemiBold", "OverpassItalic-Thin", "OverpassRoman-Black",
   "OverpassRoman-Bold", "OverpassRoman-ExtraBold",
   "OverpassRoman-ExtraLight", "OverpassRoman-Light",
   "OverpassRoman-Medium", "OverpassRoman-Regular",

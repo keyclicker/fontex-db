@@ -59,7 +59,11 @@ features = [
 google = "Petrona"
 fontsource = "petrona"
 postscript = [
-  "Petrona-Italic", "Petrona-Regular", "PetronaRoman-Black",
+  "Petrona-Italic", "Petrona-Regular", "PetronaItalic-Black",
+  "PetronaItalic-Bold", "PetronaItalic-ExtraBold",
+  "PetronaItalic-ExtraLight", "PetronaItalic-Light",
+  "PetronaItalic-Medium", "PetronaItalic-Regular",
+  "PetronaItalic-SemiBold", "PetronaItalic-Thin", "PetronaRoman-Black",
   "PetronaRoman-Bold", "PetronaRoman-ExtraBold", "PetronaRoman-ExtraLight",
   "PetronaRoman-Light", "PetronaRoman-Medium", "PetronaRoman-Regular",
   "PetronaRoman-SemiBold", "PetronaRoman-Thin",

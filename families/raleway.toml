@@ -60,7 +60,11 @@ features = [
 google = "Raleway"
 fontsource = "raleway"
 postscript = [
-  "Raleway-Thin", "Raleway-ThinItalic", "RalewayRoman-Black",
+  "Raleway-Thin", "Raleway-ThinItalic", "RalewayItalic-Black",
+  "RalewayItalic-Bold", "RalewayItalic-ExtraBold",
+  "RalewayItalic-ExtraLight", "RalewayItalic-Light",
+  "RalewayItalic-Medium", "RalewayItalic-Regular",
+  "RalewayItalic-SemiBold", "RalewayItalic-Thin", "RalewayRoman-Black",
   "RalewayRoman-Bold", "RalewayRoman-ExtraBold", "RalewayRoman-ExtraLight",
   "RalewayRoman-Light", "RalewayRoman-Medium", "RalewayRoman-Regular",
   "RalewayRoman-SemiBold", "RalewayRoman-Thin",

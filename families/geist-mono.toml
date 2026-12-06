@@ -59,10 +59,13 @@ features = [
 google = "Geist Mono"
 fontsource = "geist-mono"
 postscript = [
-  "GeistMono-Black", "GeistMono-Bold", "GeistMono-ExtraBold",
-  "GeistMono-ExtraLight", "GeistMono-Italic", "GeistMono-Light",
-  "GeistMono-Medium", "GeistMono-Regular", "GeistMono-SemiBold",
-  "GeistMono-Thin",
+  "GeistMono-Black", "GeistMono-BlackItalic", "GeistMono-Bold",
+  "GeistMono-BoldItalic", "GeistMono-ExtraBold",
+  "GeistMono-ExtraBoldItalic", "GeistMono-ExtraLight",
+  "GeistMono-ExtraLightItalic", "GeistMono-Italic", "GeistMono-Light",
+  "GeistMono-LightItalic", "GeistMono-Medium", "GeistMono-MediumItalic",
+  "GeistMono-Regular", "GeistMono-SemiBold", "GeistMono-SemiBoldItalic",
+  "GeistMono-Thin", "GeistMono-ThinItalic",
 ]
 
 [[ids.source]]

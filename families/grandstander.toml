@@ -59,11 +59,15 @@ google = "Grandstander"
 fontsource = "grandstander"
 postscript = [
   "Grandstander-Thin", "Grandstander-ThinItalic",
-  "GrandstanderRoman-Black", "GrandstanderRoman-Bold",
-  "GrandstanderRoman-ExtraBold", "GrandstanderRoman-ExtraLight",
-  "GrandstanderRoman-Light", "GrandstanderRoman-Medium",
-  "GrandstanderRoman-Regular", "GrandstanderRoman-SemiBold",
-  "GrandstanderRoman-Thin",
+  "GrandstanderItalic-Black", "GrandstanderItalic-Bold",
+  "GrandstanderItalic-ExtraBold", "GrandstanderItalic-ExtraLight",
+  "GrandstanderItalic-Light", "GrandstanderItalic-Medium",
+  "GrandstanderItalic-Regular", "GrandstanderItalic-SemiBold",
+  "GrandstanderItalic-Thin", "GrandstanderRoman-Black",
+  "GrandstanderRoman-Bold", "GrandstanderRoman-ExtraBold",
+  "GrandstanderRoman-ExtraLight", "GrandstanderRoman-Light",
+  "GrandstanderRoman-Medium", "GrandstanderRoman-Regular",
+  "GrandstanderRoman-SemiBold", "GrandstanderRoman-Thin",
 ]
 
 [[ids.source]]
@@ -84,7 +88,7 @@ specimen = "https://fonts.google.com/specimen/Grandstander"
 about = "https://fonts.google.com/specimen/Grandstander/about"
 dir = "ofl/grandstander"
 category = "Display"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

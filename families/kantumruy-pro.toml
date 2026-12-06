@@ -57,10 +57,14 @@ features = [
 google = "Kantumruy Pro"
 fontsource = "kantumruy-pro"
 postscript = [
-  "KantumruyPro-Italic", "KantumruyPro-Regular", "KantumruyProRoman-Bold",
-  "KantumruyProRoman-ExtraLight", "KantumruyProRoman-Light",
-  "KantumruyProRoman-Medium", "KantumruyProRoman-Regular",
-  "KantumruyProRoman-SemiBold", "KantumruyProRoman-Thin",
+  "KantumruyPro-Italic", "KantumruyPro-Regular", "KantumruyProItalic-Bold",
+  "KantumruyProItalic-ExtraLight", "KantumruyProItalic-Light",
+  "KantumruyProItalic-Medium", "KantumruyProItalic-Regular",
+  "KantumruyProItalic-SemiBold", "KantumruyProItalic-Thin",
+  "KantumruyProRoman-Bold", "KantumruyProRoman-ExtraLight",
+  "KantumruyProRoman-Light", "KantumruyProRoman-Medium",
+  "KantumruyProRoman-Regular", "KantumruyProRoman-SemiBold",
+  "KantumruyProRoman-Thin",
 ]
 
 [[ids.source]]

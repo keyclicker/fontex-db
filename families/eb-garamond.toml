@@ -63,8 +63,10 @@ features = [
 google = "EB Garamond"
 fontsource = "eb-garamond"
 postscript = [
-  "EBGaramond-Bold", "EBGaramond-ExtraBold", "EBGaramond-Italic",
-  "EBGaramond-Medium", "EBGaramond-Regular", "EBGaramond-SemiBold",
+  "EBGaramond-Bold", "EBGaramond-BoldItalic", "EBGaramond-ExtraBold",
+  "EBGaramond-ExtraBoldItalic", "EBGaramond-Italic", "EBGaramond-Medium",
+  "EBGaramond-MediumItalic", "EBGaramond-Regular", "EBGaramond-SemiBold",
+  "EBGaramond-SemiBoldItalic",
 ]
 
 [[ids.source]]

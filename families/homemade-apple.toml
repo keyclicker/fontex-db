@@ -73,7 +73,7 @@ specimen = "https://fonts.google.com/specimen/Homemade+Apple"
 about = "https://fonts.google.com/specimen/Homemade+Apple/about"
 dir = "apache/homemadeapple"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

@@ -61,8 +61,10 @@ google = "Fraunces"
 fontsource = "fraunces"
 postscript = [
   "Fraunces-9ptBlack", "Fraunces-9ptBlackItalic", "Fraunces-Black",
-  "Fraunces-Bold", "Fraunces-Light", "Fraunces-Regular",
-  "Fraunces-SemiBold", "Fraunces-Thin",
+  "Fraunces-BlackItalic", "Fraunces-Bold", "Fraunces-BoldItalic",
+  "Fraunces-Italic", "Fraunces-Light", "Fraunces-LightItalic",
+  "Fraunces-Regular", "Fraunces-SemiBold", "Fraunces-SemiBoldItalic",
+  "Fraunces-Thin", "Fraunces-ThinItalic",
 ]
 
 [[ids.source]]

@@ -71,7 +71,7 @@ specimen = "https://fonts.google.com/specimen/Sarina"
 about = "https://fonts.google.com/specimen/Sarina/about"
 dir = "ofl/sarina"
 category = "Display"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

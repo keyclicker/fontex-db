@@ -83,7 +83,7 @@ specimen = "https://fonts.google.com/specimen/Luxurious+Script"
 about = "https://fonts.google.com/specimen/Luxurious+Script/about"
 dir = "ofl/luxuriousscript"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

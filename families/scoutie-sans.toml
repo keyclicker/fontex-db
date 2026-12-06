@@ -50,9 +50,12 @@ features = [
 google = "Scoutie Sans"
 fontsource = "scoutie-sans"
 postscript = [
-  "ScoutieSans-Bold", "ScoutieSans-ExtraBold", "ScoutieSans-ExtraLight",
-  "ScoutieSans-ExtraLightItalic", "ScoutieSans-Light",
-  "ScoutieSans-Medium", "ScoutieSans-Regular", "ScoutieSans-SemiBold",
+  "ScoutieSans-Bold", "ScoutieSans-BoldItalic", "ScoutieSans-ExtraBold",
+  "ScoutieSans-ExtraBoldItalic", "ScoutieSans-ExtraLight",
+  "ScoutieSans-ExtraLightItalic", "ScoutieSans-Italic",
+  "ScoutieSans-Light", "ScoutieSans-LightItalic", "ScoutieSans-Medium",
+  "ScoutieSans-MediumItalic", "ScoutieSans-Regular",
+  "ScoutieSans-SemiBold", "ScoutieSans-SemiBoldItalic",
 ]
 
 [[ids.source]]

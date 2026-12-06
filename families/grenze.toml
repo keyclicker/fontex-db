@@ -57,9 +57,12 @@ features = [
 google = "Grenze"
 fontsource = "grenze"
 postscript = [
-  "Grenze-Black", "Grenze-Bold", "Grenze-ExtraBold", "Grenze-ExtraLight",
-  "Grenze-Italic", "Grenze-Light", "Grenze-Medium", "Grenze-Regular",
-  "Grenze-SemiBold", "Grenze-Thin",
+  "Grenze-Black", "Grenze-BlackItalic", "Grenze-Bold", "Grenze-BoldItalic",
+  "Grenze-ExtraBold", "Grenze-ExtraBoldItalic", "Grenze-ExtraLight",
+  "Grenze-ExtraLightItalic", "Grenze-Italic", "Grenze-Light",
+  "Grenze-LightItalic", "Grenze-Medium", "Grenze-MediumItalic",
+  "Grenze-Regular", "Grenze-SemiBold", "Grenze-SemiBoldItalic",
+  "Grenze-Thin", "Grenze-ThinItalic",
 ]
 
 [[ids.source]]

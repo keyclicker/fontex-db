@@ -59,6 +59,9 @@ google = "Playfair Display"
 fontsource = "playfair-display"
 postscript = [
   "PlayfairDisplay-Italic", "PlayfairDisplay-Regular",
+  "PlayfairDisplayItalic-Black", "PlayfairDisplayItalic-Bold",
+  "PlayfairDisplayItalic-ExtraBold", "PlayfairDisplayItalic-Medium",
+  "PlayfairDisplayItalic-Regular", "PlayfairDisplayItalic-SemiBold",
   "PlayfairDisplayRoman-Black", "PlayfairDisplayRoman-Bold",
   "PlayfairDisplayRoman-ExtraBold", "PlayfairDisplayRoman-Medium",
   "PlayfairDisplayRoman-Regular", "PlayfairDisplayRoman-SemiBold",

@@ -67,7 +67,7 @@ specimen = "https://fonts.google.com/specimen/Waiting+for+the+Sunrise"
 about = "https://fonts.google.com/specimen/Waiting+for+the+Sunrise/about"
 dir = "ofl/waitingforthesunrise"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

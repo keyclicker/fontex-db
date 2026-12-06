@@ -58,11 +58,16 @@ features = [
 google = "Alumni Sans"
 fontsource = "alumni-sans"
 postscript = [
-  "AlumniSans-Thin", "AlumniSans-ThinItalic", "AlumniSansRoman-Black",
-  "AlumniSansRoman-Bold", "AlumniSansRoman-ExtraBold",
-  "AlumniSansRoman-ExtraLight", "AlumniSansRoman-Light",
-  "AlumniSansRoman-Medium", "AlumniSansRoman-Regular",
-  "AlumniSansRoman-SemiBold", "AlumniSansRoman-Thin",
+  "AlumniSans-Thin", "AlumniSans-ThinItalic", "AlumniSansItalic-Black",
+  "AlumniSansItalic-Bold", "AlumniSansItalic-ExtraBold",
+  "AlumniSansItalic-ExtraLight", "AlumniSansItalic-Light",
+  "AlumniSansItalic-Medium", "AlumniSansItalic-Regular",
+  "AlumniSansItalic-SemiBold", "AlumniSansItalic-Thin",
+  "AlumniSansRoman-Black", "AlumniSansRoman-Bold",
+  "AlumniSansRoman-ExtraBold", "AlumniSansRoman-ExtraLight",
+  "AlumniSansRoman-Light", "AlumniSansRoman-Medium",
+  "AlumniSansRoman-Regular", "AlumniSansRoman-SemiBold",
+  "AlumniSansRoman-Thin",
 ]
 
 [[ids.source]]

@@ -82,7 +82,7 @@ specimen = "https://fonts.google.com/specimen/Oregano"
 about = "https://fonts.google.com/specimen/Oregano/about"
 dir = "ofl/oregano"
 category = "Display"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

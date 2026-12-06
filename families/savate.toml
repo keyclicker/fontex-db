@@ -51,9 +51,11 @@ features = [
 google = "Savate"
 fontsource = "savate"
 postscript = [
-  "Savate-Black", "Savate-Bold", "Savate-ExtraBold", "Savate-ExtraLight",
-  "Savate-ExtraLightItalic", "Savate-Light", "Savate-Medium",
-  "Savate-Regular", "Savate-SemiBold",
+  "Savate-Black", "Savate-BlackItalic", "Savate-Bold", "Savate-BoldItalic",
+  "Savate-ExtraBold", "Savate-ExtraBoldItalic", "Savate-ExtraLight",
+  "Savate-ExtraLightItalic", "Savate-Italic", "Savate-Light",
+  "Savate-LightItalic", "Savate-Medium", "Savate-MediumItalic",
+  "Savate-Regular", "Savate-SemiBold", "Savate-SemiBoldItalic",
 ]
 
 [[ids.source]]

@@ -58,7 +58,11 @@ features = [
 google = "Gantari"
 fontsource = "gantari"
 postscript = [
-  "Gantari-Italic", "Gantari-Regular", "GantariRoman-Black",
+  "Gantari-Italic", "Gantari-Regular", "GantariItalic-Black",
+  "GantariItalic-Bold", "GantariItalic-ExtraBold",
+  "GantariItalic-ExtraLight", "GantariItalic-Light",
+  "GantariItalic-Medium", "GantariItalic-Regular",
+  "GantariItalic-SemiBold", "GantariItalic-Thin", "GantariRoman-Black",
   "GantariRoman-Bold", "GantariRoman-ExtraBold", "GantariRoman-ExtraLight",
   "GantariRoman-Light", "GantariRoman-Medium", "GantariRoman-Regular",
   "GantariRoman-SemiBold", "GantariRoman-Thin",

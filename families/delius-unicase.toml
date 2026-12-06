@@ -69,7 +69,7 @@ about = "https://fonts.google.com/specimen/Delius+Unicase/about"
 dir = "ofl/deliusunicase"
 category = "Handwriting"
 stroke = "Sans Serif"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

@@ -62,9 +62,12 @@ features = [
 google = "Ancizar Serif"
 fontsource = "ancizar-serif"
 postscript = [
-  "AncizarSerif-Black", "AncizarSerif-Bold", "AncizarSerif-ExtraBold",
+  "AncizarSerif-Black", "AncizarSerif-BlackItalic", "AncizarSerif-Bold",
+  "AncizarSerif-BoldItalic", "AncizarSerif-ExtraBold",
+  "AncizarSerif-ExtraBoldItalic", "AncizarSerif-Italic",
   "AncizarSerif-Light", "AncizarSerif-LightItalic", "AncizarSerif-Medium",
-  "AncizarSerif-Regular", "AncizarSerif-SemiBold",
+  "AncizarSerif-MediumItalic", "AncizarSerif-Regular",
+  "AncizarSerif-SemiBold", "AncizarSerif-SemiBoldItalic",
 ]
 
 [[ids.source]]

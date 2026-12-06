@@ -68,7 +68,7 @@ specimen = "https://fonts.google.com/specimen/Nova+Mono"
 about = "https://fonts.google.com/specimen/Nova+Mono/about"
 dir = "ofl/novamono"
 category = "Monospace"
-classifications = ["Monospace", "Display"]
+classifications = ["Display", "Monospace"]
 is_noto = false
 is_brand_font = false
 

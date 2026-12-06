@@ -77,7 +77,7 @@ specimen = "https://fonts.google.com/specimen/Sassy+Frass"
 about = "https://fonts.google.com/specimen/Sassy+Frass/about"
 dir = "ofl/sassyfrass"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

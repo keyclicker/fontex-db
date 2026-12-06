@@ -62,9 +62,11 @@ features = [
 google = "SN Pro"
 fontsource = "sn-pro"
 postscript = [
-  "SNPro-Black", "SNPro-Bold", "SNPro-ExtraBold", "SNPro-ExtraLight",
-  "SNPro-ExtraLightItalic", "SNPro-Light", "SNPro-Medium", "SNPro-Regular",
-  "SNPro-SemiBold",
+  "SNPro-Black", "SNPro-BlackItalic", "SNPro-Bold", "SNPro-BoldItalic",
+  "SNPro-ExtraBold", "SNPro-ExtraBoldItalic", "SNPro-ExtraLight",
+  "SNPro-ExtraLightItalic", "SNPro-Italic", "SNPro-Light",
+  "SNPro-LightItalic", "SNPro-Medium", "SNPro-MediumItalic",
+  "SNPro-Regular", "SNPro-SemiBold", "SNPro-SemiBoldItalic",
 ]
 
 [[ids.source]]

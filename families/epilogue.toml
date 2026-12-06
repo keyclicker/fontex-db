@@ -57,7 +57,11 @@ features = [
 google = "Epilogue"
 fontsource = "epilogue"
 postscript = [
-  "Epilogue-Italic", "Epilogue-Regular", "EpilogueRoman-Black",
+  "Epilogue-Italic", "Epilogue-Regular", "EpilogueItalic-Black",
+  "EpilogueItalic-Bold", "EpilogueItalic-ExtraBold",
+  "EpilogueItalic-ExtraLight", "EpilogueItalic-Light",
+  "EpilogueItalic-Medium", "EpilogueItalic-Regular",
+  "EpilogueItalic-SemiBold", "EpilogueItalic-Thin", "EpilogueRoman-Black",
   "EpilogueRoman-Bold", "EpilogueRoman-ExtraBold",
   "EpilogueRoman-ExtraLight", "EpilogueRoman-Light",
   "EpilogueRoman-Medium", "EpilogueRoman-Regular",

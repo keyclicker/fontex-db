@@ -47,10 +47,14 @@ features = [
 google = "Clarity City"
 fontsource = "clarity-city"
 postscript = [
-  "ClarityCity-Black", "ClarityCity-Bold", "ClarityCity-ExtraBold",
-  "ClarityCity-ExtraLight", "ClarityCity-Italic", "ClarityCity-Light",
-  "ClarityCity-Medium", "ClarityCity-Regular", "ClarityCity-SemiBold",
-  "ClarityCity-Thin",
+  "ClarityCity-Black", "ClarityCity-BlackItalic", "ClarityCity-Bold",
+  "ClarityCity-BoldItalic", "ClarityCity-ExtraBold",
+  "ClarityCity-ExtraBoldItalic", "ClarityCity-ExtraLight",
+  "ClarityCity-ExtraLightItalic", "ClarityCity-Italic",
+  "ClarityCity-Light", "ClarityCity-LightItalic", "ClarityCity-Medium",
+  "ClarityCity-MediumItalic", "ClarityCity-Regular",
+  "ClarityCity-SemiBold", "ClarityCity-SemiBoldItalic", "ClarityCity-Thin",
+  "ClarityCity-ThinItalic",
 ]
 
 [[ids.source]]

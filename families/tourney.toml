@@ -60,7 +60,11 @@ features = [
 google = "Tourney"
 fontsource = "tourney"
 postscript = [
-  "Tourney-Thin", "Tourney-ThinItalic", "TourneyRoman-Black",
+  "Tourney-Thin", "Tourney-ThinItalic", "TourneyItalic-Black",
+  "TourneyItalic-Bold", "TourneyItalic-ExtraBold",
+  "TourneyItalic-ExtraLight", "TourneyItalic-Light",
+  "TourneyItalic-Medium", "TourneyItalic-Regular",
+  "TourneyItalic-SemiBold", "TourneyItalic-Thin", "TourneyRoman-Black",
   "TourneyRoman-Bold", "TourneyRoman-ExtraBold", "TourneyRoman-ExtraLight",
   "TourneyRoman-Light", "TourneyRoman-Medium", "TourneyRoman-Regular",
   "TourneyRoman-SemiBold", "TourneyRoman-Thin",

@@ -57,9 +57,10 @@ features = [
 google = "Libre Baskerville"
 fontsource = "libre-baskerville"
 postscript = [
-  "LibreBaskerville-Bold", "LibreBaskerville-Italic",
-  "LibreBaskerville-Medium", "LibreBaskerville-Regular",
-  "LibreBaskerville-SemiBold",
+  "LibreBaskerville-Bold", "LibreBaskerville-BoldItalic",
+  "LibreBaskerville-Italic", "LibreBaskerville-Medium",
+  "LibreBaskerville-MediumItalic", "LibreBaskerville-Regular",
+  "LibreBaskerville-SemiBold", "LibreBaskerville-SemiBoldItalic",
 ]
 
 [[ids.source]]

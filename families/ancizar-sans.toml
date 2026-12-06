@@ -62,9 +62,13 @@ features = [
 google = "Ancizar Sans"
 fontsource = "ancizar-sans"
 postscript = [
-  "AncizarSans-Black", "AncizarSans-Bold", "AncizarSans-ExtraBold",
-  "AncizarSans-ExtraLight", "AncizarSans-Light", "AncizarSans-Medium",
-  "AncizarSans-Regular", "AncizarSans-SemiBold", "AncizarSans-Thin",
+  "AncizarSans-Black", "AncizarSans-BlackItalic", "AncizarSans-Bold",
+  "AncizarSans-BoldItalic", "AncizarSans-ExtraBold",
+  "AncizarSans-ExtraBoldItalic", "AncizarSans-ExtraLight",
+  "AncizarSans-ExtraLightItalic", "AncizarSans-Italic",
+  "AncizarSans-Light", "AncizarSans-LightItalic", "AncizarSans-Medium",
+  "AncizarSans-MediumItalic", "AncizarSans-Regular",
+  "AncizarSans-SemiBold", "AncizarSans-SemiBoldItalic", "AncizarSans-Thin",
   "AncizarSans-ThinItalic",
 ]
 

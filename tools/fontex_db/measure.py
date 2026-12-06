@@ -24,7 +24,7 @@ from .google import Catalog, Family
 from .paths import MEASURES
 
 # Bump when a measurement changes: older cache entries are ignored
-VERSION = 3
+VERSION = 5
 
 RAYS = 180            # directions sampled around the 'o'
 RAYS_VALID = 0.9      # share of them that must cross a plain ring
@@ -40,38 +40,61 @@ _COLOR_TABLES = ["COLR", "SVG ", "CBDT", "sbix"]
 # ----------------------------------------------------------------------
 
 def run(catalog: Catalog, only: set[str] | None = None) -> dict:
-    """Measure every family (or `only` these). Returns name → measures."""
-    chosen = {}
+    """Measure every family (or `only` these). Returns name → measures.
+
+    Besides the regular face, every variable file of a family is read
+    for the PostScript names of its named instances (`instances`):
+    Google serves those instances as static files.
+    """
+    chosen, variable = {}, {}
     for family in catalog.families.values():
         if only and family.name not in only:
             continue
         if pick := regular_file(family):
             chosen[family.name] = pick
+            variable[family.name] = _variable_files(family)
 
-    todo = {
-        name: (filename, oid) for name, (filename, oid) in chosen.items()
-        if not _cache_path(oid).exists()
-    }
-    gfrepo.ensure([oid for _filename, oid in todo.values()])
+    oids = {oid for _f, oid in chosen.values()}
+    oids |= {oid for files in variable.values() for _f, oid in files}
+    todo = sorted(oid for oid in oids if not _cache_path(oid).exists())
+    gfrepo.ensure(todo)
 
     if todo:
         print(f"  measuring {len(todo)} files", file=sys.stderr)
         with ProcessPoolExecutor(os.cpu_count()) as pool:
-            jobs = {pool.submit(_measure_blob, oid): name
-                    for name, (_filename, oid) in todo.items()}
-            for job, name in jobs.items():
+            jobs = {pool.submit(_measure_blob, oid): oid for oid in todo}
+            for job, oid in jobs.items():
                 try:
                     job.result()
                 except Exception as error:  # noqa: BLE001: report, go on
-                    print(f"  {name}: {error}", file=sys.stderr)
+                    print(f"  {oid}: {error}", file=sys.stderr)
 
     out = {}
     for name, (filename, oid) in chosen.items():
-        path = _cache_path(oid)
-        if path.exists():
-            out[name] = json.loads(path.read_text()) | {"file": filename}
+        if not (measures := _cached(oid)):
+            continue
+
+        instances = set(measures["identity"]["instances"])
+        for _filename, other in variable[name]:
+            instances |= set((_cached(other) or {}).get(
+                "identity", {}).get("instances", []))
+        measures["identity"]["instances"] = sorted(instances)
+        out[name] = measures | {"file": filename}
 
     return out
+
+
+def _variable_files(family: Family) -> list[tuple[str, str]]:
+    """(filename, blob id) of each variable font file the family serves."""
+    files = [textproto.first(f, "filename")
+             for f in (family.metadata or {}).get("fonts", [])]
+    return sorted({(f, family.files[f]) for f in files
+                   if f in family.files and "[" in f})
+
+
+def _cached(oid: str) -> dict | None:
+    path = _cache_path(oid)
+    return json.loads(path.read_text()) if path.exists() else None
 
 
 def regular_file(family: Family) -> tuple[str, str] | None:
@@ -171,6 +194,8 @@ def _identity(font: TTFont) -> dict:
 
     version = text(5) or ""
     number = re.search(r"\d+\.\d+", version)
+    # Named instances' PostScript names, where the file stores them.
+    # Names an instancer would derive are not facts: left out
     instances = []
     if "fvar" in font:
         for instance in font["fvar"].instances:

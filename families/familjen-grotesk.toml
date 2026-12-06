@@ -59,6 +59,8 @@ google = "Familjen Grotesk"
 fontsource = "familjen-grotesk"
 postscript = [
   "FamiljenGrotesk-Italic", "FamiljenGrotesk-Regular",
+  "FamiljenGroteskItalic-Bold", "FamiljenGroteskItalic-Medium",
+  "FamiljenGroteskItalic-Regular", "FamiljenGroteskItalic-SemiBold",
   "FamiljenGroteskRoman-Bold", "FamiljenGroteskRoman-Medium",
   "FamiljenGroteskRoman-Regular", "FamiljenGroteskRoman-SemiBold",
 ]

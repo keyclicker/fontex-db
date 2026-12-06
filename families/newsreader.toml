@@ -61,10 +61,13 @@ google = "Newsreader"
 fontsource = "newsreader"
 postscript = [
   "Newsreader16pt-Italic", "Newsreader16pt-Regular",
-  "NewsreaderRoman-Bold", "NewsreaderRoman-ExtraBold",
-  "NewsreaderRoman-ExtraLight", "NewsreaderRoman-Light",
-  "NewsreaderRoman-Medium", "NewsreaderRoman-Regular",
-  "NewsreaderRoman-SemiBold",
+  "NewsreaderItalic-Bold", "NewsreaderItalic-ExtraBold",
+  "NewsreaderItalic-ExtraLight", "NewsreaderItalic-Light",
+  "NewsreaderItalic-Medium", "NewsreaderItalic-Regular",
+  "NewsreaderItalic-SemiBold", "NewsreaderRoman-Bold",
+  "NewsreaderRoman-ExtraBold", "NewsreaderRoman-ExtraLight",
+  "NewsreaderRoman-Light", "NewsreaderRoman-Medium",
+  "NewsreaderRoman-Regular", "NewsreaderRoman-SemiBold",
 ]
 
 [[ids.source]]

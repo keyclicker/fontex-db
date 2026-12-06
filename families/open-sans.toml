@@ -65,7 +65,12 @@ features = [
 google = "Open Sans"
 fontsource = "open-sans"
 postscript = [
-  "OpenSans-Italic", "OpenSans-Regular", "OpenSansRoman-Bold",
+  "OpenSans-Italic", "OpenSans-Regular", "OpenSansItalic-Bold",
+  "OpenSansItalic-Condensed", "OpenSansItalic-CondensedBold",
+  "OpenSansItalic-CondensedExtraBold", "OpenSansItalic-CondensedLight",
+  "OpenSansItalic-CondensedSemiBold", "OpenSansItalic-ExtraBold",
+  "OpenSansItalic-Light", "OpenSansItalic-Regular",
+  "OpenSansItalic-SemiBold", "OpenSansRoman-Bold",
   "OpenSansRoman-CondensedBold", "OpenSansRoman-CondensedExtraBold",
   "OpenSansRoman-CondensedLight", "OpenSansRoman-CondensedRegular",
   "OpenSansRoman-CondensedSemiBold", "OpenSansRoman-ExtraBold",

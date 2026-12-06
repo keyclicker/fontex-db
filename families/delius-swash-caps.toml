@@ -68,7 +68,7 @@ specimen = "https://fonts.google.com/specimen/Delius+Swash+Caps"
 about = "https://fonts.google.com/specimen/Delius+Swash+Caps/about"
 dir = "ofl/deliusswashcaps"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 

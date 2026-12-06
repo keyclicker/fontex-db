@@ -65,9 +65,12 @@ features = [
 google = "Merriweather"
 fontsource = "merriweather"
 postscript = [
-  "Merriweather-Black", "Merriweather-Bold", "Merriweather-ExtraBold",
+  "Merriweather-Black", "Merriweather-BlackItalic", "Merriweather-Bold",
+  "Merriweather-BoldItalic", "Merriweather-ExtraBold",
+  "Merriweather-ExtraBoldItalic", "Merriweather-Italic",
   "Merriweather-Light", "Merriweather-LightItalic", "Merriweather-Medium",
-  "Merriweather-Regular", "Merriweather-SemiBold",
+  "Merriweather-MediumItalic", "Merriweather-Regular",
+  "Merriweather-SemiBold", "Merriweather-SemiBoldItalic",
 ]
 
 [[ids.source]]

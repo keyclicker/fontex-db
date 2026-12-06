@@ -65,6 +65,11 @@ google = "Roboto Serif"
 fontsource = "roboto-serif"
 postscript = [
   "RobotoSerif-20ptItalic", "RobotoSerif-20ptRegular",
+  "RobotoSerifNormalItalic-Black", "RobotoSerifNormalItalic-Bold",
+  "RobotoSerifNormalItalic-ExtraBold",
+  "RobotoSerifNormalItalic-ExtraLight", "RobotoSerifNormalItalic-Light",
+  "RobotoSerifNormalItalic-Medium", "RobotoSerifNormalItalic-Regular",
+  "RobotoSerifNormalItalic-SemiBold", "RobotoSerifNormalItalic-Thin",
   "RobotoSerifNormalRoman-Black", "RobotoSerifNormalRoman-Bold",
   "RobotoSerifNormalRoman-ExtraBold", "RobotoSerifNormalRoman-ExtraLight",
   "RobotoSerifNormalRoman-Light", "RobotoSerifNormalRoman-Medium",

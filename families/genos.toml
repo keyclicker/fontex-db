@@ -54,10 +54,13 @@ features = [
 google = "Genos"
 fontsource = "genos"
 postscript = [
-  "Genos-Thin", "Genos-ThinItalic", "GenosRoman-Black", "GenosRoman-Bold",
-  "GenosRoman-ExtraBold", "GenosRoman-ExtraLight", "GenosRoman-Light",
-  "GenosRoman-Medium", "GenosRoman-Regular", "GenosRoman-SemiBold",
-  "GenosRoman-Thin",
+  "Genos-Thin", "Genos-ThinItalic", "GenosItalic-Black",
+  "GenosItalic-Bold", "GenosItalic-ExtraBold", "GenosItalic-ExtraLight",
+  "GenosItalic-Light", "GenosItalic-Medium", "GenosItalic-Regular",
+  "GenosItalic-SemiBold", "GenosItalic-Thin", "GenosRoman-Black",
+  "GenosRoman-Bold", "GenosRoman-ExtraBold", "GenosRoman-ExtraLight",
+  "GenosRoman-Light", "GenosRoman-Medium", "GenosRoman-Regular",
+  "GenosRoman-SemiBold", "GenosRoman-Thin",
 ]
 
 [[ids.source]]

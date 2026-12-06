@@ -57,10 +57,12 @@ features = [
 google = "Elms Sans"
 fontsource = "elms-sans"
 postscript = [
-  "ElmsSans-Black", "ElmsSans-Bold", "ElmsSans-ExtraBold",
-  "ElmsSans-ExtraLight", "ElmsSans-Light", "ElmsSans-Medium",
-  "ElmsSans-Regular", "ElmsSans-SemiBold", "ElmsSans-Thin",
-  "ElmsSans-ThinItalic",
+  "ElmsSans-Black", "ElmsSans-BlackItalic", "ElmsSans-Bold",
+  "ElmsSans-BoldItalic", "ElmsSans-ExtraBold", "ElmsSans-ExtraBoldItalic",
+  "ElmsSans-ExtraLight", "ElmsSans-ExtraLightItalic", "ElmsSans-Italic",
+  "ElmsSans-Light", "ElmsSans-LightItalic", "ElmsSans-Medium",
+  "ElmsSans-MediumItalic", "ElmsSans-Regular", "ElmsSans-SemiBold",
+  "ElmsSans-SemiBoldItalic", "ElmsSans-Thin", "ElmsSans-ThinItalic",
 ]
 
 [[ids.source]]

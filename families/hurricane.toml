@@ -73,7 +73,7 @@ specimen = "https://fonts.google.com/specimen/Hurricane"
 about = "https://fonts.google.com/specimen/Hurricane/about"
 dir = "ofl/hurricane"
 category = "Handwriting"
-classifications = ["Handwriting", "Display"]
+classifications = ["Display", "Handwriting"]
 is_noto = false
 is_brand_font = false
 
