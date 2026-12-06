@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Caches and downloads live outside the repository (see AGENTS.md),
+# but guard against strays
+/cache/
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
