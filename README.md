@@ -156,4 +156,9 @@ Descriptions and articles are linked, never copied.
 | Data: records, groups, popularity, `dist/`, docs, notes | CC0-1.0 | [`LICENSE`](LICENSE) |
 | Tools: `tools/`, `tests/` | MIT | [`LICENSE-tools`](LICENSE-tools) |
 
+CC0 waives this project's rights and no one else's. Google's own data
+(the `[google]` and `[mood]` tables of a record, the view counts) is
+reproduced from the sources above as it was published; Google states
+no licence for it.
+
 No font files and no third-party prose are stored here.
