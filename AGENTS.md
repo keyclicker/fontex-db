@@ -45,13 +45,20 @@ Open database of font families, the data behind Fontex. Overview:
 `notes/<id>.toml` is prose, hand-kept: no tool rewrites it. Follow
 `docs/notes.md`; in short:
 
+- Plain words for a designer choosing a font: what the eye sees, no
+  measurements (they are in `[measures]`), no type-design jargon.
+  `check` refuses decimals, degrees, percentages and the common jargon.
 - Start from `uv run fontex-db brief <id>`, then render the family
-  beside the neighbours it lists (`fontex-db render`) and look.
-- Shape claims come from the sheet and the measures, never from memory;
-  name letters and numbers. Compare only with families you rendered.
-- Origin facts come from pages you read, each listed in `[[sources]]`.
-  A fact without a source is left out.
+  beside the neighbours it lists and the ones a reader would confuse
+  it with (`fontex-db render`), and look.
+- Shape claims come from the sheet and the measures, never from memory.
+  List as `similar` only families you rendered, closest first.
+- Origin facts and documented predecessors come from pages you read,
+  each listed in `[[sources]]`. A fact without a source is left out; a
+  `resemblance` predecessor is a judgement, used sparingly. No
+  predecessor known: `predecessors = []`.
 - Where two notes compare the same pair, they agree: the brief shows
   what is already said.
-- One family, one note, one writer's label. After writing:
-  `uv run fontex-db dist`, then `check`.
+- One family, one note, one writer's label; a later pass adds a
+  `[[written.revisions]]` entry. After writing: `uv run fontex-db
+  dist`, then `check`.

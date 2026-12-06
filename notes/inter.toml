@@ -2,36 +2,55 @@
 id = "inter"
 
 summary = """
-Rasmus Andersson's interface neo-grotesque: tall x-height, level
-terminals, a large set of OpenType alternates"""
+Rasmus Andersson's interface sans: large lowercase, flat-cut stroke
+ends, many alternate letters"""
 
 origin = """
-Begun by Rasmus Andersson in November 2016 and published in August 2017,
-first as Interface, then Inter UI. Early versions followed Roboto's
-vertical metrics and used its glyphs as fallback; Inter took its own
-metrics in 2018. The optical-size axis runs from a text design to a
-display design."""
+Begun by Rasmus Andersson in November 2016 to read better on screens
+than Roboto, and published in August 2017, first as Interface, then
+Inter UI. Early versions kept Roboto's vertical proportions and used its
+glyphs as fallback; Inter took its own in 2018. An optical-size axis
+runs from a text to a display design."""
 
 look = """
-x-height 0.55, cap height 0.73, average width 0.54. Straight-sided o,
-level terminals, double-storey a, single-storey g, round dots, ascenders
-level with the caps. Proportional lining figures by default; tabular
-figures and a slashed zero are options."""
-
-versus = """
-Roboto is smaller on the body (x-height 0.53) and narrower (0.50 against
-0.54), with a more closed c (0.33 against 0.41). Arimo is narrower still
-and keeps square dots. Open Sans has a similar scale but humanist forms:
-a c open to 0.68 and a double-storey g. Inter Tight is the same design
-spaced tighter (average width 0.49)."""
-compares = ["roboto", "arimo", "open-sans", "inter-tight"]
+A large lowercase and tall capitals on a fairly wide set. Straight-sided
+o, flat-cut stroke ends, double-storey a, single-storey g, round dots,
+ascenders level with the capitals. Figures vary in width by default;
+tabular figures and a slashed zero are options."""
 
 use = """
 User interfaces and data-heavy screens; nine weights, true italics,
 Greek and Cyrillic, 2,849 characters."""
 avoid = """
-Narrow columns: at 0.54 average width it takes more room than Roboto or
-Arimo. Capital I and lowercase l are near-identical bars by default."""
+Narrow columns: it takes more room than Roboto or Arimo. Capital I and
+lowercase l are near-identical bars by default."""
+
+[[predecessors]]
+name = "Roboto"
+id = "roboto"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Inter_(typeface)"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "a little smaller lowercase, narrower, a more closed c"
+
+[[similar]]
+name = "Inter Tight"
+id = "inter-tight"
+differs = "the same letters, spaced tighter"
+
+[[similar]]
+name = "Arimo"
+id = "arimo"
+differs = "narrower and smaller on the body, with square dots"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "a similar size, but humanist: a far more open c, a double-storey g"
 
 [[sources]]
 url = "https://rsms.me/inter/"
@@ -39,7 +58,9 @@ backs = "start in 2016, release in 2017, optical sizes"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Inter_(typeface)"
-backs = "earlier names, Roboto metrics until 2018, true italics"
+backs = """
+made to read better than Roboto, earlier names, Roboto metrics until
+2018"""
 
 [written]
 by = "model"
@@ -47,7 +68,13 @@ model = "Fable 5.2"
 date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = [
-  "inter", "roboto", "arimo", "open-sans", "inter-tight", "noto-sans",
-  "lato", "roboto-flex",
+  "inter", "roboto", "arimo", "open-sans", "inter-tight", "noto-sans", "lato",
+  "roboto-flex",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

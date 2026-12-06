@@ -2,9 +2,11 @@
 
 Prints, for one record: its facts and measures, the families to compare
 it with (its group, its measured look-alikes and the most viewed of its
-class), shape hints for each (`look`), what notes already written say
-of it, where Google's description is, and the `render` command for the
-sheet to look at. Reads the repository and the cache; writes nothing.
+class), how each differs in words, shape hints for each (`look`), what
+notes already written say of it, where Google's description is, and the
+`render` command for the sheet to look at. Numbers are printed as
+evidence to weigh: a note says what they mean, never the numbers. Reads
+the repository and the cache; writes nothing.
 """
 
 import html
@@ -26,6 +28,22 @@ ALIKE_POOL = 300
 
 _MEASURES = ("x_height", "cap_height", "avg_width", "stem", "contrast",
              "stress")
+
+# A measure → words for a neighbour that has more of it, then less.
+# `contrast` is thinnest over thickest stroke: more of it is more even.
+_WORDS = {
+    "x_height": ("larger lowercase", "smaller lowercase"),
+    "cap_height": ("taller capitals", "shorter capitals"),
+    "avg_width": ("wider", "narrower"),
+    "stem": ("heavier", "lighter"),
+    "contrast": ("more even strokes", "stronger thick-thin contrast"),
+}
+
+# Past this many group tolerances a difference is large
+_MUCH = 2
+
+# Degrees of `stress` apart before the lean of the o reads differently
+_STRESS_APART = 8
 _DESCRIPTIONS = ("DESCRIPTION.en_us.html", "article/ARTICLE.en_us.html")
 
 
@@ -143,10 +161,12 @@ def _class(cls: dict) -> str:
 
 
 def _compare(record: dict, neighbours: list, records: dict) -> None:
-    """The family and its neighbours: measures, then shape hints."""
+    """The family and its neighbours: measures, in words, shape hints."""
     rows = [("this", record["id"])] + neighbours
 
-    print("\n## Compare with\n")
+    print("\n## Measures\n")
+    print("Evidence to weigh, never to quote: compare the rows, then "
+          "write what a reader sees.\n")
     print("| family | why | class | "
           + " | ".join(k.replace("_", " ") for k in _MEASURES) + " |")
     print("| --- | --- | --- |" + " --- |" * len(_MEASURES))
@@ -156,6 +176,12 @@ def _compare(record: dict, neighbours: list, records: dict) -> None:
         print(f"| {other_id} | {kind} | {_class(other['class'])} | "
               + " | ".join(values) + " |")
 
+    print(f"\n## Against {record['name']}, in words (confirm on the "
+          "sheet)\n")
+    for _kind, other_id in neighbours:
+        words = in_words(record["measures"], records[other_id]["measures"])
+        print(f"- {other_id}: {', '.join(words) or 'same proportions'}")
+
     print("\n## Shape hints (read off the pixels: confirm on the sheet)\n")
     for _kind, other_id in rows:
         hints = look.hints(records[other_id])
@@ -163,19 +189,56 @@ def _compare(record: dict, neighbours: list, records: dict) -> None:
               + "; ".join(f"{k} {v}" for k, v in hints.items()))
 
 
+def in_words(this: dict, other: dict) -> list[str]:
+    """How `other`'s measures differ from `this`'s, as a reader would
+    say it: "a little narrower", "much heavier". Differences within the
+    group tolerance are left out.
+
+    Args:
+        this: The `[measures]` of the family the note is on.
+        other: The `[measures]` of a neighbour.
+
+    Returns:
+        Phrases, largest differences first; empty when they match.
+    """
+    found = []
+    for key, (more, less) in _WORDS.items():
+        if key not in this or key not in other:
+            continue
+
+        apart = (other[key] - this[key]) / groups.TOLERANCE[key]
+        if abs(apart) > 1:
+            degree = "much" if abs(apart) > _MUCH else "a little"
+            found.append((abs(apart),
+                          f"{degree} {more if apart > 0 else less}"))
+
+    if "stress" in this and "stress" in other:
+        apart = abs(other["stress"]) - abs(this["stress"])
+        if abs(apart) >= _STRESS_APART:
+            lean = "leans more" if apart > 0 else "stands more upright"
+            found.append((abs(apart) / _STRESS_APART, f"its o {lean}"))
+
+    return [phrase for _size, phrase in sorted(found, reverse=True)]
+
+
 def _said(record_id: str, records: dict) -> None:
     """What notes already written say of this family: agree with them,
-    or fix them in the same change."""
+    or fix them in the same change. List the family back as similar
+    when it is among this one's closest."""
     name = records[record_id]["name"]
-    said = [(other_id, note["versus"])
-            for other_id, note in notes.load().items()
-            if record_id in note.get("compares", [])]
+    said = []
+    for other_id, note in notes.load().items():
+        for entry in note.get("similar", []):
+            if entry.get("id") == record_id:
+                said.append(f"- {other_id} lists it as similar: "
+                            f"{entry['differs']}")
+        for entry in note.get("predecessors", []):
+            if entry.get("id") == record_id:
+                said.append(f"- {other_id} names it a predecessor: "
+                            f"{entry['relation']} ({entry['kind']})")
 
     print(f"\n## What other notes say of {name}\n")
-    for other_id, versus in said:
-        print(f"- {other_id}: {versus}")
-    if not said:
-        print("Nothing yet.")
+    print("\n".join(said) or "Nothing yet.")
 
 
 def _description(record: dict) -> None:

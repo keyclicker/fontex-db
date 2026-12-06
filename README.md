@@ -72,22 +72,30 @@ How classes are decided, and how sure they are:
 ## A note
 
 `notes/cormorant-garamond.toml`, shortened. Notes are written by a
-model, labelled so, and exist for the 50 most viewed families so far:
+model, labelled so, and exist for the 50 most viewed families so far.
+They are plain words for someone choosing a font; the numbers stay in
+the record:
 
 ```toml
 summary = """
-Christian Thalmann's display Garamond: a very small x-height, hairline
-contrast, long tails"""
+Christian Thalmann's display Garamond: tiny lowercase, hairline-thin
+strokes, long tails"""
 
-versus = """
-Cormorant has the same measurements and differs in ten basic glyphs (a,
-e, g, A, B, C, G, K, R, 1), most plainly the 1, drawn here like a small
-capital I. … EB Garamond is the text Garamond: larger x-height (0.41),
-heavier (stem 0.080), less contrast (0.33). …"""
+look = """
+Tiny lowercase under tall capitals and long ascenders, drawn in
+hairline-thin strokes: delicate at large sizes, fragile at small ones.
+…"""
 
-avoid = """
-Body text on screen: the lowercase is tiny (x-height 0.39) and the thin
-strokes are hairlines. EB Garamond is the one for that."""
+[[predecessors]]
+name = "Garamond"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/…/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "EB Garamond"
+id = "eb-garamond"
+differs = "the text Garamond: larger lowercase, sturdier strokes"
 
 [written]
 by = "model"
@@ -107,7 +115,7 @@ popularity/google-views.csv Google's 30-day views, one file to refresh
 sources.toml                pins of every source: commit, dates
 dist/index.json             every family, for lists, search and filters
 dist/match.json             PostScript and family names → record ids
-dist/notes.json             the one-line summary of every note
+dist/notes.json             every note's summary, predecessors, similar
 schema/                     JSON Schemas and the classification vocabulary
 overrides/                  hand-kept groups and reviewed classes
 docs/                       the schema, the classification method, the
@@ -135,20 +143,24 @@ const index = await (await fetch(`${BASE}/dist/index.json`)).json();
 
 const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
 
-// Notes: summaries for list rows, the full note when a family opens
-const { summaries } = await (await fetch(`${BASE}/dist/notes.json`)).json();
-if (id in summaries)
+// Notes: list rows from notes.json, the full note when a family opens
+const { notes } = await (await fetch(`${BASE}/dist/notes.json`)).json();
+// notes[id]: { summary, predecessors: [{ name, id?, relation, kind }],
+//   similar: [{ name, id? }] }: chips to show and, with an id, link
+if (id in notes)
   note = await (await fetch(`${BASE}/notes/${id}.toml`)).text();
-// note.summary, .origin, .look, .versus, .use, .avoid: plain text,
-//   a line break is a space (HTML folds it). note.compares: record ids
-//   to link. note.sources: [{ url, backs }]. note.written: the label
-//   to show, "written by <model>, <date>".
+// note.summary, .origin, .look, .use, .avoid: plain text, a line
+//   break is a space (HTML folds it). note.predecessors adds `source`
+//   (kind "documented") or none ("resemblance": the model's judgement).
+//   note.similar adds `differs`. note.sources: [{ url, backs }].
+//   note.written: the label, "written by <model>, <date>", and its
+//   revisions.
 ```
 
 Records and notes are TOML; any TOML parser reads them. `dist/` is
-small: `index.json` 88 KB and `match.json` 74 KB gzipped. Summaries are
-kept out of the index so it stays that size: `notes.json` is 3 KB for
-50 notes and would be near 90 KB for every family.
+small: `index.json` 88 KB and `match.json` 74 KB gzipped. Notes are
+kept out of the index so it stays that size: `notes.json` is 4 KB
+gzipped for 50 notes and would be near 160 KB for every family.
 
 **Recognising an installed font** with `dist/match.json` (load it only
 when local fonts are listed):

@@ -5,7 +5,8 @@ single-storey `a`, square dots, an open `c`. These hints draw a few
 letters large and read such facts off the pixels, so a writer can state
 them for a family and its neighbours without trusting memory. They are
 hints for `fontex-db brief`, not record fields: confirm each on the
-rendered sheet before writing it down.
+rendered sheet before writing it down. Each says what the eye sees,
+then the reading it rests on in brackets: evidence, not text to copy.
 
 Needs Pillow, like `render`.
 """
@@ -44,11 +45,11 @@ def hints(record: dict) -> dict[str, str]:
         out["a"] = _storeys_a(bitmap("a"), x_height)
         out["g"] = _storeys_g(bitmap("g"), x_height)
         out["i dot"] = _dot(bitmap("i"))
-        out["c aperture"] = _aperture(bitmap("c"))
-        out["ascender/cap"] = f"{bitmap('l').height / cap_height:.2f}"
+        out["c"] = _aperture(bitmap("c"))
+        out["ascenders"] = _ascenders(bitmap("l").height / cap_height)
 
     out["o"] = _roundness(bitmap("o"))
-    out["E/O width"] = f"{font.getlength('E') / font.getlength('O'):.2f}"
+    out["capitals"] = _cap_widths(font.getlength("E") / font.getlength("O"))
     out["figures"] = _figures(font, bitmap, cap_height)
 
     return {k: v for k, v in out.items() if v}
@@ -162,13 +163,37 @@ def _roundness(o: _Bitmap) -> str:
     ink = o.strokes()[0][0]
     fill = (ink + o.counters()[0][0]) / ((right - left) * (bottom - top))
     shape = "round" if fill < 0.845 else "squarish" if fill < 0.89 else "square"
+    ratio = (right - left) / (bottom - top)
+    width = ("wider than high" if ratio > 1.04
+             else "as wide as high" if ratio >= 0.95
+             else "a little narrow" if ratio >= 0.85 else "narrow")
 
-    return (f"{shape} (fills {fill:.2f} of its box), "
-            f"{(right - left) / (bottom - top):.2f} wide per high")
+    return (f"{shape}, {width} (fills {fill:.2f} of its box, "
+            f"{ratio:.2f} wide per high)")
+
+
+def _ascenders(ratio: float) -> str:
+    """Height of the `l` against the `H`."""
+    where = ("well above the capitals" if ratio > 1.09
+             else "a little above the capitals" if ratio > 1.03
+             else "level with the capitals" if ratio >= 0.97
+             else "below the capitals")
+
+    return f"{where} ({ratio:.2f} of cap height)"
+
+
+def _cap_widths(ratio: float) -> str:
+    """Width of the `E` against the `O`: low when capitals keep the
+    roman or geometric contrast of widths, near 1 when evened out."""
+    widths = ("varied, narrow E beside a round O" if ratio < 0.78
+              else "fairly even" if ratio < 0.88 else "evened out")
+
+    return f"{widths} (E/O {ratio:.2f})"
 
 
 def _aperture(c: _Bitmap) -> str:
-    """The opening of the `c`, as a share of its height: 0 is closed."""
+    """How open the `c` is, from the gap between its ends as a share of
+    its height: 0 is closed."""
     if not c.box:
         return ""
 
@@ -185,7 +210,11 @@ def _aperture(c: _Bitmap) -> str:
         run = run + 1 if p >= 128 else 0
         gap = max(gap, run)
 
-    return f"{gap / (bottom - top):.2f}"
+    share = gap / (bottom - top)
+    words = ("nearly closed" if share < 0.3 else "fairly closed"
+             if share < 0.45 else "open" if share < 0.6 else "wide open")
+
+    return f"{words} (opening {share:.2f} of its height)"
 
 
 def _figures(font, bitmap, cap_height: int) -> str:
@@ -197,7 +226,11 @@ def _figures(font, bitmap, cap_height: int) -> str:
     below = three.box[3] - three.baseline
     style = "old-style" if below > 0.08 * cap_height else "lining"
     if style == "lining":
-        style += f" ({three.height / cap_height:.2f} of cap height)"
+        ratio = three.height / cap_height
+        size = ("taller than the capitals" if ratio > 1.04
+                else "shorter than the capitals" if ratio < 0.96
+                else "as tall as the capitals")
+        style += f", {size} ({ratio:.2f} of cap height)"
 
     widths = {round(font.getlength(d)) for d in "0123456789"}
     return f"{style}, {'tabular' if len(widths) == 1 else 'proportional'}"

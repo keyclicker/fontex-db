@@ -11,23 +11,36 @@ in 2005 as type-design practice, was redrawn as Bebas Neue and first
 released in 2010, with the proportions of the original."""
 
 look = """
-Capitals only: the lowercase keys give the same capitals. Caps 0.70 high
-on an average width of 0.39; the O is a straight-sided oval, 0.46 wide
-per high. A heavy stem (0.110) with strokes thinning at the joins
-(contrast 0.52). An E-shaped ampersand, a G with a spur. Tabular lining
-figures."""
+Capitals only: the lowercase keys give the same capitals. Tall, narrow
+and heavy, with O and C drawn as straight-sided ovals and strokes that
+thin where they join. An ampersand drawn like an E, a G with a spur.
+Lining figures, all of one width."""
 
-versus = """
-Oswald covers the same narrow, heavy ground with a lowercase and six
-weights. Roboto Condensed is a text face: lighter (stem 0.090), wider
-(0.44), with italics. Smooch Sans is narrower (0.35) and far thinner at
-regular, in nine weights."""
-compares = ["oswald", "roboto-condensed", "smooch-sans"]
-
-use = "Headlines, titles, packaging and captions set in capitals."
+use = """
+Headlines, titles, packaging and captions set in capitals."""
 avoid = """
-Anything needing lowercase, a second weight or italics. Latin only (461
-characters)."""
+Anything needing lowercase, a second weight or italics. Latin only."""
+
+[[predecessors]]
+name = "Bebas"
+relation = "successor-of"
+kind = "documented"
+source = "https://github.com/dharmatype/Bebas-Neue"
+
+[[similar]]
+name = "Oswald"
+id = "oswald"
+differs = "the same narrow, heavy look, with a lowercase and six weights"
+
+[[similar]]
+name = "Roboto Condensed"
+id = "roboto-condensed"
+differs = "a text face: lighter and wider, with a lowercase and italics"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "narrower and far thinner at regular, in nine weights"
 
 [[sources]]
 url = "https://github.com/dharmatype/Bebas-Neue"
@@ -43,3 +56,9 @@ rendered = [
   "saira", "archivo-black", "black-ops-one",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

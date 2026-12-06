@@ -2,7 +2,7 @@
 id = "open-sans"
 
 summary = """
-Steve Matteson's humanist sans for Google: wide-open apertures, roman
+Steve Matteson's humanist sans for Google: very open letters, classical
 capital widths, a double-storey g"""
 
 origin = """
@@ -12,25 +12,46 @@ face, with wider letters and added italics. A 2021 update made it
 variable and added Hebrew."""
 
 look = """
-A very open c (aperture 0.68), cap widths after the roman (E/O 0.71),
-double-storey a and g, round dots. x-height 0.54, average width 0.52.
-Tabular lining figures by default; old-style figures and a slashed zero
-are in the font."""
-
-versus = """
-Noto Sans has the same heights and near-identical proportions: tell them
-apart by the g (single-storey in Noto Sans) and the capital I (serifed
-in Noto Sans). Roboto is narrower and closed (c 0.33). Lato is narrower
-(0.49 against 0.52) with a lower x-height (0.51) and more thick-thin
-contrast."""
-compares = ["noto-sans", "roboto", "lato"]
+A very open c, capitals of classical proportions, double-storey a and g,
+round dots, a large lowercase. Lining figures, all of one width;
+old-style figures and a slashed zero are in the font."""
 
 use = """
 Body text and interfaces in Latin, Greek, Cyrillic or Hebrew; weights
 300 to 800 and a width axis down to 75."""
 avoid = """
-Tight columns: at 0.52 average width it sets wider than Roboto or Lato.
-No weights below 300."""
+Tight columns: it sets wider than Roboto or Lato. No weights below 300."""
+
+[[predecessors]]
+name = "Droid Sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Open_Sans"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "near-identical; a single-storey g, a serifed capital I"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "narrower, smaller lowercase, more thick-thin contrast"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "narrower, with a fairly closed c"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "narrower, smaller lowercase, shorter capitals"
+
+[[similar]]
+name = "Inter"
+id = "inter"
+differs = "a similar size, but a fairly closed c and a single-storey g"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Open_Sans"
@@ -47,3 +68,10 @@ date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = ["open-sans", "noto-sans", "roboto", "lato", "inter", "arimo"]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["open-sans", "source-sans-3"]

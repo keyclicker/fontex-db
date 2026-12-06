@@ -12,19 +12,10 @@ for missing characters. Noto Sans is Steve Matteson's design, based on
 his Droid Sans and Open Sans."""
 
 look = """
-Open Sans's heights exactly (x-height 0.54, caps 0.71) and nearly its
-width (0.53). An open c (aperture 0.65), roman cap widths (E/O 0.71), a
-double-storey a. Its own details: a single-storey g and serifs on the
-capital I. 3,094 characters; small caps, old-style figures and a width
-axis down to 62.5."""
-
-versus = """
-Open Sans has a double-storey g and a plain capital I, and fewer
-characters (1,010) but Hebrew. Roboto is narrower with a closed c
-(0.33). Lato is narrower (0.49) with a lower x-height (0.51). The Noto
-Sans families for other scripts, such as Noto Sans JP, use other Latin
-letters: theirs come from Source Sans."""
-compares = ["open-sans", "roboto", "lato", "noto-sans-jp"]
+Open Sans's heights exactly and nearly its width: an open c, capitals of
+classical proportions, a double-storey a. Its own details: a
+single-storey g and serifs on the capital I. 3,094 characters; small
+caps, old-style figures and a width axis."""
 
 use = """
 Multilingual text: extended Latin, polytonic Greek, Cyrillic and
@@ -32,6 +23,39 @@ Devanagari in one family, matched in weight to the other Noto families."""
 avoid = """
 Projects wanting a voice of their own: beside Open Sans, the differences
 a reader sees are a g and an I."""
+
+[[predecessors]]
+name = "Open Sans"
+id = "open-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[predecessors]]
+name = "Droid Sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "near-identical; a double-storey g, a plain I, fewer characters"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "narrower, with a fairly closed c"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "narrower, with a smaller lowercase"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "another Latin, from Source Sans, in a Japanese family"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Noto_fonts"
@@ -48,3 +72,9 @@ rendered = [
   "arimo", "source-sans-3",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

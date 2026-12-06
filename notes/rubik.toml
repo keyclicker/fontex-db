@@ -11,18 +11,10 @@ Cube Lab project. Meir Sadan redrew the Hebrew in 2015 and Alexei
 Vanyashin the Cyrillic in 2016."""
 
 look = """
-Corners and stroke ends slightly rounded on a compact skeleton: a closed
-c (aperture 0.31), near-uniform cap widths (E/O 0.90), a G with a spur,
-an fl ligature. Heavy at regular (stem 0.098); x-height 0.52.
-Proportional lining figures; tabular figures and a slashed zero are
-options."""
-
-versus = """
-Archivo is the sharp-cornered counterpart: similar weight (0.095) and
-closed apertures, with a double-storey g. Ubuntu is as heavy but
-humanist, with a c open to 0.65 and a tailed l. IBM Plex Sans is lighter
-(0.084) with a double-storey g and a serifed I."""
-compares = ["archivo", "ubuntu", "ibm-plex-sans"]
+Corners and stroke ends slightly rounded on a compact build: a fairly
+closed c, capitals of even widths, a G with a spur, an fl ligature.
+Heavy at regular. Figures vary in width; tabular figures and a slashed
+zero are options."""
 
 use = """
 Headings, buttons and short text; weights 300 to 900 with italics; one
@@ -30,6 +22,23 @@ design across Latin, Cyrillic, Hebrew and Arabic."""
 avoid = """
 Light typography: no weight below 300, and the regular is dark. No
 Greek."""
+
+predecessors = []
+
+[[similar]]
+name = "Archivo"
+id = "archivo"
+differs = "the sharp-cornered counterpart, with a double-storey g"
+
+[[similar]]
+name = "Ubuntu"
+id = "ubuntu"
+differs = "as heavy but humanist: a wide-open c, a tailed l"
+
+[[similar]]
+name = "IBM Plex Sans"
+id = "ibm-plex-sans"
+differs = "lighter, with a double-storey g and a serifed I"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/rubik/DESCRIPTION.en_us.html"
@@ -45,3 +54,9 @@ rendered = [
   "barlow",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

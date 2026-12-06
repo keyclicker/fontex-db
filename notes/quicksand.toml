@@ -11,17 +11,9 @@ face. Thomas Jockin revised it thoroughly with him in 2016, and Mirko
 Velimirovic made it variable in 2019."""
 
 look = """
-Rounded stroke ends on a light, monoline stroke (stem 0.063, contrast
-0.93). Single-storey a and g, a y built like a u with a tail, a Q whose
-tail curls under the bowl, an open c (aperture 0.62). x-height 0.52,
-average width 0.52."""
-
-versus = """
-Nunito is heavier (stem 0.082) and nearer a text face: a double-storey
-a, a tailed l, a lower x-height (0.49), italics. Poppins and Outfit
-share the single-storey a but cut their stroke ends square and have much
-heavier regulars (0.091 and 0.094)."""
-compares = ["nunito", "poppins", "outfit"]
+Rounded stroke ends on a light, even stroke. Single-storey a and g, a y
+built like a u with a tail, a Q whose tail curls under the bowl, an open
+c."""
 
 use = """
 Large, short text: headings, logos, packaging; weights 300 to 700,
@@ -29,6 +21,23 @@ Vietnamese."""
 avoid = """
 Body text (a thin regular; a and o look alike), italics (none), weights
 above 700, Greek or Cyrillic."""
+
+predecessors = []
+
+[[similar]]
+name = "Nunito"
+id = "nunito"
+differs = "heavier, a double-storey a, a tailed l, smaller lowercase, italics"
+
+[[similar]]
+name = "Outfit"
+id = "outfit"
+differs = "heavier, square-cut stroke ends, a smaller lowercase"
+
+[[similar]]
+name = "Raleway"
+id = "raleway"
+differs = "sharp stroke ends, a double-storey a, old-style figures"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/quicksand/DESCRIPTION.en_us.html"
@@ -40,7 +49,13 @@ model = "Fable 5.2"
 date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = [
-  "quicksand", "nunito", "poppins", "outfit", "rubik", "ubuntu",
-  "montserrat",
+  "quicksand", "nunito", "poppins", "outfit", "rubik", "ubuntu", "montserrat",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["quicksand", "raleway", "nunito", "outfit"]

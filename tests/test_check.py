@@ -63,7 +63,9 @@ def test_fails_on_a_broken_note(tmp_path):
     note = root / "notes" / "lora.toml"
     text = note.read_text()
     text = text.replace('by = "model"', 'by = "person"')
-    text = text.replace('compares = ["merriweather", ', 'compares = ["baskervville", ')
+    text = text.replace('id = "merriweather"', 'id = "baskervville"')
+    text = text.replace("Moderate thick-thin contrast",
+                        "Contrast 0.37, stress tilted 5°")
     note.write_text(text)
 
     result = _check(root)
@@ -76,10 +78,11 @@ def test_fails_on_a_broken_note(tmp_path):
     note.write_text(text.replace('by = "person"', 'by = "model"'))
     result = _check(root)
 
-    assert "notes/lora.toml: compares baskervville, but `versus` does " \
-        "not name Baskervville" in result.stderr
-    assert "compares baskervville without having rendered it" \
-        in result.stderr
+    assert "notes/lora.toml: similar: 'baskervville' is named " \
+        "'Baskervville', not 'Merriweather'" in result.stderr
+    assert "similar: baskervville was not rendered" in result.stderr
+    assert "look: measurements in prose (0.37, °)" in result.stderr
+    assert "look: 'stress' is a type designer's word" in result.stderr
 
 
 def test_fails_on_a_note_without_a_record(tmp_path):

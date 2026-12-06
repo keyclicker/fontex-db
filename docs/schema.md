@@ -179,15 +179,24 @@ Sans's proportions with far wider coverage"""
 
 origin = """…"""
 look = """…"""
-versus = """…"""
-compares = ["open-sans", "roboto", "lato", "noto-sans-jp"]
-
 use = """…"""
 avoid = """…"""
 
+[[predecessors]]
+name = "Open Sans"
+id = "open-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "near-identical; a double-storey g, a plain I, fewer characters"
+
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Noto_fonts"
-backs = "the Noto project, the name, Matteson"
+backs = "the Noto project, Matteson, basis in Droid Sans and Open Sans"
 
 [written]
 by = "model"
@@ -196,6 +205,12 @@ date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = ["noto-sans", "open-sans", "roboto", "lato", "noto-sans-jp"]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
 ```
 
 | Field | Meaning | Length |
@@ -203,13 +218,29 @@ checked = "sources-checked"
 | `id` | The record's id, the file name | |
 | `summary` | One line for a list row: what it is and what sets it apart. No full stop | 40–140 |
 | `origin` | Who made it, when, for what, after what. Sourced facts only | 40–360 |
-| `look` | Its shapes: named letters and measured proportions | 60–400 |
-| `versus` | How it differs from the families in `compares`, each by name | 60–440 |
-| `compares` | Record ids of those families, one to six | |
+| `look` | What the eye sees, in plain words: named letters, proportions, what is in the font | 60–360 |
 | `use` | What to pick it for | 20–200 |
 | `avoid` | Where it is weak, with the reason | 20–200 |
+| `[[predecessors]]` | Typefaces it comes from, most direct first; `predecessors = []` when none is known. `name`, `id` when it has a record, `relation`, `kind`, `source` | up to 5 |
+| `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record, `differs` | 1–5 |
 | `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
-| `[written]` | The label, always present: `by = "model"`, the `model`'s name, the `date`, `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
+| `[written]` | The label, always present: `by = "model"`, the first writer's `model` and `date`, `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
+| `[[written.revisions]]` | Later passes: `by`, `model`, `date`, what it `changed`, and the families it `rendered` | |
+
+A predecessor's `relation` is one of `revival-of` (redraws that
+historical face), `successor-of` (a later version by the same makers),
+`derived-from` (built from its outlines or sources: a fork, a
+companion cut), `substitute-for` (drawn to its widths to stand in for
+it), `replaces` (took over its job as a brand or system face),
+`modelled-on` (openly drawn after it) and `influenced-by` (takes cues
+from it). Its `kind` is `documented` (a maker or a reliable source
+says so, at `source`) or `resemblance` (the writing model's judgement
+on the letters, for a widely known model nobody documents; only
+`modelled-on` or `influenced-by`).
+
+A similar family's `differs` says, in a short phrase without a full
+stop, how that family differs from this one: what a reader sees when
+switching to it.
 
 `checked` is `unchecked` (as written), `sources-checked` (every source
 was opened again and backs its facts) or `human-reviewed` (a person
@@ -217,16 +248,24 @@ read the note against the font).
 
 Rules, enforced by `fontex-db check`:
 
+- Prose is plain words: no measurements (decimals, degrees,
+  percentages, fractions, ratios, ems or font units; whole numbers and
+  versions such as `Android 5.0` pass), no type designers' jargon
+  (`notes.JARGON`: aperture, stem, stress, counter, monoline) and no
+  praise words (`notes.PRAISE`). The same holds for `differs`. The
+  numbers are in the record's `[measures]`.
 - The prose fields are plain text, one paragraph each. A line break
   inside one is a space: lengths count the folded text, and an app
   folds it the same way (HTML does so by itself).
 - Lines are at most 80 characters, lines with a URL excepted; no line
   ends in a hyphen.
-- `id`, `compares` and `rendered` name records. `versus` names every
-  family in `compares`, and each of them is in `rendered`: no
-  comparison without a look.
-- A source is listed once.
-- No praise words (`notes.PRAISE`): a note names a feature instead.
+- `id`, `rendered` and every `id` in `predecessors` and `similar` name
+  records, and an entry's `name` is its record's; a `name` that is a
+  record's comes with its `id`. A similar family was rendered by one
+  of the note's writers: no comparison without a look.
+- A documented predecessor's `source` is one of the note's
+  `[[sources]]`; a source is listed once; no entry is listed twice or
+  is the family itself.
 
 Original writing only: a note paraphrases no source and quotes nothing
 but names and titles.

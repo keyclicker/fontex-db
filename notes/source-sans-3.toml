@@ -13,18 +13,10 @@ Gothic and Franklin Gothic among them, with a larger x-height and more
 humanist italics."""
 
 look = """
-Narrow (average width 0.48) with short caps (0.66) well under the
-ascenders (1.08). An open c (aperture 0.60), double-storey a and g,
-round dots, a tailed l. x-height 0.49, stem 0.084. Tabular lining
-figures; small caps, old-style figures and a slashed zero are in the
-font."""
-
-versus = """
-Open Sans and Lato are larger on the body (x-height 0.54 and 0.51
-against 0.49) and wider. PT Sans matches its width but has a
-single-storey g and only two weights. The Latin of Noto Sans JP and its
-Korean and Chinese siblings is this design, enlarged."""
-compares = ["open-sans", "lato", "pt-sans", "noto-sans-jp"]
+Narrow, with a small lowercase and short capitals well under the
+ascenders. An open c, double-storey a and g, round dots, a tailed l.
+Lining figures, all of one width; small caps, old-style figures and a
+slashed zero are in the font."""
 
 use = """
 Interfaces and long text in compact columns; eight weights (200 to 900)
@@ -32,6 +24,49 @@ with italics, Greek, Cyrillic."""
 avoid = """
 Mixing by size with larger-bodied faces: at the same font size it looks
 smaller than Open Sans or Inter, so set it a step larger."""
+
+[[predecessors]]
+name = "News Gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[predecessors]]
+name = "Lightline Gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[predecessors]]
+name = "Franklin Gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "wider, a larger lowercase, taller capitals"
+
+[[similar]]
+name = "PT Sans"
+id = "pt-sans"
+differs = "as narrow, a single-storey g, only two weights"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "wider, a larger lowercase, taller capitals"
+
+[[similar]]
+name = "Ubuntu"
+id = "ubuntu"
+differs = "heavier and wider, with a single-storey g"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "the same Latin drawn larger, in a Japanese family"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Source_Sans"
@@ -51,3 +86,9 @@ rendered = [
   "noto-sans", "ubuntu", "noto-sans-kr", "noto-sans-tc",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

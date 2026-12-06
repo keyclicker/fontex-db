@@ -12,17 +12,10 @@ Collaboration identity. Its named models are Neuzeit Grotesk, Futura and
 1930s grotesques."""
 
 look = """
-A near-circular o (0.97 wide per high), geometric cap widths (E/O 0.70),
-monoline (contrast 0.93). Tall caps (0.745) over an x-height of 0.54.
-Double-storey a, single-storey g, square dots, an fl ligature. Three
-stylistic sets swap in sharp, straight or swirled alternates."""
-
-versus = """
-DM Sans has shorter caps (0.70), round dots and a double-storey g.
-Figtree is narrower (0.51 against 0.54) with a lower x-height (0.50) and
-a curved t and y. Manrope is lighter (stem 0.073 against 0.080) with an
-oval o (0.90)."""
-compares = ["dm-sans", "figtree", "manrope"]
+A near-circular o, capitals of strongly varied widths, even strokes.
+Tall capitals over a large lowercase. Double-storey a, single-storey g,
+square dots, an fl ligature. Three stylistic sets swap in sharp,
+straight or swirled alternates."""
 
 use = """
 Headings and interface text; weights 200 to 800 with italics,
@@ -30,6 +23,33 @@ Vietnamese."""
 avoid = """
 Greek or Cyrillic: neither is in the font, though Google lists an
 extended-Cyrillic subset."""
+
+[[predecessors]]
+name = "Neuzeit Grotesk"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Futura"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "shorter capitals, round dots, a double-storey g"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "narrower, smaller lowercase, a curved t and y"
+
+[[similar]]
+name = "Manrope"
+id = "manrope"
+differs = "lighter, with an oval o"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
@@ -45,3 +65,9 @@ rendered = [
   "nunito-sans", "google-sans",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

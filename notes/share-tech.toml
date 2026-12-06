@@ -10,19 +10,10 @@ Drawn by Ralph Oliver du Carrois of Carrois Apostrophe as a variant of
 his Share family; a monospaced Share Tech Mono goes with it."""
 
 look = """
-Rounded-rectangle bowls (the o fills 0.90 of its box and is 0.70 wide
-per high) on a narrow set (average width 0.44). Terminals stop short,
-leaving the c open (aperture 0.70). Serifs on the capital I, tails on l
-and t, square dots, a single-storey g with a squared hook, an E-shaped
-ampersand. Tabular lining figures."""
-
-versus = """
-Share, its parent, has nearly the same proportions but a double-storey g
-with an open loop, and adds bold and italics. Saira has the same squared
-bowls on a wider body (0.53), in nine weights and several widths. Smooch
-Sans is narrower (0.35) and thinner. Kanit is heavier, with softer
-corners."""
-compares = ["share", "saira", "smooch-sans", "kanit"]
+Rounded-rectangle bowls on narrow letters. Strokes stop short, leaving
+the c open. Serifs on the capital I, tails on l and t, square dots, a
+single-storey g with a squared hook, an ampersand drawn like an E.
+Lining figures, all of one width."""
 
 use = """
 Technical labels, dashboards, game interfaces and headings in English
@@ -30,6 +21,33 @@ and Western European languages."""
 avoid = """
 A second weight or an italic (one style only), and languages beyond
 basic Latin: 255 characters, no Latin Extended subset."""
+
+[[predecessors]]
+name = "Share"
+id = "share"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/m4rc1e/ShareTech"
+
+[[similar]]
+name = "Share"
+id = "share"
+differs = "its parent: a double-storey g, with bold and italics"
+
+[[similar]]
+name = "Saira"
+id = "saira"
+differs = "the same squared bowls, wider, many weights and widths"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "narrower and thinner"
+
+[[similar]]
+name = "Kanit"
+id = "kanit"
+differs = "heavier, with softer corners"
 
 [[sources]]
 url = "https://github.com/m4rc1e/ShareTech"
@@ -45,3 +63,9 @@ rendered = [
   "bebas-neue", "archivo", "space-grotesk",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

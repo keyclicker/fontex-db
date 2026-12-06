@@ -2,8 +2,8 @@
 id = "saira"
 
 summary = """
-Omnibus-Type's square sans system: rectangular bowls, wide-open
-terminals, weight and width axes"""
+Omnibus-Type's square sans system: rectangular bowls, wide-open letters,
+weight and width axes"""
 
 origin = """
 The original masters were drawn by Héctor Gatti and completed by the
@@ -12,24 +12,36 @@ width; Semi Condensed, Condensed and Extra Condensed families stand
 beside it."""
 
 look = """
-Bowls are rounded rectangles: the o fills 0.91 of its box. Terminals
-stop short, leaving the c wide open (aperture 0.72). Double-storey a,
-single-storey g, square dots; g and y end in squared hooks; an E-shaped
-ampersand. x-height 0.51, average width 0.53, stem 0.086."""
-
-versus = """
-Share Tech has the same square bowls on a narrower body (0.44), in one
-weight, with a serifed I. Smooch Sans is far narrower (0.35) and thinner
-(0.051). Kanit is heavier (0.109) and softer-cornered (its o fills
-0.84), with Thai."""
-compares = ["share-tech", "smooch-sans", "kanit"]
+Bowls are rounded rectangles, and strokes stop short, leaving the c wide
+open. Double-storey a, single-storey g, square dots; g and y end in
+squared hooks; an ampersand drawn like an E."""
 
 use = """
 Sport, gaming and technical branding, dashboards, headings; nine weights
 with italics, widths 50 to 125."""
 avoid = """
 Long reading text (Google files it as a display face); Greek or Cyrillic
-(Latin only, 661 characters)."""
+(Latin only)."""
+
+[[predecessors]]
+name = "Eurostile"
+relation = "modelled-on"
+kind = "resemblance"
+
+[[similar]]
+name = "Share Tech"
+id = "share-tech"
+differs = "the same square bowls, narrower, one weight, a serifed I"
+
+[[similar]]
+name = "Kanit"
+id = "kanit"
+differs = "heavier and softer-cornered, with Thai"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "far narrower and thinner"
 
 [[sources]]
 url = "https://github.com/Omnibus-Type/Saira"
@@ -49,3 +61,9 @@ rendered = [
   "space-grotesk", "prompt",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

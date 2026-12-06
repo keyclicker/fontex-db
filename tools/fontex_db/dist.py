@@ -5,9 +5,11 @@
   sub-style, then traits, purpose, and mood last.
 - `match.json`: PostScript and family names → record ids, with the
   vendor and manufacturer of each candidate's sources.
-- `notes.json`: the one-line summary of every note, by record id. It
-  is a file of its own so the index stays small: an app loads it when
-  it shows summaries, and `notes/<id>.toml` when a family is opened.
+- `notes.json`: per note, by record id, what a list row shows: the
+  one-line summary, the predecessors and the similar families (names,
+  ids to link, the predecessor's relation and kind). It is a file of
+  its own so the index stays small: an app loads it when it shows
+  notes, and `notes/<id>.toml` when a family is opened.
 
 All are built from the committed records, groups, popularity and notes,
 so `fontex-db check` can tell when they are stale.
@@ -219,16 +221,28 @@ def _match(records: dict) -> str:
 # ----------------------------------------------------------------------
 
 def _notes(notes: dict[str, dict]) -> str:
-    """Record id → summary, one note per line."""
+    """Record id → summary, predecessors and similar, one note per line."""
+    def row(note):
+        return {
+            "summary": note["summary"],
+            "predecessors": [_pick(p, ("name", "id", "relation", "kind"))
+                             for p in note["predecessors"]],
+            "similar": [_pick(s, ("name", "id")) for s in note["similar"]],
+        }
+
     lines = [
         json.dumps(note_id, ensure_ascii=False) + ":"
-        + json.dumps(note["summary"], ensure_ascii=False)
+        + json.dumps(row(note), ensure_ascii=False, separators=(",", ":"))
         for note_id, note in notes.items()
     ]
     head = json.dumps({"format": FORMAT}, separators=(",", ":"))
 
-    return (head[:-1] + ',"summaries":{\n' + ",\n".join(lines)
-            + "\n}}\n")
+    return head[:-1] + ',"notes":{\n' + ",\n".join(lines) + "\n}}\n"
+
+
+def _pick(entry: dict, keys: tuple) -> dict:
+    """`entry`'s `keys` that it has, in that order."""
+    return {k: entry[k] for k in keys if k in entry}
 
 
 def _json_lines(head: dict, key: str, items: list[dict]) -> str:

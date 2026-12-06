@@ -3,39 +3,58 @@ id = "playfair-display"
 
 summary = """
 A high-contrast display serif after Baskerville and Scotch Roman:
-hairlines, ball terminals, vertical stress"""
+hairlines, ball-shaped stroke ends, an upright o"""
 
 origin = """
 Drawn by Claus Eggers Sørensen, published in 2011 and much revised in
 2017. It is not a revival: it takes its cues from John Baskerville's
-types and from Scotch Roman, at display size. Since 2023 the variable
-Playfair, whose optical-size axis reaches text sizes, succeeds it."""
+types and from Scotch Roman, at display size. Its designer calls it
+transitional; its hairlines put it with the didones here. Since 2023 the
+variable Playfair, whose optical sizes reach text, succeeds it."""
 
 look = """
-Contrast 0.20 on a vertical axis, with hairline serifs and ball
-terminals. A large x-height for the style (0.52). A double-storey g with
-an open loop, a Q with a long swashed tail. Old-style figures by
-default; small caps are in the font."""
-
-versus = """
-Its designer calls it transitional; at this contrast it measures as a
-didone, which is its class here. Cormorant Garamond is as contrasted
-(0.20) but old-style: stress tilted 18°, x-height only 0.39. Lora is the
-text serif: contrast 0.37, sturdier strokes. Playfair, the successor,
-adds optical sizes."""
-compares = ["cormorant-garamond", "lora", "playfair"]
+Hairline serifs and thin strokes against heavy ones, with the thin parts
+upright and ball-shaped stroke ends. A large lowercase for the style. A
+double-storey g with an open loop, a Q with a long swashed tail.
+Old-style figures by default; small caps included."""
 
 use = """
 Headlines, titles and pull quotes; six weights (400 to 900) with
 italics, Cyrillic."""
 avoid = """
-Body text and small sizes, where the hairlines grow faint; its successor
+Body text and small sizes, where the hairlines fade; its successor
 Playfair is made for those."""
+
+[[predecessors]]
+name = "Baskerville"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Scotch Roman"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Playfair"
+id = "playfair"
+differs = "its successor, with optical sizes that reach text"
+
+[[similar]]
+name = "Cormorant Garamond"
+id = "cormorant-garamond"
+differs = "as contrasted but old-style: a leaning o, tiny lowercase"
+
+[[similar]]
+name = "Lora"
+id = "lora"
+differs = "the text serif: much less contrast, sturdier strokes"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
-backs = """
-designer, 2011 and 2017, models, the transitional label, the successor"""
+backs = "designer, 2011 and 2017, models, the transitional label, the successor"
 
 [written]
 by = "model"
@@ -43,7 +62,13 @@ model = "Fable 5.2"
 date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = [
-  "playfair-display", "cormorant-garamond", "lora", "playfair",
-  "eb-garamond", "merriweather", "roboto-slab",
+  "playfair-display", "cormorant-garamond", "lora", "playfair", "eb-garamond",
+  "merriweather", "roboto-slab",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

@@ -13,18 +13,9 @@ Olga Umpeleva and Vladimir Yefimov to cover every title language of
 Russia."""
 
 look = """
-Narrow (average width 0.48) with an open c (aperture 0.64),
-double-storey a, single-storey g, round dots, a tailed l, a Q whose long
-tail sweeps under the bowl, ascenders level with the caps. x-height
-0.50, caps 0.70, stem 0.083. Tabular lining figures."""
-
-versus = """
-Source Sans 3 is as narrow (0.48) with shorter caps (0.66), a
-double-storey g and eight weights against two. Ubuntu is wider (0.51)
-and heavier (0.097). PT Sans Caption is the wider, heavier cut for small
-sizes (width 0.56, x-height 0.525); PT Sans Narrow is the condensed one
-(0.39)."""
-compares = ["source-sans-3", "ubuntu", "pt-sans-caption", "pt-sans-narrow"]
+Narrow, with an open c, double-storey a, single-storey g, round dots, a
+tailed l, a Q whose long tail sweeps under the bowl, and ascenders level
+with the capitals. Lining figures, all of one width."""
 
 use = """
 Text in Russian and the other Cyrillic-script languages of Russia, and
@@ -32,6 +23,33 @@ Latin beside it."""
 avoid = """
 Typography that needs a range of weights: Google serves regular and bold
 only, with italics. No Greek."""
+
+predecessors = []
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "as narrow, shorter capitals, a double-storey g, eight weights"
+
+[[similar]]
+name = "PT Sans Caption"
+id = "pt-sans-caption"
+differs = "the wider, heavier cut for small sizes"
+
+[[similar]]
+name = "PT Sans Narrow"
+id = "pt-sans-narrow"
+differs = "the condensed cut"
+
+[[similar]]
+name = "Ubuntu"
+id = "ubuntu"
+differs = "wider and heavier"
+
+[[similar]]
+name = "Barlow"
+id = "barlow"
+differs = "about as narrow, straight-sided, a far more closed c"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ptsans/DESCRIPTION.en_us.html"
@@ -51,3 +69,9 @@ rendered = [
   "nunito", "rubik", "ubuntu-sans", "barlow",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

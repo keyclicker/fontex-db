@@ -12,17 +12,9 @@ the underlying design; Changzhou SinoType and Arphic drew the Chinese
 glyphs. Google names Taiwan and Macau as its regions."""
 
 look = """
-Han characters of even stroke weight in the forms used in Taiwan, in
-nine weights, with Bopomofo. The Latin is Source Sans enlarged: x-height
-0.54, a double-storey g, a tailed l, an open c (aperture 0.60). No
-italics."""
-
-versus = """
-Noto Sans JP and Noto Sans KR have the identical Latin; their Han glyphs
-follow Japanese and Korean conventions, and they hold fewer of them
-(14,086 and 8,997). Source Sans 3 is the same Latin at a smaller scale,
-with italics."""
-compares = ["noto-sans-jp", "noto-sans-kr", "source-sans-3"]
+Han characters in even strokes, in the forms used in Taiwan, in nine
+weights, with Bopomofo. The Latin is Source Sans drawn larger: a
+double-storey g, a tailed l, an open c. No italics."""
 
 use = """
 Traditional Chinese text for Taiwan with embedded Latin; nine weights on
@@ -30,6 +22,28 @@ a variable axis."""
 avoid = """
 Simplified Chinese or Hong Kong usage, which other Noto families cover,
 and Latin-only pages: no italics, 20,745 characters to serve."""
+
+[[predecessors]]
+name = "Source Sans 3"
+id = "source-sans-3"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "the identical Latin; Japanese forms, fewer Han characters"
+
+[[similar]]
+name = "Noto Sans KR"
+id = "noto-sans-kr"
+differs = "the identical Latin; Korean forms, fewer Han characters"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "the same Latin at a smaller size, with italics"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
@@ -51,3 +65,9 @@ rendered = [
   "noto-sans", "open-sans",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

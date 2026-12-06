@@ -12,25 +12,59 @@ weights are tuned for on-screen text from about 14 to 48 px, the
 extremes for display. Variable since 2020."""
 
 look = """
-Wide (average width 0.55) and openly spaced, with short caps (0.66), an
-x-height of 0.50 and ascenders well above the caps (1.11). Double-storey
-a and g, round dots, a G with a spur. Light at regular (stem 0.080).
-Small caps, old-style and tabular figures are in the font."""
-
-versus = """
-Archivo is narrower (0.50) and heavier (0.095), with squarer curves and
-a tighter c (0.25 against 0.40). IBM Plex Sans is narrower too, with a
-serifed I and a tailed l. Kantumruy Pro and Nata Sans, its group by
-measurement, share its heights (x-height 0.50, caps 0.66); Kantumruy Pro
-is set tighter (0.52)."""
-compares = ["archivo", "ibm-plex-sans", "kantumruy-pro", "nata-sans"]
+Wide and openly spaced, with short capitals and ascenders well above
+them. Double-storey a and g, round dots, a G with a spur. Light at
+regular. Small caps, old-style and tabular figures are in the font."""
 
 use = """
 Interface and body text at medium sizes, headlines at the extreme
 weights; nine weights with italics, Vietnamese."""
 avoid = """
-Narrow columns (it sets about 10% wider than Roboto) and Greek or
+Narrow columns (it sets noticeably wider than Roboto) and Greek or
 Cyrillic, which it lacks."""
+
+[[predecessors]]
+name = "Stephenson Blake Grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Miller & Richard Grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Bauer Grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Archivo"
+id = "archivo"
+differs = "narrower and heavier, squarer curves, a tighter c"
+
+[[similar]]
+name = "IBM Plex Sans"
+id = "ibm-plex-sans"
+differs = "narrower, with a serifed I and a tailed l"
+
+[[similar]]
+name = "Space Grotesk"
+id = "space-grotesk"
+differs = "as wide: circular bowls, squared hooks, a closed c"
+
+[[similar]]
+name = "Bricolage Grotesque"
+id = "bricolage-grotesque"
+differs = "narrower and tighter, optical sizes, a Q tailed by a bar"
+
+[[similar]]
+name = "Barlow"
+id = "barlow"
+differs = "much narrower and straight-sided"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
@@ -46,3 +80,9 @@ rendered = [
   "barlow", "space-grotesk", "bricolage-grotesque", "space-mono",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

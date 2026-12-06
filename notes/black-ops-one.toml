@@ -10,21 +10,32 @@ Drawn by James Grieshaber with Eben Sorkin, after military stencil
 lettering. A 2022 update widened its language support."""
 
 look = """
-Squarish letters on a very heavy stroke (stem 0.216), broken by thin
-stencil bridges, so that no letter keeps a closed counter. Slab feet on
-i, l, I and 1. Wide: average width 0.61. Short caps (0.65) against an
-x-height of 0.52."""
+Squarish, very heavy and wide letters broken by thin stencil bridges, so
+that no letter keeps a closed inside. Slab feet on i, l, I and 1.
+Capitals sit short against the lowercase."""
 
-versus = """
-Archivo Black is as heavy (0.221) and as wide without the stencil cuts.
-Bebas Neue is the narrow option: capitals only, average width 0.39, and
-far lighter (stem 0.110)."""
-compares = ["archivo-black", "bebas-neue"]
-
-use = "Titles, game and event graphics, labels, at medium and large sizes."
+use = """
+Titles, game and event graphics, labels, at medium and large sizes."""
 avoid = """
 Small sizes, where the stencil cuts are too fine to show; text of any
 length; italics and other weights (none)."""
+
+predecessors = []
+
+[[similar]]
+name = "Archivo Black"
+id = "archivo-black"
+differs = "as heavy and as wide, without the stencil cuts"
+
+[[similar]]
+name = "Allerta Stencil"
+id = "allerta-stencil"
+differs = "a stencil sans of everyday weight, with rounder letters"
+
+[[similar]]
+name = "Stardos Stencil"
+id = "stardos-stencil"
+differs = "a stencil serif: narrower and lighter, with hairline strokes"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/blackopsone/DESCRIPTION.en_us.html"
@@ -41,3 +52,13 @@ date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = ["black-ops-one", "archivo-black", "bebas-neue", "kanit", "oswald"]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = [
+  "black-ops-one", "archivo-black", "saira-stencil", "stardos-stencil",
+  "allerta-stencil", "big-shoulders-stencil",
+]

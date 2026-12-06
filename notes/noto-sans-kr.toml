@@ -12,21 +12,37 @@ drew the Korean glyphs on Ryoko Nishizuka's underlying design. The Latin
 comes from Source Sans."""
 
 look = """
-Hangul of even stroke weight in nine weights, with 8,997 Han characters
-for Hanja. The Latin is Source Sans enlarged: x-height 0.54, a
-double-storey g, a tailed l, an open c (aperture 0.60). No italics."""
+Hangul in even strokes and nine weights, with 8,997 Han characters for
+Hanja. The Latin is Source Sans drawn larger: a double-storey g, a
+tailed l, an open c. No italics."""
 
-versus = """
-Noto Sans JP and Noto Sans TC have the identical Latin; they differ in
-Han shapes and in coverage (Noto Sans JP holds 208 Hangul characters
-against 11,739 here). Source Sans 3 is the same Latin at a smaller
-scale, with italics."""
-compares = ["noto-sans-jp", "noto-sans-tc", "source-sans-3"]
-
-use = "Korean text with embedded Latin; nine weights on a variable axis."
+use = """
+Korean text with embedded Latin; nine weights on a variable axis."""
 avoid = """
 Latin-only pages (no italics, 23,174 characters to serve) and Japanese
 or Chinese text, which need their own regional family."""
+
+[[predecessors]]
+name = "Source Sans 3"
+id = "source-sans-3"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "the identical Latin; Japanese forms, few Hangul"
+
+[[similar]]
+name = "Noto Sans TC"
+id = "noto-sans-tc"
+differs = "the identical Latin; Taiwan's forms, more Han characters"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "the same Latin at a smaller size, with italics"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
@@ -44,3 +60,9 @@ rendered = [
   "noto-sans", "open-sans",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

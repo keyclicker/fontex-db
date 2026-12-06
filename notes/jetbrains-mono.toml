@@ -8,21 +8,13 @@ ligatures on by default"""
 origin = """
 Designed by Philipp Nurullin and Konstantin Bulenkov at JetBrains as the
 default editor font of its IDEs. Its makers raised the lowercase while
-keeping standard widths, squared the ovals to steady the eye down a
-column, and set the italic at 9°."""
+keeping standard widths, and squared the ovals to steady the eye down a
+column."""
 
 look = """
-x-height 0.55 and caps 0.73 on a 0.60 advance. The o is a rounded
-rectangle: 0.77 wide per high, filling 0.87 of its box. A closed c
-(0.34), single-storey g, round dots, a tailed l, a dotted zero,
-ascenders level with the caps. Stem 0.090."""
-
-versus = """
-Roboto Mono is smaller on the body (x-height 0.53) with a rounder o and
-a slashed zero. Source Code Pro is smaller still (0.49) and more open (c
-0.54), with a double-storey g. IBM Plex Mono has a double-storey g and
-slab serifs on i and r."""
-compares = ["roboto-mono", "source-code-pro", "ibm-plex-mono"]
+A large lowercase under tall capitals. The o is a narrow, upright
+rounded rectangle. A fairly closed c, single-storey g, round dots, a
+tailed l, a dotted zero, ascenders level with the capitals."""
 
 use = """
 Code editors and terminals; eight weights (100 to 800) with italics,
@@ -31,10 +23,26 @@ avoid = """
 Text where ligatures would mislead, such as teaching material, unless
 contextual alternates are turned off."""
 
+predecessors = []
+
+[[similar]]
+name = "Roboto Mono"
+id = "roboto-mono"
+differs = "smaller lowercase, a rounder o, a slashed zero"
+
+[[similar]]
+name = "Source Code Pro"
+id = "source-code-pro"
+differs = "much smaller lowercase, more open, a double-storey g"
+
+[[similar]]
+name = "IBM Plex Mono"
+id = "ibm-plex-mono"
+differs = "a double-storey g and slab serifs on i and r"
+
 [[sources]]
 url = "https://www.jetbrains.com/lp/mono/"
-backs = """
-editor default, raised lowercase, squared ovals, 9° italic, ligatures"""
+backs = "editor default, raised lowercase, squared ovals, ligatures"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/jetbrainsmono/DESCRIPTION.en_us.html"
@@ -50,3 +58,9 @@ rendered = [
   "space-mono",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

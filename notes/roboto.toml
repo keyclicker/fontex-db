@@ -2,8 +2,8 @@
 id = "roboto"
 
 summary = """
-Google's Android system sans: a neo-grotesque with closed apertures and
-letters left at their natural widths"""
+Google's Android system sans: a neo-grotesque with fairly closed letters
+and a straight-legged R"""
 
 origin = """
 Drawn in-house at Google by Christian Robertson as Android's system
@@ -12,19 +12,10 @@ face, first shipped in 2011 with Android Ice Cream Sandwich. Redrawn in
 place of square ones."""
 
 look = """
-Straight-sided o (0.88 wide per high), a closed c (aperture 0.33), cap
-widths evened out (E/O 0.83). Double-storey a, single-storey g, round
-dots, a straight-legged R, a t cut at a slant. x-height 0.53. Tabular
-lining figures by default; small caps and old-style figures are in the
-font."""
-
-versus = """
-Inter is larger on the body (x-height 0.55 against 0.53) and wider
-(average width 0.54 against 0.50), with a more open c (0.41). Arimo
-keeps Arial's square dots and has more thick-thin contrast (0.69 against
-Roboto's 0.82). Open Sans is the humanist alternative: its c opens to
-0.68 and its g is double-storey."""
-compares = ["inter", "arimo", "open-sans"]
+A straight-sided o, a fairly closed c, capitals of near-equal widths.
+Double-storey a, single-storey g, round dots, a straight-legged R, a t
+cut at a slant. Lining figures, all of one width; small caps and
+old-style figures are in the font."""
 
 use = """
 Interfaces and dense text where Android or Material Design is the
@@ -33,9 +24,40 @@ avoid = """
 Settings where I, l and 1 must be told apart: capital I and lowercase l
 are near-identical bars."""
 
+[[predecessors]]
+name = "Droid Sans"
+relation = "replaces"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Roboto"
+
+[[similar]]
+name = "Inter"
+id = "inter"
+differs = "a little larger lowercase, wider, a more open c"
+
+[[similar]]
+name = "Arimo"
+id = "arimo"
+differs = "Arial's widths: square dots, shorter capitals, less even strokes"
+
+[[similar]]
+name = "Roboto Condensed"
+id = "roboto-condensed"
+differs = "the same design, narrower"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "humanist: wider, a far more open c, a double-storey g"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "humanist: wider, a far more open c, a serifed capital I"
+
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Roboto"
-backs = "designer, 2011 Android release, 2014 redesign"
+backs = "designer, 2011 Android release, Droid Sans replaced, 2014 redesign"
 
 [written]
 by = "model"
@@ -44,3 +66,10 @@ date = "2026-12-06"
 record = "google/fonts@4662aa0"
 rendered = ["roboto", "inter", "arimo", "open-sans", "noto-sans", "lato"]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["roboto", "roboto-condensed"]

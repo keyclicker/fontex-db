@@ -12,23 +12,33 @@ Igino Marini; italics came later. Published through The League of
 Moveable Type."""
 
 look = """
-A round o (0.96 wide per high), double-storey a, single-storey g, square
-dots, a W drawn as two crossed Vs, an l with a curved foot. Light at
-regular (stem 0.069). Figures are old-style by default: 3, 4, 5, 7 and 9
-drop below the baseline; lining figures are an option. Small caps are in
-the font."""
+A round o, double-storey a, single-storey g, square dots, a W drawn as
+two crossed Vs, an l with a curved foot. Light at regular. Figures are
+old-style by default: 3, 4, 5, 7 and 9 drop below the baseline; lining
+figures are an option. Small caps included."""
 
-versus = """
-Montserrat is wider (0.57 against 0.53) with lining figures and a plain
-W. Poppins is much heavier at regular (stem 0.091) with a single-storey
-a. Jost has a lower x-height (0.46 against 0.52) and narrower letters
-(0.47)."""
-compares = ["montserrat", "poppins", "jost"]
-
-use = "Headings and short display text; nine weights with italics, Cyrillic."
+use = """
+Headings and short display text; nine weights with italics, Cyrillic."""
 avoid = """
 Tables, prices and interface numbers, unless lining figures are switched
 on. Small text: the regular is thin."""
+
+predecessors = []
+
+[[similar]]
+name = "Montserrat"
+id = "montserrat"
+differs = "wider, with lining figures and a plain W"
+
+[[similar]]
+name = "Quicksand"
+id = "quicksand"
+differs = "rounded stroke ends, a single-storey a, lining figures"
+
+[[similar]]
+name = "Jost"
+id = "jost"
+differs = "smaller lowercase, narrower, ascenders above the capitals"
 
 [[sources]]
 url = "https://github.com/theleagueof/raleway"
@@ -44,3 +54,9 @@ rendered = [
   "quicksand",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

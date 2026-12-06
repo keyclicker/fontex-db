@@ -2,8 +2,8 @@
 id = "merriweather"
 
 summary = """
-Sorkin Type's serif for reading on screens: very large x-height, thick
-serifs, dark and wide-set"""
+Sorkin Type's serif for reading on screens: very large lowercase, thick
+serifs, dark and wide"""
 
 origin = """
 Made at Sorkin Type, a foundry in western Massachusetts, as a text face
@@ -11,24 +11,42 @@ that reads comfortably on screens; Merriweather Sans is its matching
 sans. The current release is variable in weight, width and optical size."""
 
 look = """
-x-height 0.56 under caps of 0.74: large for a serif. A heavy regular
-(stem 0.108) with moderate contrast (0.49) and the stress tilted 4°.
-Thick serifs, a double-storey g, lining figures by default; small caps
-and old-style figures are in the font."""
-
-versus = """
-Lora is lighter (stem 0.087) and more contrasted (0.37), with a smaller
-x-height (0.50). Roboto Slab has unbracketed slabs and almost no
-contrast (0.78). Playfair Display is a headline face with hairlines
-(contrast 0.20)."""
-compares = ["lora", "roboto-slab", "playfair-display"]
+A very large lowercase for a serif, on a dark, heavy regular with
+moderate contrast and thick serifs. A double-storey g, lining figures by
+default; small caps and old-style figures are in the font."""
 
 use = """
 Long reading on screens at ordinary sizes; weights 300 to 900 with
 italics, Cyrillic, width and optical-size axes."""
 avoid = """
-Tight layouts: wide (average width 0.56) and dark, it fits fewer words
-in a line than Lora."""
+Tight layouts: wide and dark, it fits fewer words in a line than Lora."""
+
+predecessors = []
+
+[[similar]]
+name = "Domine"
+id = "domine"
+differs = "nearly the same size, width and darkness: the closest swap"
+
+[[similar]]
+name = "Noto Serif"
+id = "noto-serif"
+differs = "almost the same proportions, with finer serifs"
+
+[[similar]]
+name = "Lora"
+id = "lora"
+differs = "lighter, smaller lowercase, more contrast"
+
+[[similar]]
+name = "PT Serif"
+id = "pt-serif"
+differs = "narrower and lighter, with a smaller lowercase"
+
+[[similar]]
+name = "Roboto Slab"
+id = "roboto-slab"
+differs = "flat slab serifs, nearly even strokes"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/merriweather/DESCRIPTION.en_us.html"
@@ -48,3 +66,12 @@ rendered = [
   "cormorant-garamond",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = [
+  "merriweather", "lora", "roboto-slab", "domine", "noto-serif", "pt-serif",
+]

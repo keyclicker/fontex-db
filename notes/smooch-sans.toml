@@ -11,17 +11,10 @@ script, at first with a reduced character set. It was later extended and
 made variable across nine weights."""
 
 look = """
-Average width 0.35 and a regular stem of only 0.051. Bowls are rounded
-rectangles (the o fills 0.93 of its box); on the single-storey a and g
-the bowl stops short of the stem and stays open. An E-shaped ampersand.
-Short caps (0.62) over an x-height of 0.47."""
-
-versus = """
-Oswald and Bebas Neue are the heavy condensed faces (stems 0.113 and
-0.110): at regular, Smooch Sans has less than half their weight and is
-narrower than both. Share Tech and Saira share its squared bowls at
-wider, sturdier proportions (0.44 and 0.53 wide)."""
-compares = ["oswald", "bebas-neue", "share-tech", "saira"]
+Very narrow, with a regular as thin as a hairline. Bowls are rounded
+rectangles; on the single-storey a and g the bowl stops short of the
+upright and stays open. An ampersand drawn like an E. Short capitals
+over a small lowercase."""
 
 use = """
 Tall, narrow headlines and labels where many letters must fit; nine
@@ -29,6 +22,28 @@ weights (100 to 900), Vietnamese."""
 avoid = """
 Small sizes: the regular is hairline-thin. Italics (none); Greek or
 Cyrillic (Latin only)."""
+
+predecessors = []
+
+[[similar]]
+name = "Oswald"
+id = "oswald"
+differs = "much heavier and wider: the heavy condensed face"
+
+[[similar]]
+name = "Bebas Neue"
+id = "bebas-neue"
+differs = "capitals only, much heavier, a little wider"
+
+[[similar]]
+name = "Share Tech"
+id = "share-tech"
+differs = "the same squared bowls, wider and sturdier"
+
+[[similar]]
+name = "Saira"
+id = "saira"
+differs = "the same squared bowls, much wider and sturdier"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/smoochsans/DESCRIPTION.en_us.html"
@@ -44,3 +59,9 @@ rendered = [
   "roboto-condensed", "kanit",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

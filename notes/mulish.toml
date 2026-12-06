@@ -11,24 +11,32 @@ Jacques Le Bailly completed the family in 2017, after Adams's death; a
 variable weight axis came in 2019."""
 
 look = """
-Single-storey a and g, square dots, a plain l. An open c (aperture
-0.57), a near-round o (0.91 wide per high), cap widths that vary (E/O
-0.76). x-height 0.50, average width 0.52, stem 0.083. Tabular lining
-figures; old-style figures are an option."""
-
-versus = """
-Nunito Sans and Nunito share its measurements almost exactly (stem
-0.082, c aperture 0.58) but have a double-storey a and a tailed l;
-Nunito also rounds its stroke ends. Figtree is closer to a strict
-geometric: a rounder o (0.95), a more closed c (0.42), a double-storey
-a."""
-compares = ["nunito-sans", "nunito", "figtree"]
+Single-storey a and g, square dots, a plain l. An open c, a near-round
+o, capitals of varied widths. Lining figures, all of one width;
+old-style figures are an option."""
 
 use = """
 Headings and interface text; weights 200 to 1000 with italics, Cyrillic,
 Vietnamese."""
 avoid = """
 Long text, where the single-storey a is easily taken for an o. No Greek."""
+
+predecessors = []
+
+[[similar]]
+name = "Nunito Sans"
+id = "nunito-sans"
+differs = "nearly the same proportions, a double-storey a, a tailed l"
+
+[[similar]]
+name = "Nunito"
+id = "nunito"
+differs = "a double-storey a, a tailed l, every stroke end rounded"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "a rounder o, a more closed c, a double-storey a"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/mulish/DESCRIPTION.en_us.html"
@@ -44,3 +52,9 @@ rendered = [
   "plus-jakarta-sans", "manrope", "albert-sans",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

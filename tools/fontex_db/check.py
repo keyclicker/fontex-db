@@ -8,8 +8,10 @@ Checks, all from the repository alone (no cache, no network):
   belongs to its class;
 - group members exist and belong to one group only;
 - popularity rows name existing records, once each;
-- a note belongs to a record, names the families it compares with and
-  rendered them, repeats no source, and keeps to the layout
+- a note belongs to a record, is plain words without measurements or
+  jargon, lists predecessors and similar families that exist under
+  their names, rendered what it compares, cites its documented
+  predecessors, repeats no source, and keeps to the layout
   (`notes.problems`);
 - a reviewed class says who reviewed it: a person or a model;
 - `dist/` and the vocabulary tables of docs/schema.md are what

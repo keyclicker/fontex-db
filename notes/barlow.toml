@@ -12,24 +12,33 @@ John Perry Barlow, co-founder of the Electronic Frontier Foundation.
 Semi Condensed and Condensed families go with it."""
 
 look = """
-Straight-sided rounds (o 0.80 wide per high) and uniform cap widths (E/O
-0.97), as on signage. Light at regular (stem 0.071); average width 0.49,
-x-height 0.51. Double-storey a, single-storey g, round dots, a Q with a
-straight vertical tail, ascenders level with the caps."""
-
-versus = """
-IBM Plex Sans is heavier (0.084) and wider (0.51), with a double-storey
-g and a serifed I. Archivo is heavier still (0.095), with squarish,
-tight forms. Work Sans is much wider (0.55). PT Sans has a similar width
-(0.48) on humanist forms: its c opens to 0.64 against 0.35."""
-compares = ["ibm-plex-sans", "archivo", "work-sans", "pt-sans"]
+Straight-sided rounds and capitals of equal widths, as on road signs.
+Light and a little narrow at regular. Double-storey a, single-storey g,
+round dots, a Q with a straight vertical tail, ascenders level with the
+capitals."""
 
 use = """
 Interfaces, dashboards, wayfinding and data labels; nine weights with
 italics, and two narrower sibling families."""
 avoid = """
-Greek or Cyrillic (Latin only, 525 characters) and variable-font setups
-(static files)."""
+Greek or Cyrillic (Latin only) and variable-font setups (static files)."""
+
+predecessors = []
+
+[[similar]]
+name = "IBM Plex Sans"
+id = "ibm-plex-sans"
+differs = "heavier and a little wider, with a double-storey g and a serifed I"
+
+[[similar]]
+name = "Work Sans"
+id = "work-sans"
+differs = "much wider and more loosely spaced"
+
+[[similar]]
+name = "PT Sans"
+id = "pt-sans"
+differs = "about as narrow, but humanist: a far more open c, a tailed l"
 
 [[sources]]
 url = "https://github.com/jpt/barlow"
@@ -49,3 +58,9 @@ rendered = [
   "ubuntu", "space-grotesk", "bricolage-grotesque",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

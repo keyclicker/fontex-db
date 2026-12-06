@@ -2,8 +2,8 @@
 id = "cormorant-garamond"
 
 summary = """
-Christian Thalmann's display Garamond: a very small x-height, hairline
-contrast, long tails"""
+Christian Thalmann's display Garamond: tiny lowercase, hairline-thin
+strokes, long tails"""
 
 origin = """
 Drawn by Christian Thalmann of Catharsis Fonts, inspired by Claude
@@ -12,29 +12,44 @@ scratch. Google Fonts funded the open release. It is one of several
 Cormorant families, each a different set of letterforms."""
 
 look = """
-x-height 0.39 under caps of 0.63, with ascenders rising to 1.16 of cap
-height. Contrast 0.20 with the stress tilted 18°; stem 0.065. Narrow
-(average width 0.44). The Q's tail runs under the next letter and the R
-has a long leg. Old-style figures by default; small caps are in the
-font."""
-
-versus = """
-Cormorant has the same measurements and differs in ten basic glyphs (a,
-e, g, A, B, C, G, K, R, 1), most plainly the 1, drawn here like a small
-capital I. Cormorant Infant has single-storey a and g. EB Garamond is
-the text Garamond: larger x-height (0.41), heavier (stem 0.080), less
-contrast (0.33). Playfair Display has vertical stress and a far larger
-x-height (0.52)."""
-compares = [
-  "cormorant", "cormorant-infant", "eb-garamond", "playfair-display",
-]
+Tiny lowercase under tall capitals and long ascenders, drawn in
+hairline-thin strokes: delicate at large sizes, fragile at small ones.
+The letters are narrow. The Q's tail sweeps under the next letter, the R
+has a long leg and the 1 is drawn like a small capital I. Old-style
+figures by default; small caps included."""
 
 use = """
 Large sizes: titles, invitations, magazine headings, pull quotes; five
 weights (300 to 700) with italics, Cyrillic."""
 avoid = """
-Body text on screen: the lowercase is tiny (x-height 0.39) and the thin
-strokes are hairlines. EB Garamond is the one for that."""
+Body text on screen: the lowercase is tiny and the thin strokes fade. EB
+Garamond is the one for that."""
+
+[[predecessors]]
+name = "Garamond"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cormorantgaramond/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Cormorant"
+id = "cormorant"
+differs = "the same proportions; ten letters differ, a, g, R and 1 among them"
+
+[[similar]]
+name = "Cormorant Infant"
+id = "cormorant-infant"
+differs = "the same design with single-storey a and g"
+
+[[similar]]
+name = "EB Garamond"
+id = "eb-garamond"
+differs = "the text Garamond: larger lowercase, sturdier strokes"
+
+[[similar]]
+name = "Playfair Display"
+id = "playfair-display"
+differs = "a far larger lowercase; thin parts upright, not leaning"
 
 [[sources]]
 url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cormorantgaramond/DESCRIPTION.en_us.html"
@@ -52,3 +67,9 @@ rendered = [
   "playfair-display", "lora", "merriweather",
 ]
 checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
