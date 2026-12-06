@@ -1,0 +1,28 @@
+[project]
+name = "fontex-db-tools"
+version = "0.1.0"
+description = "Tools that build and check the fontex-db font metadata database"
+license = "MIT"
+license-files = ["LICENSE-tools"]
+requires-python = ">=3.12"
+dependencies = [
+  "fonttools>=4.60",
+  "jsonschema>=4.23",
+]
+
+[project.scripts]
+fontex-db = "fontex_db.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "tools"
+module-name = "fontex_db"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

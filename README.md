@@ -1,18 +1,164 @@
-# fontlore
+# fontex-db
 
-An open database of font metadata: one plain-text record per font
-family, with facts and their sources, identifiers to match the same
-family across sources, popularity a person can read, and groups of
-look-alike families.
+An open database of font families: facts with their sources, a formal
+classification, identifiers to recognise a family wherever its files
+come from, popularity a person can read, and groups of look-alikes.
+It is the data behind [Fontex](https://github.com/keyclicker/fontex)
+and is usable on its own.
 
-Work in progress: the first import is on its way.
+Today it covers every family Google Fonts serves: 1,961 records.
+
+## A record
+
+`families/libre-baskerville.toml`, shortened:
+
+```toml
+id = "libre-baskerville"
+name = "Libre Baskerville"
+
+[class]                      # tier 1: Vox-ATypI, decided from sources
+status = "derived"
+primary = "transitional"
+confidence = "high"
+evidence = [
+  { source = "google-tag", says = "transitional", detail = "/Serif/Transitional", score = 100 },
+  { source = "measured", says = "transitional", detail = "contrast 0.44, stress 0°", verdict = "supports" },
+]
+
+[purpose]
+intent = "text"
+writing = "Latn"
+
+[facts]
+designers = ["Impallari Type"]
+license = "OFL-1.1"
+added = "2012-11-30"
+weights = [400, 500, 600, 700]
+italic = true
+upstream = "https://github.com/impallari/Libre-Baskerville"
+
+[measures]                   # from the font file, shares of the em
+file = "LibreBaskerville[wght].ttf"
+x_height = 0.53
+cap_height = 0.77
+avg_width = 0.587
+contrast = 0.44
+chars = 789
+
+[ids]
+google = "Libre Baskerville"
+postscript = ["LibreBaskerville-Bold", "LibreBaskerville-Italic", …]
+
+[[ids.source]]
+from = "google"
+vendor = "pyrs"
+version = "2.005"
+
+[mood]                       # tier 3: Google's opinion, subjective
+source = "google-tags"
+feeling = { competent = 84, vintage = 84, business = 75, … }
+
+[google]                     # everything Google says, unedited
+about = "https://fonts.google.com/specimen/Libre+Baskerville/about"
+category = "Serif"
+tags = { "/Serif/Transitional" = 100, … }
+```
+
+Every field, its source and the rules: [docs/schema.md](docs/schema.md).
+How classes are decided, and how sure they are:
+[docs/classification.md](docs/classification.md).
+
+## Layout
+
+```text
+families/<id>.toml          one record per family (generated)
+groups/<id>.toml            look-alike groups (generated)
+popularity/google-views.csv Google's 30-day views, one file to refresh
+sources.toml                pins of every source: commit, dates
+dist/index.json             every family, for lists, search and filters
+dist/match.json             PostScript and family names → record ids
+schema/                     JSON Schemas and the classification vocabulary
+overrides/                  hand-kept groups and reviewed classes
+docs/                       the schema and the classification method
+tools/fontex_db/            the tools (Python)
+```
+
+## Using it from an app
+
+Read the files from jsDelivr, pinned to a release tag. It answers with
+`access-control-allow-origin: *` and caches a tag for a year; a branch
+is cached for 12 hours, `raw.githubusercontent.com` for 5 minutes
+(fine while developing, not for an app).
+
+```js
+const BASE = "https://cdn.jsdelivr.net/gh/keyclicker/fontex-db@<tag>";
+
+const index = await (await fetch(`${BASE}/dist/index.json`)).json();
+// index.facets: the filter vocabulary in display order: class and
+//   sub-style, traits, intent, writing system, uses, then mood
+//   (subjective: show it last, collapsed). Each term has its count.
+// index.groups: group id → { name, kind, leader }
+// index.families: [{ id, name, designers, class, traits, intent,
+//   writing, mood, group, views_30d, … }]
+
+const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
+```
+
+Records are TOML; any TOML parser reads them. `dist/` is small:
+`index.json` 88 KB and `match.json` 74 KB gzipped.
+
+**Recognising an installed font** with `dist/match.json` (load it only
+when local fonts are listed):
+
+1. Look up the face's PostScript name in `postscript`.
+2. Else look up its family name (name ID 16, else 1), normalised: case
+   folded, only letters and digits (`Noto Sans Symbols2` →
+   `notosanssymbols2`), in `family`; then again with style words
+   removed.
+3. Several candidates: compare the file's vendor and manufacturer with
+   `sources[id]`. Still several: show them all, never pick one.
+4. No match: show what the file says, labelled as such.
+
+## Refreshing
+
+The tools need [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run fontex-db all      # every step, then check
+uv run fontex-db --help   # the steps: fetch, measure, records,
+                          # popularity, groups, dist, check
+```
+
+Downloads go to `$FONTEX_DB_CACHE`, else `~/.cache/fontex-db`, never to
+the repository. A rerun asks a source again only when its cached copy
+is old (a day for Google's catalogue and repository, six days for view
+counts); `fontex-db fetch --force` asks anyway. Google's repository is a
+shallow clone without file contents: only the blobs a step reads are
+downloaded, in batches, and a font is measured once per version. A
+first run downloads about 700 MB and takes about a minute; a warm rerun
+makes no requests.
+
+## Sources
+
+- [`google/fonts`](https://github.com/google/fonts): `METADATA.pb`,
+  `tags/all/*.csv`, the font files (measured, never stored).
+- `fonts.google.com/metadata/fonts` and `/metadata/stats`: Google's
+  catalogue and view counts (undocumented endpoints: at most daily and
+  weekly).
+- `api.fontsource.org/v1/fonts`: Fontsource ids.
+
+Descriptions and articles are linked, never copied.
 
 ## Licence
 
 | What | Licence | File |
 | --- | --- | --- |
-| Data: records, groups, popularity, generated files, notes | CC0-1.0 | [`LICENSE`](LICENSE) |
-| Tools: code under `tools/` and `tests/` | MIT | [`LICENSE-tools`](LICENSE-tools) |
+| Data: records, groups, popularity, `dist/`, docs, notes | CC0-1.0 | [`LICENSE`](LICENSE) |
+| Tools: `tools/`, `tests/` | MIT | [`LICENSE-tools`](LICENSE-tools) |
 
-No font files and no third-party prose are stored here. Descriptions
-written by others are linked, not copied.
+CC0 waives this project's rights and no one else's. Google's own data
+(the `[google]` and `[mood]` tables of a record, the view counts) is
+reproduced from the sources above as it was published; Google states
+no licence for it.
+
+No font files and no third-party prose are stored here.

@@ -1,0 +1,11 @@
+# Classes settled by a person, read by `fontex-db records`. A family
+# listed here gets `status = "derived"`, `confidence = "reviewed"`,
+# whatever the sources say; their evidence stays in the record.
+#
+# [libre-baskerville]
+# primary = "transitional"
+# secondary = "didone"      # optional
+# sub = "scotch"            # optional, a sub-style of `primary`
+# by = "github-handle"
+# date = "2026-12-06"
+# note = "Checked against the specimen."

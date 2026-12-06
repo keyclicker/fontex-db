@@ -1,0 +1,23 @@
+# Pins of every source the data was built from. Written by `fontex-db records`.
+
+measures = { tool = "fontex-db measure v5", fonttools = "4.69.1" }
+
+[google-fonts-repo]
+url = "https://github.com/google/fonts"
+commit = "4662aa00aa3cbe69de11428b65ead922c2ab9683"
+used = "METADATA.pb of each family, tags/all/*.csv, the regular font file of each family"
+
+[google-catalog]
+url = "https://fonts.google.com/metadata/fonts"
+fetched = "2026-12-06"
+used = "category, stroke, classifications, designers, dates, styles, axes, subsets, colour, per-style shape"
+
+[google-stats]
+url = "https://fonts.google.com/metadata/stats"
+fetched = "2026-12-06"
+used = "30-day views (popularity/google-views.csv)"
+
+[fontsource]
+url = "https://api.fontsource.org/v1/fonts"
+fetched = "2026-12-06"
+used = "ids.fontsource"

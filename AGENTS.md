@@ -1,22 +1,38 @@
-# fontlore
+# fontex-db
 
-Open database of font metadata. Overview: `README.md`.
+Open database of font families, the data behind Fontex. Overview:
+`README.md`. Fields and rules: `docs/schema.md`. Classification:
+`docs/classification.md`.
 
 ## Rules
 
 - Facts and original writing only. Never copy third-party prose
   (Google's descriptions, Wikipedia, font `name` table descriptions,
   licence texts): link it.
-- Every fact carries its source. A model-written note says so, with
-  its model, date and inputs.
+- Every fact carries its source: per field in `docs/schema.md`, pinned
+  in `sources.toml`. A model-written `[note]` says so, with its model,
+  date and inputs.
 - No font files in the repository, ever. Caches and downloads live
-  outside it.
+  outside it (`$FONTEX_DB_CACHE`).
 - Record ids are stable: never rename or reuse one.
-- An ambiguous match or classification stays ambiguous: record the
-  candidates, never guess.
+- An ambiguous match or classification stays open with its candidates:
+  never guess to fill a field.
 - Data is CC0-1.0 (`LICENSE`), tools are MIT (`LICENSE-tools`).
 
 ## Workflow
 
-- `master` takes reviewed pull requests only.
-- Conventional Commits, imperative titles, 72 characters per line.
+- `master` takes reviewed pull requests only. Conventional Commits,
+  imperative titles, 72 characters per line.
+- Records, groups, popularity, `sources.toml` and `dist/` are
+  generated: change the tools or `overrides/`, then rebuild. Never edit
+  them by hand.
+- Rebuild: `uv run fontex-db all` (or one step: `fetch`, `measure`,
+  `records`, `popularity`, `groups`, `dist`). Be polite to sources:
+  keep the cache warm, never loop `fetch --force`.
+- A class settled by a person goes in `overrides/classes.toml`; a group
+  the rules miss goes in `overrides/groups.toml`.
+- A new classification term goes in `schema/vocabulary.toml` with a
+  definition and examples the data backs; then `fontex-db dist`
+  rewrites the tables in `docs/schema.md`.
+- A change to how a font is measured bumps `measure.VERSION`.
+- Before a PR: `uv run fontex-db check` and `uv run pytest` pass.
