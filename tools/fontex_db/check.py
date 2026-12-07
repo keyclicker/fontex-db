@@ -17,7 +17,8 @@ Checks, all from the repository alone (no cache, no network):
   predecessors to the same rules (`outside.problems`);
 - the family trees have no loop, and every outside record is named by
   a note or another record (`lineage`);
-- a reviewed class says who reviewed it: a person or a model;
+- every label names who: a model with its name, a person with a handle
+  (schemas); a reviewed class's confidence matches who reviewed it;
 - `dist/` and the vocabulary tables of docs/schema.md are what
   `fontex-db dist` would write now.
 """
@@ -185,10 +186,10 @@ def _check_records(records: dict, problems: Problems) -> None:
             google_names[google] = record_id
 
         cls = record.get("class", {})
-        # A reviewed confidence and its reviewer come as a pair
+        # A reviewed confidence and who reviewed come as a pair
         stated = cls.get("confidence")
         expected = records_step.REVIEWED.get(
-            cls.get("reviewed", {}).get("reviewer"))
+            cls.get("reviewed", {}).get("by"))
         if stated != expected and (
                 expected or stated in records_step.REVIEWED.values()):
             problems.add(path, f"confidence {stated!r} does not match "

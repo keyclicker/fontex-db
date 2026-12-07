@@ -17,8 +17,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: derived from Poppins and called geometric by its foundry, with round bowls and monoline strokes (0.84). Looser than Poppins: o 0.90 wide per high, double-storey a and g."
 sources = [

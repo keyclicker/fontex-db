@@ -15,8 +15,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: Roboto's forms at an average width of 0.44 against 0.50, with the same closed apertures (c 0.33) and uniform caps."
 

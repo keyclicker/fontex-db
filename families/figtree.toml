@@ -15,8 +15,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: a round o (0.95 wide per high) and monoline strokes (0.91). Its designer calls it geometric."
 sources = ["https://www.erikdkennedy.com/projects/figtree.html"]

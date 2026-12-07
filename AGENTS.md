@@ -17,9 +17,13 @@ Open database of font families, the data behind Fontex. Overview:
 - Record ids are stable: never rename or reuse one.
 - An ambiguous match or classification stays open with its candidates:
   never guess to fill a field.
-- What a model wrote or decided says so: a note's `[written]` label, a
-  class review's `reviewer = "model"`. Never enter either as a
-  person's.
+- Whatever a model wrote or decided names the model and the date; a
+  person's contribution names the person. One label everywhere (a
+  note's `[written]` and `[[written.revisions]]`, a class review, an
+  outside record's `[written]`, a `resemblance` predecessor):
+  `by = "model"` with `model = "<name>"`, or `by = "person"` with
+  `person = "<GitHub handle>"`, then `date`. Never enter a model's
+  work as a person's.
 - Data is CC0-1.0 (`LICENSE`), tools are MIT (`LICENSE-tools`).
 
 ## Workflow
@@ -33,7 +37,7 @@ Open database of font families, the data behind Fontex. Overview:
   `records`, `popularity`, `groups`, `dist`). Be polite to sources:
   keep the cache warm, never loop `fetch --force`.
 - A class settled by a review goes in `overrides/classes.toml`, with
-  who reviewed it (`reviewer`: `person` or `model`); a group the rules
+  its label (`by`, `model` or `person`, `date`); a group the rules
   miss goes in `overrides/groups.toml`.
 - A new classification term goes in `schema/vocabulary.toml` with a
   definition and examples the data backs; then `fontex-db dist`

@@ -15,8 +15,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: a near-circular o (0.97 wide per high), geometric cap widths (E/O 0.70), monoline strokes (0.93). Its designer names Futura and Neuzeit Grotesk as models."
 sources = [

@@ -52,14 +52,12 @@
     },
 
     "written": {
-      "description": "The label: who wrote the record.",
+      "description": "The label: who wrote the record (family.schema.json#/$defs/label) and whether its sources were checked.",
       "type": "object",
-      "additionalProperties": false,
-      "required": ["by", "model", "date", "checked"],
+      "allOf": [{ "$ref": "family.schema.json#/$defs/label" }],
+      "unevaluatedProperties": false,
+      "required": ["checked"],
       "properties": {
-        "by": { "const": "model" },
-        "model": { "type": "string", "minLength": 1 },
-        "date": { "$ref": "family.schema.json#/$defs/date" },
         "checked": {
           "description": "unchecked: as written. sources-checked: every source was opened again and backs its facts. human-reviewed: a person checked it.",
           "enum": ["unchecked", "sources-checked", "human-reviewed"]

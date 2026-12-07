@@ -71,7 +71,7 @@ def test_fails_on_a_broken_note(tmp_path):
     result = _check(root)
 
     assert result.returncode == 1
-    assert "notes/lora.toml: written/by: 'model' was expected" \
+    assert "notes/lora.toml: written: 'person' is a required property" \
         in result.stderr
 
     # The cross-checks run once the schema passes
@@ -195,3 +195,75 @@ def test_fails_on_a_predecessor_without_its_record(tmp_path):
     assert result.returncode == 1
     assert "notes/inter.toml: predecessors: 'san-francisco' has no record" \
         in result.stderr
+
+
+# ----------------------------------------------------------------------
+# Labels: who wrote or decided it
+# ----------------------------------------------------------------------
+
+def test_fails_on_an_outside_record_without_its_label(tmp_path):
+    root = _copy(tmp_path)
+    record = root / "outside" / "helvetica.toml"
+    text = record.read_text()
+    record.write_text(text[:text.index("[written]")])
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "outside/helvetica.toml: (top): 'written' is a required " \
+        "property" in result.stderr
+
+
+def test_fails_on_a_model_label_without_the_model(tmp_path):
+    root = _copy(tmp_path)
+    record = root / "outside" / "helvetica.toml"
+    record.write_text(record.read_text().replace(
+        'model = "Opus 5.5"\n', ""))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "outside/helvetica.toml: written: 'model' is a required " \
+        "property" in result.stderr
+
+
+def test_fails_on_a_person_label_naming_a_model(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "inter.toml"
+    note.write_text(note.read_text().replace(
+        'by = "model"\nmodel = "Fable 5.2"',
+        'by = "person"\nmodel = "Fable 5.2"', 1))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/inter.toml: written: 'person' is a required property" \
+        in result.stderr
+
+
+def test_fails_on_a_resemblance_without_its_label(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "saira.toml"
+    note.write_text(note.read_text().replace(
+        'kind = "resemblance"\nby = "model"\nmodel = "Opus 5.5"\n'
+        'date = "2026-12-06"\n', 'kind = "resemblance"\n'))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/saira.toml: predecessors/0: 'by' is a required property" \
+        in result.stderr
+
+
+def test_fails_on_a_label_on_a_documented_link(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "inter.toml"
+    note.write_text(note.read_text().replace(
+        'kind = "documented"\n',
+        'kind = "documented"\nby = "model"\nmodel = "Opus 5.5"\n', 1))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/inter.toml: predecessors/0: Unevaluated properties are " \
+        "not allowed" in result.stderr

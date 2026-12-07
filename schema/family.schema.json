@@ -257,14 +257,32 @@
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/scores" }
     },
+    "label": {
+      "description": "Who wrote or decided something, the same shape everywhere: `by` is model or person, then the model's name (`model`) or the person's GitHub handle (`person`), and the `date`.",
+      "type": "object",
+      "required": ["by", "date"],
+      "properties": {
+        "by": { "enum": ["model", "person"] },
+        "model": { "type": "string", "minLength": 1 },
+        "person": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "by": { "const": "model" } } },
+          "then": { "required": ["model"], "not": { "required": ["person"] } }
+        },
+        {
+          "if": { "properties": { "by": { "const": "person" } } },
+          "then": { "required": ["person"], "not": { "required": ["model"] } }
+        }
+      ]
+    },
     "review": {
       "type": "object",
-      "additionalProperties": false,
-      "required": ["reviewer", "by", "date"],
+      "allOf": [{ "$ref": "#/$defs/label" }],
+      "unevaluatedProperties": false,
       "properties": {
-        "reviewer": { "enum": ["person", "model"] },
-        "by": { "type": "string", "minLength": 1 },
-        "date": { "$ref": "#/$defs/date" },
         "note": { "type": "string" },
         "sources": { "type": "array", "items": { "$ref": "#/$defs/url" } }
       }

@@ -31,6 +31,15 @@ and `schema/vocabulary.toml` for every classification term.
 - **Generated, not hand-edited.** Records, groups, popularity and
   `dist/` are written by the tools; hand-kept decisions live in
   `overrides/`.
+- **Who wrote it says so.** Whatever a model wrote or decided names
+  the model and the date; a person's contribution names the person.
+  One label, everywhere: a note's `[written]` and each of its
+  `[[written.revisions]]`, a class review, an outside record's
+  `[written]`, a `resemblance` predecessor. `by = "model"` with
+  `model = "<name>"`, or `by = "person"` with `person = "<GitHub
+  handle>"`, then `date` (`family.schema.json#/$defs/label`). `check`
+  refuses a label without its name or with the other kind's, and
+  `dist/` carries it wherever it carries the text.
 - **Prose lives apart.** A [note](#note) is a file of its own in
   `notes/`, which no tool rewrites: a rebuild of the records cannot
   lose it, and a record never carries prose.
@@ -62,7 +71,7 @@ decided: [classification.md](classification.md).
 | `secondary` | A second class where the face honestly sits between two |
 | `sub` | A finer sub-style under `primary` |
 | `confidence` | `high`: a second source backs the class itself. `medium`: Google's tag alone, nothing against it. `reviewed`: settled by a person in `overrides/classes.toml`. `model-reviewed`: settled there by a model, which looked at the letters and says so |
-| `reviewed` | `{ reviewer, by, date, note, sources }` of that decision. `reviewer` is `person` or `model`; `by` is a GitHub handle or the model's name |
+| `reviewed` | The decision's label (`by`, then `model` or `person`, `date`) with its `note` and `sources` |
 | `reason` | Why it is open or not applicable |
 | `candidates` | Classes an open family might have, for a reviewing pass |
 | `scope` | `latin-companion`: the family is made for another writing system; the class describes its Latin letters |
@@ -229,8 +238,8 @@ changed = "plain words, no measurements; predecessors and similar as lists"
 | `[[predecessors]]` | Its family tree, most direct first; `predecessors = []` when none is known. `name`, `id` (a family or an outside record), `relation`, `kind`, and `source` unless a resemblance | up to 5 |
 | `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record (a family or an outside record), `differs` | 1–5 |
 | `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
-| `[written]` | The label, always present: `by = "model"`, the first writer's `model` and `date`, `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
-| `[[written.revisions]]` | Later passes: `by`, `model`, `date`, what it `changed`, and the families it `rendered` | |
+| `[written]` | Always present: the first writer's label (`by`, `model` or `person`, `date`), `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
+| `[[written.revisions]]` | Later passes: a label each, what it `changed`, and the families it `rendered` | |
 
 A predecessor's `kind` says what is known of the link, its `relation`
 names it in that kind's words (`lineage.KINDS`):
@@ -247,7 +256,8 @@ names it in that kind's words (`lineage.KINDS`):
   similar to that face or a stand-in for it, and no more. `similar-to`,
   `alternative-to`.
 - `resemblance`: the writing model's reading of the letters alone, for
-  a widely known model; no `source`. `resembles`.
+  a widely known model; no `source`, but its own label (`by`, `model`,
+  `date`): whoever judged it. `resembles`.
 
 A similar family's `differs` says, in a short phrase without a full
 stop, how that family differs from this one: what a reader sees when
@@ -331,7 +341,7 @@ checked = "sources-checked"
 | `licence` | `commercial` (sold under licence by its owner), `proprietary` (kept for its owner's own products), `free` (an open licence or freeware), `historical` (old type whose maker no longer sells it: what is used is others' revivals) |
 | `[[predecessors]]` | As in a note, same kinds and relations |
 | `[[sources]]` | `url` and `backs`: who, when, licence and each link come from these |
-| `[written]` | `by = "model"`, `model`, `date`, `checked` |
+| `[written]` | The label (`by`, `model` or `person`, `date`) and `checked` |
 
 Rules, enforced by `fontex-db check`: the predecessor rules of a note;
 no family's id or name; lines of at most 80 characters; and every

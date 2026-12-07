@@ -18,8 +18,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Google scores geometric 60, humanist 40. Single-storey a and round bowls on the skeleton Nunito shares, with that family's open apertures (c 0.57): geometric first, humanist second, the mirror of Nunito."
 

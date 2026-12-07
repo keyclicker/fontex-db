@@ -15,8 +15,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: single-storey a and g, round bowls (o 0.95 wide per high), monoline strokes (0.93). Built from geometric shapes, by its designer's account."
 sources = [

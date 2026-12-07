@@ -16,8 +16,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Google tags it neo-grotesque. Its c opens to 0.65 of its height (Roboto 0.33, Open Sans 0.68), caps keep roman widths (E/O 0.73), stems join without spurs, the l has a tail. Its makers call it humanist."
 sources = ["https://en.wikipedia.org/wiki/Ubuntu_(typeface)"]

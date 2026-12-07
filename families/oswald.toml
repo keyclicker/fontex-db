@@ -14,8 +14,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: a condensed gothic after Alternate Gothic, by its designer's account, with a double-storey g and strokes that thin at the joins (contrast 0.53)."
 sources = [

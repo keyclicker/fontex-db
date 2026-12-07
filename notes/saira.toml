@@ -28,6 +28,9 @@ name = "Eurostile"
 id = "eurostile"
 relation = "resembles"
 kind = "resemblance"
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
 
 [[similar]]
 name = "Share Tech"

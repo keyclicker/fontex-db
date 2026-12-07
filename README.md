@@ -150,10 +150,13 @@ const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
 // Notes: list rows from notes.json, the full note when a family opens
 const { notes, outside } =
   await (await fetch(`${BASE}/dist/notes.json`)).json();
-// notes[id]: { summary, predecessors: [{ name, id, relation, kind }],
-//   similar: [{ name, id? }] }: chips to show and, with an id, link
+// notes[id]: { summary, written, revisions?, predecessors: [{ name,
+//   id, relation, kind }], similar: [{ name, id? }] }: chips to show
+//   and, with an id, link. written and each revision are labels:
+//   { by: "model", model, date } or { by: "person", person, date }:
+//   "written by <model>, <date>". A resemblance link carries one too.
 // outside[id]: { name, designers, foundry?, year?, circa?, licence,
-//   predecessors }: typefaces outside the catalogue
+//   predecessors, written }: typefaces outside the catalogue
 // A tree: follow predecessor ids through notes[id] and outside[id]:
 //   Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. kind tells
 //   how to draw a link: "documented" (descent a source states),

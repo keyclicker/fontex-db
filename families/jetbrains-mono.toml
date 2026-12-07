@@ -15,8 +15,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Google tags it geometric. Its o is a rounded rectangle (fills 0.87 of its box, 0.77 wide per high), not a circle; the c is closed (0.34) and terminals are cut level, as in Roboto Mono."
 sources = ["https://www.jetbrains.com/lp/mono/"]

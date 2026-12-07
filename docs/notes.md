@@ -160,7 +160,8 @@ Pick the relation that says what the link is:
   listed in `[[sources]]` too. When a source names many faces in
   passing ("similar to Roboto, San Francisco, Akkurat, Asap…"), keep
   those a second source confirms: San Francisco, not Akkurat.
-- **A resemblance has no source** and says so. Being in the same genre
+- **A resemblance has no source** and says so: it carries your label
+  instead (`by = "model"`, `model`, `date`). Being in the same genre
   is not enough: Inter is a neo-grotesque like Helvetica, but it does
   not follow Helvetica's R, G, a or t. When unsure, leave it out.
 - **Every entry has a record.** A family in the catalogue has one; any

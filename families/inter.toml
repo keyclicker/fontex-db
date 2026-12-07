@@ -19,8 +19,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: level terminals, a straight-sided o (0.88 wide per high), cap widths evened out (E/O 0.79). Its c is a little more open (0.41) than Roboto's (0.33)."
 

@@ -18,8 +18,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Google tags it neo-grotesque. Nunito's skeleton with cut terminals: open apertures (c 0.58, against Roboto 0.33 and Open Sans 0.68), tailed l, varied cap widths (E/O 0.76). Bowls are near-round, hence geometric second."
 

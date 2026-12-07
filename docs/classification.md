@@ -83,17 +83,17 @@ settles it in `overrides/classes.toml`.
 A review replaces the derived class and keeps the sources' evidence in
 the record. It states who looked:
 
-| `reviewer` | `confidence` | `by` |
+| `by` | `confidence` | Named by |
 | --- | --- | --- |
-| `person` | `reviewed` | a GitHub handle |
-| `model` | `model-reviewed` | the model's name |
+| `person` | `reviewed` | `person`: a GitHub handle |
+| `model` | `model-reviewed` | `model`: the model's name |
 
 A model's review is a second look, not a person's verdict: it rendered
 the family beside its neighbours, read the shape hints of
 `fontex-db brief` (aperture of the `c`, roundness of the `o`, cap
 widths, storeys of `a` and `g`) and the sources its `note` and
 `sources` name. Its `note` gives the features and numbers, so a person
-can check it; a person who does changes `reviewer` and `by`. A model
+can check it; a person who does changes `by` and the name. A model
 settles a class only where the letters or a sourced fact decide it, and
 otherwise leaves the record as it is.
 

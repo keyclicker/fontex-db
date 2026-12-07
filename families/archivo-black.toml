@@ -16,8 +16,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: the heaviest Archivo as its own family, with the same double-storey g and squarish curves and apertures nearly shut (c 0.18)."
 sources = [

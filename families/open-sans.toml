@@ -17,8 +17,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Confirms Google's tag: open apertures (c 0.68), roman cap widths (E/O 0.71), a double-storey g. Its designer calls it a humanist sans."
 sources = [

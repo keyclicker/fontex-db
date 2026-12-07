@@ -18,8 +18,8 @@ evidence = [
 ]
 
 [class.reviewed]
-reviewer = "model"
-by = "Fable 5.2"
+by = "model"
+model = "Fable 5.2"
 date = "2026-12-06"
 note = "Google scores neo-grotesque 60, grotesque 50. The designer names early grotesques as the model; the double-storey g and loose, uneven widths follow them. The middle weights are evened out for screens, hence the second class."
 sources = [

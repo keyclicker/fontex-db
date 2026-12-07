@@ -50,14 +50,12 @@
     },
 
     "written": {
-      "description": "The label: who wrote the note and what it was grounded on. `model` and `date` are the first writer's; later passes add `revisions`.",
+      "description": "The label: who wrote the note (family.schema.json#/$defs/label: the first writer) and what it was grounded on; later passes add `revisions`.",
       "type": "object",
-      "additionalProperties": false,
-      "required": ["by", "model", "date", "record", "rendered", "checked"],
+      "allOf": [{ "$ref": "family.schema.json#/$defs/label" }],
+      "unevaluatedProperties": false,
+      "required": ["record", "rendered", "checked"],
       "properties": {
-        "by": { "const": "model" },
-        "model": { "type": "string", "minLength": 1 },
-        "date": { "$ref": "family.schema.json#/$defs/date" },
         "record": {
           "description": "The pin of the record the writer read: `google-fonts-repo.commit` of sources.toml, seven characters or more.",
           "type": "string", "pattern": "^google/fonts@[0-9a-f]{7,40}$"
@@ -72,12 +70,10 @@
           "type": "array", "minItems": 1,
           "items": {
             "type": "object",
-            "additionalProperties": false,
-            "required": ["by", "model", "date", "changed"],
+            "allOf": [{ "$ref": "family.schema.json#/$defs/label" }],
+            "unevaluatedProperties": false,
+            "required": ["changed"],
             "properties": {
-              "by": { "const": "model" },
-              "model": { "type": "string", "minLength": 1 },
-              "date": { "$ref": "family.schema.json#/$defs/date" },
               "changed": {
                 "description": "What this pass changed, in a few words.",
                 "type": "string", "minLength": 10, "maxLength": 200
@@ -118,9 +114,9 @@
     },
 
     "predecessor": {
-      "description": "A link of a family tree. `kind` says what is known of it, `relation` names it in that kind's words.",
+      "description": "A link of a family tree. `kind` says what is known of it, `relation` names it in that kind's words. A resemblance, a judgement, carries its own label: `by`, `model` or `person`, `date`.",
       "type": "object",
-      "additionalProperties": false,
+      "unevaluatedProperties": false,
       "required": ["name", "id", "relation", "kind"],
       "properties": {
         "name": { "$ref": "#/$defs/name" },
@@ -172,7 +168,8 @@
           "if": { "properties": { "kind": { "const": "resemblance" } } },
           "then": {
             "not": { "required": ["source"] },
-            "properties": { "relation": { "const": "resembles" } }
+            "properties": { "relation": { "const": "resembles" } },
+            "allOf": [{ "$ref": "family.schema.json#/$defs/label" }]
           }
         }
       ]

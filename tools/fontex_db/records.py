@@ -159,22 +159,25 @@ def build(record_id: str, family: Family, measures: dict | None,
 def _reviewed_class(review: dict, derived: dict) -> dict:
     """A class settled by a review, keeping the sources' evidence.
 
-    `review["reviewer"]` says who looked, a person or a model, and
-    sets the confidence the record states.
+    `review["by"]` says who looked, a person or a model, and sets the
+    confidence the record states; `model` or `person` names them.
     """
-    if review.get("reviewer") not in REVIEWED:
-        sys.exit(f"overrides/classes.toml: reviewer "
-                 f"{review.get('reviewer')!r} is not one of "
+    who = review.get("by")
+    if who not in REVIEWED:
+        sys.exit(f"overrides/classes.toml: by {who!r} is not one of "
                  f"{', '.join(REVIEWED)}")
+    if not review.get(who):
+        sys.exit(f"overrides/classes.toml: by = {who!r} needs `{who}`, "
+                 "the name of who reviewed")
 
     chosen = {k: review[k] for k in ("primary", "secondary", "sub")
               if k in review}
     return {"status": "derived"} | chosen | {
-        "confidence": REVIEWED[review["reviewer"]],
+        "confidence": REVIEWED[who],
         "scope": derived.get("scope"),
         "reviewed": {
-            "reviewer": review["reviewer"],
-            "by": review.get("by"),
+            "by": who,
+            who: review[who],
             "date": review.get("date"),
             "note": notes.fold(review.get("note", "")) or None,
             "sources": review.get("sources"),
