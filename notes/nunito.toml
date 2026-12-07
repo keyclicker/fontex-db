@@ -1,0 +1,65 @@
+#:schema ../schema/note.schema.json
+id = "nunito"
+
+summary = """
+Vernon Adams's rounded sans: every stroke end rounded off, over open
+letters and near-round bowls"""
+
+origin = """
+Created by Vernon Adams as a sans with rounded stroke ends, for display
+use. Jacques Le Bailly later extended it to a full range of weights and
+drew the unrounded companion, Nunito Sans. Cyrillic was added in 2017."""
+
+look = """
+Rounded stroke ends and round dots on open letters: an open c, a
+near-round o, a double-storey a, a single-storey g and a tailed l. A
+small lowercase. Lining figures, all of one width."""
+
+use = """
+Short, large text where the rounded ends show: headings, buttons,
+labels; weights 200 to 1000 with italics, Cyrillic."""
+avoid = """
+Dense text and formal documents, for which Nunito Sans is the cut to
+take. No Greek."""
+
+predecessors = []
+
+[[similar]]
+name = "Nunito Sans"
+id = "nunito-sans"
+differs = "the same design with square-cut stroke ends"
+
+[[similar]]
+name = "Quicksand"
+id = "quicksand"
+differs = "rounder and lighter, a single-storey a, no italics"
+
+[[similar]]
+name = "Mulish"
+id = "mulish"
+differs = "the proportions without the rounding, a single-storey a"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/nunito/DESCRIPTION.en_us.html"
+backs = "designers, rounded display origin, Nunito Sans"
+
+[[sources]]
+url = "https://github.com/googlefonts/nunito"
+backs = "Cyrillic in 2017"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "nunito", "nunito-sans", "quicksand", "mulish", "figtree", "rubik",
+  "ubuntu",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

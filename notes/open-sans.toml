@@ -1,0 +1,84 @@
+#:schema ../schema/note.schema.json
+id = "open-sans"
+
+summary = """
+Steve Matteson's humanist sans for Google: very open letters, classical
+capital widths, a double-storey g"""
+
+origin = """
+Designed by Steve Matteson of Ascender on commission from Google and
+released in 2011. It reworks his Droid Sans, the first Android interface
+face, with wider letters and added italics. A 2021 update made it
+variable and added Hebrew."""
+
+look = """
+A very open c, capitals of classical proportions, double-storey a and g,
+round dots, a large lowercase. Lining figures, all of one width;
+old-style figures and a slashed zero are in the font."""
+
+use = """
+Body text and interfaces in Latin, Greek, Cyrillic or Hebrew; weights
+300 to 800 and a width axis down to 75."""
+avoid = """
+Tight columns: it sets wider than Roboto or Lato. No weights below 300."""
+
+[[predecessors]]
+name = "Droid Sans"
+id = "droid-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Open_Sans"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "near-identical; a single-storey g, a serifed capital I"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "narrower, smaller lowercase, more thick-thin contrast"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "narrower, with a fairly closed c"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "narrower, smaller lowercase, shorter capitals"
+
+[[similar]]
+name = "Inter"
+id = "inter"
+differs = "a similar size, but a fairly closed c and a single-storey g"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Open_Sans"
+backs = "commission, 2011 release, Droid Sans basis, 2021 update"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/opensans/DESCRIPTION.en_us.html"
+backs = "designer and foundry, humanist design"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["open-sans", "noto-sans", "roboto", "lato", "inter", "arimo"]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["open-sans", "source-sans-3"]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

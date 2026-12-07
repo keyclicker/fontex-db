@@ -1,0 +1,33 @@
+#:schema ../schema/outside.schema.json
+id = "avenir"
+name = "Avenir"
+
+designers = ["Adrian Frutiger"]
+foundry = "Linotype"
+year = 1988
+licence = "commercial"
+
+[[predecessors]]
+name = "Futura"
+id = "futura"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Avenir_(typeface)"
+
+[[predecessors]]
+name = "Erbar"
+id = "erbar"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Avenir_(typeface)"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Avenir_(typeface)"
+backs = """
+Frutiger, Linotype, 1988; after the geometric style of Erbar and Futura"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

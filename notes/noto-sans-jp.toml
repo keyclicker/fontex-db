@@ -1,0 +1,73 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans-jp"
+
+summary = """
+Google's Japanese sans, the same design as Adobe's Source Han Sans, with
+Latin letters from Source Sans"""
+
+origin = """
+Developed by Adobe and Google and published by Google as Noto Sans CJK,
+by Adobe as Source Han Sans. Ryoko Nishizuka of Adobe drew the
+underlying design; Iwata drew the Japanese glyphs. The Latin, Greek and
+Cyrillic come from Source Sans, enlarged to sit with the kana and kanji."""
+
+look = """
+Kana and kanji in even strokes, with 14,086 Han characters. The Latin is
+Source Sans drawn larger, with the same double-storey g, tailed l and
+open c. Nine weights on a variable axis; no italics."""
+
+use = """
+Japanese text with embedded Latin, in interfaces and documents."""
+avoid = """
+Latin-only pages: no italics, and 16,732 characters to serve. Chinese or
+Korean text, which need their own regional family."""
+
+[[predecessors]]
+name = "Source Sans 3"
+id = "source-sans-3"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+
+[[similar]]
+name = "Noto Sans KR"
+id = "noto-sans-kr"
+differs = "the identical Latin; Korean forms, full Hangul"
+
+[[similar]]
+name = "Noto Sans TC"
+id = "noto-sans-tc"
+differs = "the identical Latin; Taiwan's forms, more Han characters"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "the same Latin at a smaller size, with italics"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "another Latin: a single-storey g, a serifed capital I"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+backs = """
+Adobe and Google, the designers and foundries, Latin from Source Sans,
+regional shapes"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans-jp", "noto-sans-kr", "noto-sans-tc", "source-sans-3",
+  "noto-sans", "open-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

@@ -1,0 +1,103 @@
+#:schema ../schema/note.schema.json
+id = "source-sans-3"
+
+summary = """
+Adobe's first open-source family: a narrow humanist sans after Benton's
+gothics, with short capitals"""
+
+origin = """
+Designed by Paul D. Hunt and released by Adobe in 2012 as Source Sans
+Pro, its first open-source typeface, for user interfaces. Its forms draw
+on Morris Fuller Benton's gothics for American Type Founders, News
+Gothic and Franklin Gothic among them, with a larger x-height and more
+humanist italics."""
+
+look = """
+Narrow, with a small lowercase and short capitals well under the
+ascenders. An open c, double-storey a and g, round dots, a tailed l.
+Lining figures, all of one width; small caps, old-style figures and a
+slashed zero are in the font."""
+
+use = """
+Interfaces and long text in compact columns; eight weights (200 to 900)
+with italics, Greek, Cyrillic."""
+avoid = """
+Mixing by size with larger-bodied faces: at the same font size it looks
+smaller than Open Sans or Inter, so set it a step larger."""
+
+[[predecessors]]
+name = "News Gothic"
+id = "news-gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[predecessors]]
+name = "Lightline Gothic"
+id = "lightline-gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[predecessors]]
+name = "Franklin Gothic"
+id = "franklin-gothic"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Sans"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "wider, a larger lowercase, taller capitals"
+
+[[similar]]
+name = "PT Sans"
+id = "pt-sans"
+differs = "as narrow, a single-storey g, only two weights"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "wider, a larger lowercase, taller capitals"
+
+[[similar]]
+name = "Ubuntu"
+id = "ubuntu"
+differs = "heavier and wider, with a single-storey g"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "the same Latin drawn larger, in a Japanese family"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Sans"
+backs = "designer, Adobe, 2012, the Benton models"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/sourcesans3/DESCRIPTION.en_us.html"
+backs = "Adobe's first open-source family, made for interfaces"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "source-sans-3", "open-sans", "lato", "pt-sans", "noto-sans-jp", "roboto",
+  "noto-sans", "ubuntu", "noto-sans-kr", "noto-sans-tc",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

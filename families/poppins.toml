@@ -8,11 +8,20 @@ name = "Poppins"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 scope = "latin-companion"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "measured", says = "geometric", detail = "contrast 0.85", verdict = "supports" },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag, on the Latin alone: a circular o (0.98 wide per high), single-storey a and g, monoline strokes. Its foundry describes it as built on circles."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/poppins/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

@@ -1,0 +1,54 @@
+#:schema ../schema/note.schema.json
+id = "prompt"
+
+summary = """
+Cadson Demak's loopless Thai with a wide geometric Latin: an o wider
+than it is high, generous spacing"""
+
+origin = """
+Made by the Thai foundry Cadson Demak; prompt means ready in Thai, as in
+English. The Latin was drawn simple and geometric to sit with a wide,
+airy loopless Thai, for web and print."""
+
+look = """
+The o is wider than it is high, and the letters are wide and loosely
+spaced. An open c, capitals of strongly varied widths, double-storey a,
+single-storey g, round dots, a Q whose tail runs into the bowl. A small
+lowercase."""
+
+use = """
+Thai and Latin together in headings, magazines and interfaces; nine
+static weights with italics."""
+avoid = """
+Tight Latin layouts: wide letters and loose spacing use up the line. Not
+variable; no Greek or Cyrillic."""
+
+predecessors = []
+
+[[similar]]
+name = "Kanit"
+id = "kanit"
+differs = "same foundry: squarer, heavier, tighter, short capitals"
+
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "as wide but stricter: a circular o, a single-storey a, Devanagari"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/prompt/DESCRIPTION.en_us.html"
+backs = "foundry, the name, the geometric Latin for a loopless Thai"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["prompt", "kanit", "poppins", "dm-sans", "outfit", "parkinsans"]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

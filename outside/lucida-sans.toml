@@ -1,0 +1,18 @@
+#:schema ../schema/outside.schema.json
+id = "lucida-sans"
+name = "Lucida Sans"
+
+designers = ["Charles Bigelow", "Kris Holmes"]
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Lucida"
+backs = "Bigelow and Holmes; the sans of the Lucida family"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

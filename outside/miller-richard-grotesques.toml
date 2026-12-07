@@ -1,0 +1,19 @@
+#:schema ../schema/outside.schema.json
+id = "miller-richard-grotesques"
+name = "Miller & Richard Grotesques"
+
+designers = []
+foundry = "Miller & Richard"
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://github.com/weiweihuanghuang/Work-Sans"
+backs = "early grotesques of Miller & Richard"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

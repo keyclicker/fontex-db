@@ -1,0 +1,71 @@
+#:schema ../schema/note.schema.json
+id = "share-tech"
+
+summary = """
+A narrow, square-shouldered techno sans by Ralph du Carrois: one weight,
+basic Latin only"""
+
+origin = """
+Drawn by Ralph Oliver du Carrois of Carrois Apostrophe as a variant of
+his Share family; a monospaced Share Tech Mono goes with it."""
+
+look = """
+Rounded-rectangle bowls on narrow letters. Strokes stop short, leaving
+the c open. Serifs on the capital I, tails on l and t, square dots, a
+single-storey g with a squared hook, an ampersand drawn like an E.
+Lining figures, all of one width."""
+
+use = """
+Technical labels, dashboards, game interfaces and headings in English
+and Western European languages."""
+avoid = """
+A second weight or an italic (one style only), and languages beyond
+basic Latin: 255 characters, no Latin Extended subset."""
+
+[[predecessors]]
+name = "Share"
+id = "share"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/m4rc1e/ShareTech"
+
+[[similar]]
+name = "Share"
+id = "share"
+differs = "its parent: a double-storey g, with bold and italics"
+
+[[similar]]
+name = "Saira"
+id = "saira"
+differs = "the same squared bowls, wider, many weights and widths"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "narrower and thinner"
+
+[[similar]]
+name = "Kanit"
+id = "kanit"
+differs = "heavier, with softer corners"
+
+[[sources]]
+url = "https://github.com/m4rc1e/ShareTech"
+backs = "designer, relation to Share and Share Tech Mono"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "share-tech", "share", "saira", "smooch-sans", "kanit", "oswald",
+  "bebas-neue", "archivo", "space-grotesk",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

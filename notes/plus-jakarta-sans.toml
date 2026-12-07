@@ -1,0 +1,81 @@
+#:schema ../schema/note.schema.json
+id = "plus-jakarta-sans"
+
+summary = """
+Tokotype's geometric sans for the city of Jakarta: tall capitals, a
+near-circular o, square dots"""
+
+origin = """
+Designed by Gumpita Rahayu of Tokotype, commissioned by 6616 Studio in
+2020 for the Jakarta provincial government's +Jakarta City of
+Collaboration identity. Its named models are Neuzeit Grotesk, Futura and
+1930s grotesques."""
+
+look = """
+A near-circular o, capitals of strongly varied widths, even strokes.
+Tall capitals over a large lowercase. Double-storey a, single-storey g,
+square dots, an fl ligature. Three stylistic sets swap in sharp,
+straight or swirled alternates."""
+
+use = """
+Headings and interface text; weights 200 to 800 with italics,
+Vietnamese."""
+avoid = """
+Greek or Cyrillic: neither is in the font, though Google lists an
+extended-Cyrillic subset."""
+
+[[predecessors]]
+name = "Neuzeit Grotesk"
+id = "neuzeit-grotesk"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Futura"
+id = "futura"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "shorter capitals, round dots, a double-storey g"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "narrower, smaller lowercase, a curved t and y"
+
+[[similar]]
+name = "Manrope"
+id = "manrope"
+differs = "lighter, with an oval o"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/plusjakartasans/DESCRIPTION.en_us.html"
+backs = "designer, foundry, 2020 commission, models, stylistic sets"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "plus-jakarta-sans", "dm-sans", "figtree", "manrope", "mulish",
+  "nunito-sans", "google-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

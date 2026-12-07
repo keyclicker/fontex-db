@@ -1,0 +1,67 @@
+#:schema ../schema/note.schema.json
+id = "nunito-sans"
+
+summary = """
+Nunito with square-cut stroke ends: near-round bowls, open letters, a
+tailed l, four variable axes"""
+
+origin = """
+Jacques Le Bailly's companion to Vernon Adams's rounded Nunito, with the
+stroke ends cut square. A 2023 update made it variable on four axes
+(weight, width, optical size and ascender height) and added Cyrillic."""
+
+look = """
+An open c, a near-round o, double-storey a, single-storey g, square
+dots, an l with a curved tail, a Q whose tail waves below the line. A
+small lowercase; ascenders level with the capitals. Lining figures, all
+of one width."""
+
+use = """
+Interface and body text; weights 200 to 1000, widths 75 to 125,
+Cyrillic."""
+avoid = """
+Greek text (none in the font). Its small lowercase looks smaller than
+Inter or Roboto at the same font size."""
+
+[[predecessors]]
+name = "Nunito"
+id = "nunito"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/nunitosans/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Nunito"
+id = "nunito"
+differs = "the same letters with rounded stroke ends and round dots"
+
+[[similar]]
+name = "Mulish"
+id = "mulish"
+differs = "nearly the same proportions, a single-storey a, a plain l"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "closer to a strict geometric: a rounder o, a more closed c"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/nunitosans/DESCRIPTION.en_us.html"
+backs = "designers, relation to Nunito, 2023 update"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "nunito-sans", "nunito", "mulish", "figtree", "dm-sans",
+  "plus-jakarta-sans", "manrope",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

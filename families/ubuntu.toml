@@ -7,13 +7,20 @@ name = "Ubuntu"
 
 [class]
 status = "derived"
-primary = "neo-grotesque"
-confidence = "medium"
+primary = "humanist-sans"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 100 },
   { source = "panose", says = "lineal", detail = "2-11-5-4-3-6-2-3-2-4" },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.84", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Google tags it neo-grotesque. Its c opens to 0.65 of its height (Roboto 0.33, Open Sans 0.68), caps keep roman widths (E/O 0.73), stems join without spurs, the l has a tail. Its makers call it humanist."
+sources = ["https://en.wikipedia.org/wiki/Ubuntu_(typeface)"]
 
 [purpose]
 intent = "text"

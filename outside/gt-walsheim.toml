@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "gt-walsheim"
+name = "GT Walsheim"
+
+designers = ["Noël Leu"]
+foundry = "Grilli Type"
+year = 2009
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://www.grillitype.com/typeface/gt-walsheim"
+backs = "Leu, Grilli Type, 2009; sold by the foundry"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

@@ -1,0 +1,26 @@
+#:schema ../schema/outside.schema.json
+id = "mayenne-sans"
+name = "Mayenne Sans"
+
+designers = ["Jérémy Landes"]
+foundry = "Studio Triple"
+licence = "proprietary"
+
+[[predecessors]]
+name = "Jaune Grande"
+id = "jaune-grande"
+relation = "started-from"
+kind = "documented"
+source = "https://luc.devroye.org/fonts-86284.html"
+
+[[sources]]
+url = "https://luc.devroye.org/fonts-86284.html"
+backs = """
+Landes; custom face for the Mayenne, started from Jaune Grande; free
+release withdrawn"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

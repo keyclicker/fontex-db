@@ -1,0 +1,97 @@
+#:schema ../schema/note.schema.json
+id = "work-sans"
+
+summary = """
+Wei Huang's screen grotesque after 19th-century models: wide, loosely
+spaced, with a double-storey g"""
+
+origin = """
+Designed by Wei Huang, loosely after early grotesques such as those of
+Stephenson Blake, Miller & Richard and the Bauer foundry. The middle
+weights are tuned for on-screen text from about 14 to 48 px, the
+extremes for display. Variable since 2020."""
+
+look = """
+Wide and openly spaced, with short capitals and ascenders well above
+them. Double-storey a and g, round dots, a G with a spur. Light at
+regular. Small caps, old-style and tabular figures are in the font."""
+
+use = """
+Interface and body text at medium sizes, headlines at the extreme
+weights; nine weights with italics, Vietnamese."""
+avoid = """
+Narrow columns (it sets noticeably wider than Roboto) and Greek or
+Cyrillic, which it lacks."""
+
+[[predecessors]]
+name = "Stephenson Blake Grotesques"
+id = "stephenson-blake-grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Miller & Richard Grotesques"
+id = "miller-richard-grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Bauer Grotesques"
+id = "bauer-grotesques"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Archivo"
+id = "archivo"
+differs = "narrower and heavier, squarer curves, a tighter c"
+
+[[similar]]
+name = "IBM Plex Sans"
+id = "ibm-plex-sans"
+differs = "narrower, with a serifed I and a tailed l"
+
+[[similar]]
+name = "Space Grotesk"
+id = "space-grotesk"
+differs = "as wide: circular bowls, squared hooks, a closed c"
+
+[[similar]]
+name = "Bricolage Grotesque"
+id = "bricolage-grotesque"
+differs = "narrower and tighter, optical sizes, a Q tailed by a bar"
+
+[[similar]]
+name = "Barlow"
+id = "barlow"
+differs = "much narrower and straight-sided"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/worksans/DESCRIPTION.en_us.html"
+backs = "designer, the grotesque models, screen sizes, variable in 2020"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "work-sans", "archivo", "ibm-plex-sans", "kantumruy-pro", "nata-sans",
+  "barlow", "space-grotesk", "bricolage-grotesque", "space-mono",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

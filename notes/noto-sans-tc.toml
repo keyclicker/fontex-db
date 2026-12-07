@@ -1,0 +1,73 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans-tc"
+
+summary = """
+Google's Traditional Chinese sans for Taiwan, the TC cut of Source Han
+Sans, with 18,099 Han characters"""
+
+origin = """
+The Traditional Chinese member of Noto Sans CJK, developed by Adobe and
+Google and published by Adobe as Source Han Sans. Ryoko Nishizuka drew
+the underlying design; Changzhou SinoType and Arphic drew the Chinese
+glyphs. Google names Taiwan and Macau as its regions."""
+
+look = """
+Han characters in even strokes, in the forms used in Taiwan, in nine
+weights, with Bopomofo. The Latin is Source Sans drawn larger: a
+double-storey g, a tailed l, an open c. No italics."""
+
+use = """
+Traditional Chinese text for Taiwan with embedded Latin; nine weights on
+a variable axis."""
+avoid = """
+Simplified Chinese or Hong Kong usage, which other Noto families cover,
+and Latin-only pages: no italics, 20,745 characters to serve."""
+
+[[predecessors]]
+name = "Source Sans 3"
+id = "source-sans-3"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "the identical Latin; Japanese forms, fewer Han characters"
+
+[[similar]]
+name = "Noto Sans KR"
+id = "noto-sans-kr"
+differs = "the identical Latin; Korean forms, fewer Han characters"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "the same Latin at a smaller size, with italics"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
+backs = """
+Adobe and Google, Nishizuka, the Chinese foundries, Latin from Source
+Sans, regional versions"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/notosanstc/DESCRIPTION.en_us.html"
+backs = "Taiwan and Macau"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans-tc", "noto-sans-jp", "noto-sans-kr", "source-sans-3",
+  "noto-sans", "open-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

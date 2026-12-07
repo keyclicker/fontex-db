@@ -6,15 +6,24 @@ id = "prompt"
 name = "Prompt"
 
 [class]
-status = "open"
-reason = "google-tie"
-candidates = ["geometric", "neo-grotesque"]
+status = "derived"
+primary = "geometric"
+confidence = "model-reviewed"
 scope = "latin-companion"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 50 },
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 50 },
   { source = "measured", says = "geometric", detail = "contrast 0.78, stress 0°", verdict = "supports" },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.78, stress 0°", verdict = "supports" },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Google ties geometric and neo-grotesque. The o is wider than high (1.07), apertures are open (c 0.59), caps follow geometric widths (E/O 0.69), and its foundry calls the Latin geometric. Reviewed on the Latin alone."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/prompt/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

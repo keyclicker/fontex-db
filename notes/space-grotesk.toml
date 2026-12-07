@@ -1,0 +1,67 @@
+#:schema ../schema/note.schema.json
+id = "space-grotesk"
+
+summary = """
+Florian Karsten's proportional reworking of Space Mono: circular bowls,
+squared hooks, a closed c"""
+
+origin = """
+Designed by Florian Karsten in 2018 as a proportional variant of Space
+Mono, the fixed-width family Colophon Foundry made in 2016. It keeps the
+mono's odd details and tunes them for reading below display sizes."""
+
+look = """
+A near-circular o with a tightly closed c. The g and y end in squared
+hooks, the Q has a straight vertical tail, the 1 a long sloping flag,
+the ampersand an E shape. Double-storey a, single-storey g, round dots.
+Wide, with a small lowercase."""
+
+use = """
+Headings, tech and editorial branding, short interface text; five
+weights (300 to 700), Vietnamese."""
+avoid = """
+Italics (none), Greek or Cyrillic (Latin only) and narrow columns: it
+sets wide."""
+
+[[predecessors]]
+name = "Space Mono"
+id = "space-mono"
+relation = "derived-from"
+kind = "documented"
+source = "https://floriankarsten.github.io/space-grotesk/"
+
+[[similar]]
+name = "Space Mono"
+id = "space-mono"
+differs = "the fixed-width original, with a single-storey a"
+
+[[similar]]
+name = "Work Sans"
+id = "work-sans"
+differs = "as wide but plainer: a double-storey g, a more open c"
+
+[[similar]]
+name = "Bricolage Grotesque"
+id = "bricolage-grotesque"
+differs = "narrower and heavier, a double-storey g, a Q tailed by a bar"
+
+[[sources]]
+url = "https://floriankarsten.github.io/space-grotesk/"
+backs = "designer, 2018, Space Mono of 2016 by Colophon Foundry"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "space-grotesk", "space-mono", "work-sans", "bricolage-grotesque",
+  "archivo", "ibm-plex-sans", "barlow", "kanit", "saira",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

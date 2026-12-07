@@ -1,0 +1,19 @@
+#:schema ../schema/outside.schema.json
+id = "stephenson-blake-grotesques"
+name = "Stephenson Blake Grotesques"
+
+designers = []
+foundry = "Stephenson Blake"
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://ateliertriay.github.io/bricolage/"
+backs = "the Grotesque series of Stephenson Blake"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

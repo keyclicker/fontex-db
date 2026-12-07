@@ -1,0 +1,27 @@
+#:schema ../schema/outside.schema.json
+id = "lucida-grande"
+name = "Lucida Grande"
+
+designers = ["Charles Bigelow", "Kris Holmes"]
+foundry = "Bigelow & Holmes"
+year = 1999
+licence = "proprietary"
+
+[[predecessors]]
+name = "Lucida Sans"
+id = "lucida-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Lucida_Grande"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Lucida_Grande"
+backs = """
+Bigelow and Holmes, 1999; macOS interface face; glyphs nearly all Lucida
+Sans's"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

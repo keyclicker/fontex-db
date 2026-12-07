@@ -1,13 +1,23 @@
 """`dist/`: the small generated files an app loads.
 
 - `index.json`: every family with what a list, a search and a filter
-  panel need, and the filter vocabulary in display order: class and
-  sub-style, then traits, purpose, and mood last.
+  panel need (a reviewed class with who reviewed it and when), and the
+  filter vocabulary in display order: class and sub-style, then
+  traits, purpose, and mood last.
 - `match.json`: PostScript and family names → record ids, with the
   vendor and manufacturer of each candidate's sources.
+- `notes.json`: per note, by record id, what a list row shows: the
+  one-line summary, who wrote it (`written`, `revisions`), the
+  predecessors and the similar families (names, ids to link, the
+  predecessor's relation and kind, and a resemblance's label). Then
+  every outside typeface, by id: who made it, when, its licence, its
+  own predecessors and who wrote the record, so a family tree is drawn
+  from this file alone. It is
+  a file of its own so the index stays small: an app loads it when it
+  shows notes, and `notes/<id>.toml` when a family is opened.
 
-Both are built from the committed records, groups and popularity, so
-`fontex-db check` can tell when they are stale.
+All are built from the committed records, groups, popularity and notes,
+so `fontex-db check` can tell when they are stale.
 """
 
 import json
@@ -15,11 +25,14 @@ import unicodedata
 from collections import Counter
 
 from . import groups as groups_step
-from . import popularity
+from . import notes, outside, popularity
 from .classify import vocabulary
 from .paths import DIST
 
 FORMAT = 1
+
+# A label: who wrote or decided something, the same everywhere
+LABEL = ("by", "model", "person", "date")
 
 
 def build() -> dict[str, str]:
@@ -31,6 +44,7 @@ def build() -> dict[str, str]:
     return {
         "index.json": _index(records, groups, views),
         "match.json": _match(records),
+        "notes.json": _notes(notes.load(), outside.load()),
     }
 
 
@@ -91,7 +105,9 @@ def _index_entry(record: dict, membership: dict, views: dict) -> dict:
         "designers": facts["designers"],
         "class": {k: cls[k] for k in
                   ("status", "primary", "secondary", "sub", "confidence",
-                   "scope", "reason", "candidates") if k in cls},
+                   "scope", "reason", "candidates") if k in cls}
+        | ({"reviewed": _pick(cls["reviewed"], LABEL)}
+           if "reviewed" in cls else {}),
         "traits": sorted(record.get("traits", {})),
         "intent": purpose["intent"],
         "writing": purpose.get("writing"),
@@ -208,6 +224,54 @@ def _match(records: dict) -> str:
     }
     return json.dumps(data, ensure_ascii=False, sort_keys=False,
                       separators=(",", ":")) + "\n"
+
+
+# ----------------------------------------------------------------------
+# notes.json
+# ----------------------------------------------------------------------
+
+def _notes(notes: dict[str, dict], others: dict[str, dict]) -> str:
+    """Record id → summary, predecessors and similar, one note per line;
+    then outside id → who, when, licence and predecessors, one per line.
+    """
+    def links(entries):
+        return [_pick(p, ("name", "id", "relation", "kind") + LABEL)
+                for p in entries]
+
+    def note_row(note):
+        written = note["written"]
+        revisions = [_pick(r, LABEL) for r in written.get("revisions", [])]
+        return {
+            "summary": note["summary"],
+            "written": _pick(written, LABEL),
+            **({"revisions": revisions} if revisions else {}),
+            "predecessors": links(note["predecessors"]),
+            "similar": [_pick(s, ("name", "id")) for s in note["similar"]],
+        }
+
+    def outside_row(record):
+        return _pick(record, ("name", "designers", "foundry", "year",
+                              "circa", "licence")) \
+            | {"predecessors": links(record["predecessors"]),
+               "written": _pick(record["written"], LABEL)}
+
+    def lines(rows):
+        return ",\n".join(
+            json.dumps(row_id, ensure_ascii=False) + ":"
+            + json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+            for row_id, row in rows)
+
+    head = json.dumps({"format": FORMAT}, separators=(",", ":"))
+    body = lines((i, note_row(n)) for i, n in notes.items())
+    tail = lines((i, outside_row(r)) for i, r in others.items())
+
+    return (head[:-1] + ',"notes":{\n' + body + '\n},"outside":{\n'
+            + tail + "\n}}\n")
+
+
+def _pick(entry: dict, keys: tuple) -> dict:
+    """`entry`'s `keys` that it has, in that order."""
+    return {k: entry[k] for k in keys if k in entry}
 
 
 def _json_lines(head: dict, key: str, items: list[dict]) -> str:

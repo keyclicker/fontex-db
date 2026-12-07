@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "akzidenz-grotesk"
+name = "Akzidenz-Grotesk"
+
+designers = []
+foundry = "H. Berthold AG"
+year = 1898
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Akzidenz-Grotesk"
+backs = "Berthold, 1898; digital releases by the rights holder"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

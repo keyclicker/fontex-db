@@ -1,0 +1,93 @@
+#:schema ../schema/note.schema.json
+id = "roboto"
+
+summary = """
+Google's Android system sans: a neo-grotesque with fairly closed letters
+and a straight-legged R"""
+
+origin = """
+Drawn in-house at Google by Christian Robertson as Android's system
+face, first shipped in 2011 with Android Ice Cream Sandwich. Redrawn in
+2014 for Android 5.0: slightly wider and rounder, with round dots in
+place of square ones."""
+
+look = """
+A straight-sided o, a fairly closed c, capitals of near-equal widths.
+Double-storey a, single-storey g, round dots, a straight-legged R, a t
+cut at a slant. Lining figures, all of one width; small caps and
+old-style figures are in the font."""
+
+use = """
+Interfaces and dense text where Android or Material Design is the
+reference; nine weights, a width axis down to 75, Greek and Cyrillic."""
+avoid = """
+Settings where I, l and 1 must be told apart: capital I and lowercase l
+are near-identical bars."""
+
+[[predecessors]]
+name = "Droid Sans"
+id = "droid-sans"
+relation = "replaces"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Roboto"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "similar-to"
+kind = "stated"
+source = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
+
+[[similar]]
+name = "Inter"
+id = "inter"
+differs = "a little larger lowercase, wider, a more open c"
+
+[[similar]]
+name = "Arimo"
+id = "arimo"
+differs = "Arial's widths: square dots, shorter capitals, less even strokes"
+
+[[similar]]
+name = "Roboto Condensed"
+id = "roboto-condensed"
+differs = "the same design, narrower"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "humanist: wider, a far more open c, a double-storey g"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "humanist: wider, a far more open c, a serifed capital I"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Roboto"
+backs = "designer, 2011 Android release, Droid Sans replaced, 2014 redesign"
+
+[[sources]]
+url = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
+backs = "its grotesque side likened to Helvetica"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["roboto", "inter", "arimo", "open-sans", "noto-sans", "lato"]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["roboto", "roboto-condensed"]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Helvetica similar-to (stated)"

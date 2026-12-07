@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "maison-neue"
+name = "Maison Neue"
+
+designers = ["Timo Gaessner"]
+foundry = "Milieu Grotesque"
+year = 2012
+licence = "commercial"
+
+[[predecessors]]
+name = "Maison"
+id = "maison"
+relation = "successor-of"
+kind = "documented"
+source = "https://www.typewolf.com/maison-neue"
+
+[[sources]]
+url = "https://www.typewolf.com/maison-neue"
+backs = "Gaessner, Milieu Grotesque, 2012; a reworking of Maison"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

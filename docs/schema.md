@@ -1,10 +1,12 @@
 # Schema
 
 What a record holds, where each fact comes from, and the rules.
-Machine-readable forms: `schema/family.schema.json` and
-`schema/group.schema.json` (JSON Schema 2020-12, also understood by
-TOML editors through the `#:schema` line), and `schema/vocabulary.toml`
-for every classification term. `fontex-db check` enforces all three.
+Machine-readable forms: `schema/family.schema.json`,
+`schema/group.schema.json`, `schema/note.schema.json` and
+`schema/outside.schema.json` (JSON Schema 2020-12, also understood by
+TOML editors through the `#:schema` line),
+and `schema/vocabulary.toml` for every classification term.
+`fontex-db check` enforces all of them.
 
 ## Rules
 
@@ -29,6 +31,22 @@ for every classification term. `fontex-db check` enforces all three.
 - **Generated, not hand-edited.** Records, groups, popularity and
   `dist/` are written by the tools; hand-kept decisions live in
   `overrides/`.
+- **Who wrote it says so.** Whatever a model wrote or decided names
+  the model and the date; a person's contribution names the person.
+  One label, everywhere: a note's `[written]` and each of its
+  `[[written.revisions]]`, a class review, an outside record's
+  `[written]`, a `resemblance` predecessor. `by = "model"` with
+  `model = "<name>"`, or `by = "person"` with `person = "<GitHub
+  handle>"`, then `date` (`family.schema.json#/$defs/label`). `check`
+  refuses a label without its name or with the other kind's, and
+  `dist/` carries it wherever it carries the text.
+- **Prose lives apart.** A [note](#note) is a file of its own in
+  `notes/`, which no tool rewrites: a rebuild of the records cannot
+  lose it, and a record never carries prose.
+- **Outside typefaces are references.** A typeface a family tree
+  passes through but the catalogue lacks (Helvetica, San Francisco)
+  has an [outside record](#outside-typeface) in `outside/`, kept by
+  hand like a note: who made it, when, its licence, its predecessors.
 
 ## Record
 
@@ -52,8 +70,8 @@ decided: [classification.md](classification.md).
 | `primary` | The class (derived only) |
 | `secondary` | A second class where the face honestly sits between two |
 | `sub` | A finer sub-style under `primary` |
-| `confidence` | `high`: a second source backs the class itself. `medium`: Google's tag alone, nothing against it. `reviewed`: settled by a person in `overrides/classes.toml` |
-| `reviewed` | `{ by, date, note }` of that person's decision |
+| `confidence` | `high`: a second source backs the class itself. `medium`: Google's tag alone, nothing against it. `reviewed`: settled by a person in `overrides/classes.toml`. `model-reviewed`: settled there by a model, which looked at the letters and says so |
+| `reviewed` | The decision's label (`by`, then `model` or `person`, `date`) with its `note` and `sources` |
 | `reason` | Why it is open or not applicable |
 | `candidates` | Classes an open family might have, for a reviewing pass |
 | `scope` | `latin-companion`: the family is made for another writing system; the class describes its Latin letters |
@@ -141,24 +159,6 @@ fontex-db's reading of them.
 | `tags_by_script` | `tags/all/families-scripts.csv`, rows per writing system |
 | `quant` | `tags/all/quant.csv`: Google's measured stroke widths and optical-size range per location |
 
-### `[note]`: reserved for model-written notes
-
-Not written yet. When it is, it is always labelled:
-
-```toml
-[note]
-text = """…"""
-written_by = "model"                 # always; a person's text goes elsewhere
-model = "claude-sonnet-5-5"          # the exact model id
-date = "2026-12-20"
-inputs = ["record", "google:description", "upstream:README@d20160c",
-          "group:baskerville"]       # everything the writer was given
-checked = "claims-verified"          # unchecked | claims-verified | human-reviewed
-```
-
-The text is written from several inputs, never paraphrases one source
-sentence by sentence, and quotes nothing but names and titles.
-
 ## Group
 
 `groups/<id>.toml`: families a writer should cover together. A family
@@ -176,6 +176,177 @@ patterns, the same first word with a shared designer, then measured
 similarity (same derived class, intent and traits; proportions within a
 tolerance). The leader is not stored: it follows popularity, in
 `dist/index.json`.
+
+## Note
+
+`notes/<id>.toml`: prose on one family, written by a model and
+labelled so. Written by hand (see [notes.md](notes.md)), never by a
+tool. TOML like the records: an app reads both with one parser, the
+fields are named and checked, and wrapped text diffs line by line.
+
+```toml
+id = "noto-sans"
+
+summary = """
+The Latin, Greek and Cyrillic core of Google's Noto project: Open
+Sans's proportions with far wider coverage"""
+
+origin = """…"""
+look = """…"""
+use = """…"""
+avoid = """…"""
+
+[[predecessors]]
+name = "Open Sans"
+id = "open-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "near-identical; a double-storey g, a plain I, fewer characters"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Noto_fonts"
+backs = "the Noto project, Matteson, basis in Droid Sans and Open Sans"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["noto-sans", "open-sans", "roboto", "lato", "noto-sans-jp"]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+```
+
+| Field | Meaning | Length |
+| --- | --- | --- |
+| `id` | The record's id, the file name | |
+| `summary` | One line for a list row: what it is and what sets it apart. No full stop | 40–140 |
+| `origin` | Who made it, when, for what, after what. Sourced facts only | 40–360 |
+| `look` | What the eye sees, in plain words: named letters, proportions, what is in the font | 60–360 |
+| `use` | What to pick it for | 20–200 |
+| `avoid` | Where it is weak, with the reason | 20–200 |
+| `[[predecessors]]` | Its family tree, most direct first; `predecessors = []` when none is known. `name`, `id` (a family or an outside record), `relation`, `kind`, and `source` unless a resemblance | up to 5 |
+| `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record (a family or an outside record), `differs` | 1–5 |
+| `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
+| `[written]` | Always present: the first writer's label (`by`, `model` or `person`, `date`), `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
+| `[[written.revisions]]` | Later passes: a label each, what it `changed`, and the families it `rendered` | |
+
+A predecessor's `kind` says what is known of the link, its `relation`
+names it in that kind's words (`lineage.KINDS`):
+
+- `documented`: a maker or a reliable source, at `source`, says it
+  comes from that face. `revival-of` (redraws that historical face),
+  `successor-of` (a later version by the same makers), `derived-from`
+  (built from its outlines: a fork, a companion cut), `started-from`
+  (began on its metrics or glyphs, then was redrawn its own way),
+  `substitute-for` (drawn to its widths to stand in for it), `replaces`
+  (took over its job as a brand or system face), `modelled-on` (openly
+  drawn after it), `influenced-by` (takes cues from it).
+- `stated`: the designer or a reliable source, at `source`, says it is
+  similar to that face or a stand-in for it, and no more. `similar-to`,
+  `alternative-to`.
+- `resemblance`: the writing model's reading of the letters alone, for
+  a widely known model; no `source`, but its own label (`by`, `model`,
+  `date`): whoever judged it. `resembles`.
+
+A similar family's `differs` says, in a short phrase without a full
+stop, how that family differs from this one: what a reader sees when
+switching to it.
+
+`checked` is `unchecked` (as written), `sources-checked` (every source
+was opened again and backs its facts) or `human-reviewed` (a person
+read the note against the font).
+
+Rules, enforced by `fontex-db check`:
+
+- Prose is plain words: no measurements (decimals, degrees,
+  percentages, fractions, ratios, ems or font units; whole numbers and
+  versions such as `Android 5.0` pass), no type designers' jargon
+  (`notes.JARGON`: aperture, stem, stress, counter, monoline) and no
+  praise words (`notes.PRAISE`). The same holds for `differs`. The
+  numbers are in the record's `[measures]`.
+- The prose fields are plain text, one paragraph each. A line break
+  inside one is a space: lengths count the folded text, and an app
+  folds it the same way (HTML does so by itself).
+- Lines are at most 80 characters, lines with a URL excepted; no line
+  ends in a hyphen.
+- `id` and `rendered` name family records; every `id` in
+  `predecessors` and `similar` names a family or an outside record,
+  and an entry's `name` is its record's; a `name` that is a record's
+  comes with its `id`. A similar family in the catalogue was rendered
+  by one of the note's writers: no comparison without a look.
+- A predecessor's `relation` belongs to its `kind`; a documented or
+  stated one cites one of the note's `[[sources]]`, a resemblance
+  cites none; a source is listed once; no entry is listed twice or is
+  the family itself.
+- Following predecessors from note to record never comes back to where
+  it started.
+
+Original writing only: a note paraphrases no source and quotes nothing
+but names and titles.
+
+## Outside typeface
+
+`outside/<id>.toml`: a typeface outside the catalogue that a family
+tree passes through (Helvetica, Futura, San Francisco), so a tree reads
+up past it: Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. A
+reference point, not a catalogue entry: no measurements, no prose,
+nothing about files. Written by a model and labelled so, from the
+sources it lists.
+
+```toml
+id = "san-francisco"
+name = "San Francisco"
+
+designers = []
+foundry = "Apple"
+year = 2014
+licence = "proprietary"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "influenced-by"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+backs = "Apple, 2014; inspired by Helvetica and FF DIN; …"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable, never reused, the file name; never a family's id |
+| `name` | The name it is known by; never a family's name |
+| `designers` | The people the sources credit; empty when they name only a company |
+| `foundry` | The foundry or company that made or first issued it. It or `designers` names a maker |
+| `year`, `circa` | First release as the source gives it, the first year of a range; `circa = true` when the source says "around". Left out when no source dates it |
+| `licence` | `commercial` (sold under licence by its owner), `proprietary` (kept for its owner's own products), `free` (an open licence or freeware), `historical` (old type whose maker no longer sells it: what is used is others' revivals) |
+| `[[predecessors]]` | As in a note, same kinds and relations |
+| `[[sources]]` | `url` and `backs`: who, when, licence and each link come from these |
+| `[written]` | The label (`by`, `model` or `person`, `date`) and `checked` |
+
+Rules, enforced by `fontex-db check`: the predecessor rules of a note;
+no family's id or name; lines of at most 80 characters; and every
+outside record is named by a note or another outside record: one
+nobody names is deleted, not kept.
 
 ## Popularity
 

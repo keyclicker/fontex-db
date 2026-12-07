@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "lightline-gothic"
+name = "Lightline Gothic"
+
+designers = ["Morris Fuller Benton"]
+foundry = "American Type Founders"
+year = 1908
+licence = "historical"
+
+[[predecessors]]
+name = "News Gothic"
+id = "news-gothic"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Franklin_Gothic"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Franklin_Gothic"
+backs = "Benton, ATF, 1908; a lighter News Gothic"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

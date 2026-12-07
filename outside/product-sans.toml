@@ -1,0 +1,25 @@
+#:schema ../schema/outside.schema.json
+id = "product-sans"
+name = "Product Sans"
+
+designers = []
+foundry = "Google"
+year = 2015
+licence = "proprietary"
+
+[[predecessors]]
+name = "Futura"
+id = "futura"
+relation = "similar-to"
+kind = "stated"
+source = "https://en.wikipedia.org/wiki/Product_Sans"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Product_Sans"
+backs = "Google, 2015, proprietary; suggested to be inspired by Futura"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

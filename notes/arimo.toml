@@ -1,0 +1,72 @@
+#:schema ../schema/note.schema.json
+id = "arimo"
+
+summary = """
+Steve Matteson's metric-compatible substitute for Arial: text set in it
+keeps Arial's line breaks"""
+
+origin = """
+Designed by Steve Matteson at Ascender as one of the three ChromeOS core
+fonts, with Tinos and Cousine, to match the widths of Arial so documents
+keep their layout. The same designs are the basis of Red Hat's
+Liberation fonts. Re-released under the OFL in April 2026."""
+
+look = """
+Square dots, a single-storey g, a c neither open nor closed, and
+capitals of near-equal widths that sit short against the lowercase. Its
+strokes thin more where curves meet than Roboto's or Inter's. Lining
+figures, all of one width."""
+
+use = """
+Documents and interfaces that must reflow exactly as they would in
+Arial; Greek, Cyrillic and Hebrew included."""
+avoid = """
+Designs wanting a face of their own: its widths are Arial's. Weights run
+from 400 to 700 only."""
+
+[[predecessors]]
+name = "Arial"
+id = "arial"
+relation = "substitute-for"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/arimo/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "round dots, taller capitals, more even strokes, about the same width"
+
+[[similar]]
+name = "Inter"
+id = "inter"
+differs = "wider and larger on the body, with round dots"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Croscore_fonts"
+backs = """
+ChromeOS core fonts, metric compatibility, Ascender, the Liberation
+fonts"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/arimo/DESCRIPTION.en_us.html"
+backs = "designer, Arial metrics, 2026 re-release"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = ["arimo", "roboto", "inter", "open-sans", "noto-sans", "lato"]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

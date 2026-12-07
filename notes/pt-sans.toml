@@ -1,0 +1,77 @@
+#:schema ../schema/note.schema.json
+id = "pt-sans"
+
+summary = """
+ParaType's public sans for the languages of Russia: narrow and humanist,
+with a full Cyrillic"""
+
+origin = """
+Released by ParaType in 2009 for the Public Types of the Russian
+Federation project, funded by the state press agency and timed to 300
+years of Peter the Great's civil type. Designed by Alexandra Korolkova,
+Olga Umpeleva and Vladimir Yefimov to cover every title language of
+Russia."""
+
+look = """
+Narrow, with an open c, double-storey a, single-storey g, round dots, a
+tailed l, a Q whose long tail sweeps under the bowl, and ascenders level
+with the capitals. Lining figures, all of one width."""
+
+use = """
+Text in Russian and the other Cyrillic-script languages of Russia, and
+Latin beside it."""
+avoid = """
+Typography that needs a range of weights: Google serves regular and bold
+only, with italics. No Greek."""
+
+predecessors = []
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "as narrow, shorter capitals, a double-storey g, eight weights"
+
+[[similar]]
+name = "PT Sans Caption"
+id = "pt-sans-caption"
+differs = "the wider, heavier cut for small sizes"
+
+[[similar]]
+name = "PT Sans Narrow"
+id = "pt-sans-narrow"
+differs = "the condensed cut"
+
+[[similar]]
+name = "Ubuntu"
+id = "ubuntu"
+differs = "wider and heavier"
+
+[[similar]]
+name = "Barlow"
+id = "barlow"
+differs = "about as narrow, straight-sided, a far more closed c"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ptsans/DESCRIPTION.en_us.html"
+backs = "ParaType, 2009, the project, its funding, the designers"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/PT_Fonts"
+backs = "the commission, caption and condensed styles"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "pt-sans", "source-sans-3", "ubuntu", "pt-sans-caption", "pt-sans-narrow",
+  "nunito", "rubik", "ubuntu-sans", "barlow",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

@@ -2,7 +2,8 @@
 
 An open database of font families: facts with their sources, a formal
 classification, identifiers to recognise a family wherever its files
-come from, popularity a person can read, and groups of look-alikes.
+come from, popularity a person can read, groups of look-alikes, and
+short notes that tell a family from its neighbours.
 It is the data behind [Fontex](https://github.com/keyclicker/fontex)
 and is usable on its own.
 
@@ -68,18 +69,61 @@ Every field, its source and the rules: [docs/schema.md](docs/schema.md).
 How classes are decided, and how sure they are:
 [docs/classification.md](docs/classification.md).
 
+## A note
+
+`notes/cormorant-garamond.toml`, shortened. Notes are written by a
+model, labelled so, and exist for the 50 most viewed families so far.
+They are plain words for someone choosing a font; the numbers stay in
+the record:
+
+```toml
+summary = """
+Christian Thalmann's display Garamond: tiny lowercase, hairline-thin
+strokes, long tails"""
+
+look = """
+Tiny lowercase under tall capitals and long ascenders, drawn in
+hairline-thin strokes: delicate at large sizes, fragile at small ones.
+…"""
+
+[[predecessors]]
+name = "Garamond"
+id = "garamond"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/…/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "EB Garamond"
+id = "eb-garamond"
+differs = "the text Garamond: larger lowercase, sturdier strokes"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+```
+
+Fields: [docs/schema.md](docs/schema.md#note). How one is written:
+[docs/notes.md](docs/notes.md).
+
 ## Layout
 
 ```text
 families/<id>.toml          one record per family (generated)
+notes/<id>.toml             a note on the family (written, labelled)
+outside/<id>.toml           a typeface outside the catalogue that family
+                            trees pass through (written, labelled)
 groups/<id>.toml            look-alike groups (generated)
 popularity/google-views.csv Google's 30-day views, one file to refresh
 sources.toml                pins of every source: commit, dates
 dist/index.json             every family, for lists, search and filters
 dist/match.json             PostScript and family names → record ids
+dist/notes.json             every note's summary, predecessors, similar;
+                            every outside typeface
 schema/                     JSON Schemas and the classification vocabulary
 overrides/                  hand-kept groups and reviewed classes
-docs/                       the schema and the classification method
+docs/                       the schema, the classification method, the
+                            note writer's guide
 tools/fontex_db/            the tools (Python)
 ```
 
@@ -102,10 +146,37 @@ const index = await (await fetch(`${BASE}/dist/index.json`)).json();
 //   writing, mood, group, views_30d, … }]
 
 const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
+
+// Notes: list rows from notes.json, the full note when a family opens
+const { notes, outside } =
+  await (await fetch(`${BASE}/dist/notes.json`)).json();
+// notes[id]: { summary, written, revisions?, predecessors: [{ name,
+//   id, relation, kind }], similar: [{ name, id? }] }: chips to show
+//   and, with an id, link. written and each revision are labels:
+//   { by: "model", model, date } or { by: "person", person, date }:
+//   "written by <model>, <date>". A resemblance link carries one too.
+// outside[id]: { name, designers, foundry?, year?, circa?, licence,
+//   predecessors, written }: typefaces outside the catalogue
+// A tree: follow predecessor ids through notes[id] and outside[id]:
+//   Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. kind tells
+//   how to draw a link: "documented" (descent a source states),
+//   "stated" (a source calls them similar), "resemblance" (the
+//   model's reading of the letters).
+if (id in notes)
+  note = await (await fetch(`${BASE}/notes/${id}.toml`)).text();
+// note.summary, .origin, .look, .use, .avoid: plain text, a line
+//   break is a space (HTML folds it). note.predecessors adds `source`
+//   (kinds "documented" and "stated"; a resemblance has none).
+//   note.similar adds `differs`. note.sources: [{ url, backs }].
+//   note.written: the label, "written by <model>, <date>", and its
+//   revisions.
 ```
 
-Records are TOML; any TOML parser reads them. `dist/` is small:
-`index.json` 88 KB and `match.json` 74 KB gzipped.
+Records and notes are TOML; any TOML parser reads them. `dist/` is
+small: `index.json` 88 KB and `match.json` 74 KB gzipped. Notes are
+kept out of the index so it stays that size: `notes.json` is 6 KB
+gzipped for 50 notes and 39 outside typefaces, and would be near
+160 KB for every family.
 
 **Recognising an installed font** with `dist/match.json` (load it only
 when local fonts are listed):
@@ -127,6 +198,7 @@ The tools need [uv](https://docs.astral.sh/uv/).
 uv run fontex-db all      # every step, then check
 uv run fontex-db --help   # the steps: fetch, measure, records,
                           # popularity, groups, dist, check
+                          # for note writers: brief, render
 ```
 
 Downloads go to `$FONTEX_DB_CACHE`, else `~/.cache/fontex-db`, never to

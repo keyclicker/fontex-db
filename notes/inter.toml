@@ -1,0 +1,97 @@
+#:schema ../schema/note.schema.json
+id = "inter"
+
+summary = """
+Rasmus Andersson's interface sans: large lowercase, flat-cut stroke
+ends, many alternate letters"""
+
+origin = """
+Begun by Rasmus Andersson in November 2016 to read better on screens
+than Roboto, and published in August 2017, first as Interface, then
+Inter UI. Early versions kept Roboto's vertical proportions and used its
+glyphs as fallback; Inter took its own in 2018. An optical-size axis
+runs from a text to a display design."""
+
+look = """
+A large lowercase and tall capitals on a fairly wide set. Straight-sided
+o, flat-cut stroke ends, double-storey a, single-storey g, round dots,
+ascenders level with the capitals. Figures vary in width by default;
+tabular figures and a slashed zero are options."""
+
+use = """
+User interfaces and data-heavy screens; nine weights, true italics,
+Greek and Cyrillic, 2,849 characters."""
+avoid = """
+Narrow columns: it takes more room than Roboto or Arimo. Capital I and
+lowercase l are near-identical bars by default."""
+
+[[predecessors]]
+name = "Roboto"
+id = "roboto"
+relation = "started-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Inter_(typeface)"
+
+[[predecessors]]
+name = "San Francisco"
+id = "san-francisco"
+relation = "similar-to"
+kind = "stated"
+source = "https://github.com/rsms/inter/blob/v1.0/README.md"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "a little smaller lowercase, narrower, a more closed c"
+
+[[similar]]
+name = "Inter Tight"
+id = "inter-tight"
+differs = "the same letters, spaced tighter"
+
+[[similar]]
+name = "Arimo"
+id = "arimo"
+differs = "narrower and smaller on the body, with square dots"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "a similar size, but humanist: a far more open c, a double-storey g"
+
+[[sources]]
+url = "https://rsms.me/inter/"
+backs = "start in 2016, release in 2017, optical sizes"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Inter_(typeface)"
+backs = """
+made to read better than Roboto, earlier names, Roboto metrics until
+2018"""
+
+[[sources]]
+url = "https://github.com/rsms/inter/blob/v1.0/README.md"
+backs = "the designer calls it similar to San Francisco"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "inter", "roboto", "arimo", "open-sans", "inter-tight", "noto-sans", "lato",
+  "roboto-flex",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Roboto started-from, San Francisco similar-to"

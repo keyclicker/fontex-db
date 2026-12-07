@@ -1,0 +1,97 @@
+#:schema ../schema/note.schema.json
+id = "manrope"
+
+summary = """
+Mikhail Sharanda's light sans with a large lowercase, an oval o and
+square dots; no italics"""
+
+origin = """
+Designed by Mikhail Sharanda in 2018; in 2019 Mirko Velimirovic worked
+with him to make it a variable font."""
+
+look = """
+Light at regular, with a large lowercase and tall capitals. An oval o,
+double-storey a, single-storey g, square dots, a G with a spur, an fl
+ligature, a fairly closed c. Figures vary in width; tabular ones are an
+option."""
+
+use = """
+Interface text and headings in Latin, Greek or Cyrillic; weights 200 to
+800."""
+avoid = """
+Text that needs italics: there are none. At small sizes the light
+regular sets paler than DM Sans or Figtree."""
+
+[[predecessors]]
+name = "Eina"
+id = "eina"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "Maison Neue"
+id = "maison-neue"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "Circular"
+id = "circular"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[predecessors]]
+name = "GT Walsheim"
+id = "gt-walsheim"
+relation = "influenced-by"
+kind = "documented"
+source = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "heavier, with round dots and a double-storey g"
+
+[[similar]]
+name = "Plus Jakarta Sans"
+id = "plus-jakarta-sans"
+differs = "rounder bowls, slightly taller capitals"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "rounder, heavier, smaller lowercase, with italics"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/manrope/DESCRIPTION.en_us.html"
+backs = "designer, 2018, variable version in 2019"
+
+[[sources]]
+url = "https://typedrawers.com/discussion/2761/manrope-geometric-grotesque"
+backs = "the designer names Eina, Maison Neue, Circular, GT Walsheim"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "manrope", "dm-sans", "plus-jakarta-sans", "figtree", "mulish",
+  "nunito-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: its designer's four models, influenced-by"

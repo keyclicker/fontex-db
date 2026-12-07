@@ -8,12 +8,18 @@ name = "Noto Sans"
 [class]
 status = "derived"
 primary = "humanist-sans"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 100 },
   { source = "panose", says = "lineal", detail = "2-11-5-2-4-5-4-2-2-4" },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.8", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: Open Sans's proportions to the same heights, with open apertures (c 0.65) and roman cap widths (E/O 0.71). Its g is single-storey."
 
 [purpose]
 intent = "text"

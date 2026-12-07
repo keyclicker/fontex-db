@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "circular"
+name = "Circular"
+
+designers = ["Laurenz Brunner"]
+foundry = "Lineto"
+year = 2013
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://www.creativebloq.com/typography/greatest-fonts-countdown-45-ll-circular-81516507"
+backs = "Brunner, Lineto, 2013"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

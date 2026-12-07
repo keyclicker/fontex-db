@@ -8,12 +8,22 @@ name = "DM Sans"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 10 },
   { source = "measured", says = "geometric", detail = "contrast 0.84", verdict = "supports" },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.84", verdict = "supports" },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: derived from Poppins and called geometric by its foundry, with round bowls and monoline strokes (0.84). Looser than Poppins: o 0.90 wide per high, double-storey a and g."
+sources = [
+  "https://github.com/googlefonts/dm-fonts",
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/dmsans/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

@@ -1,0 +1,67 @@
+#:schema ../schema/note.schema.json
+id = "smooch-sans"
+
+summary = """
+Robert Leuschke's very narrow squared sans: hairline-light at regular,
+with open bowls on a and g"""
+
+origin = """
+Designed by Robert Leuschke as a plain companion to his Smooch brush
+script, at first with a reduced character set. It was later extended and
+made variable across nine weights."""
+
+look = """
+Very narrow, with a regular as thin as a hairline. Bowls are rounded
+rectangles; on the single-storey a and g the bowl stops short of the
+upright and stays open. An ampersand drawn like an E. Short capitals
+over a small lowercase."""
+
+use = """
+Tall, narrow headlines and labels where many letters must fit; nine
+weights (100 to 900), Vietnamese."""
+avoid = """
+Small sizes: the regular is hairline-thin. Italics (none); Greek or
+Cyrillic (Latin only)."""
+
+predecessors = []
+
+[[similar]]
+name = "Oswald"
+id = "oswald"
+differs = "much heavier and wider: the heavy condensed face"
+
+[[similar]]
+name = "Bebas Neue"
+id = "bebas-neue"
+differs = "capitals only, much heavier, a little wider"
+
+[[similar]]
+name = "Share Tech"
+id = "share-tech"
+differs = "the same squared bowls, wider and sturdier"
+
+[[similar]]
+name = "Saira"
+id = "saira"
+differs = "the same squared bowls, much wider and sturdier"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/smoochsans/DESCRIPTION.en_us.html"
+backs = "designer's purpose, the Smooch script, the variable update"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "smooch-sans", "oswald", "bebas-neue", "share-tech", "saira",
+  "roboto-condensed", "kanit",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

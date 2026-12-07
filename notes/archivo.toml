@@ -1,0 +1,82 @@
+#:schema ../schema/note.schema.json
+id = "archivo"
+
+summary = """
+Omnibus-Type's grotesque after late-19th-century American faces:
+squarish curves, tight letters, a width axis"""
+
+origin = """
+Designed by Héctor Gatti with the Omnibus-Type team, first for
+headlines, after American grotesques of the late 19th century. It
+derives from the foundry's Chivo, and became variable in weight and
+width in 2021."""
+
+look = """
+Squarish curves, a c that nearly closes, capitals of almost equal widths
+that sit short against the lowercase. Double-storey a and g, square
+dots, a G with a spur, an ampersand drawn like an E with a tail."""
+
+use = """
+Headlines and compact interface text; nine weights with italics, widths
+from 62 to 125."""
+avoid = """
+Greek or Cyrillic (Latin only). Its nearly closed c suits headlines
+better than small text."""
+
+[[predecessors]]
+name = "Chivo"
+id = "chivo"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Archivo Black"
+id = "archivo-black"
+differs = "one very heavy, wide style of the same design, as its own family"
+
+[[similar]]
+name = "IBM Plex Sans"
+id = "ibm-plex-sans"
+differs = "lighter and more open, with a serifed capital I"
+
+[[similar]]
+name = "Work Sans"
+id = "work-sans"
+differs = "wider, lighter and more open, loosely spaced"
+
+[[similar]]
+name = "Rubik"
+id = "rubik"
+differs = "a little wider, softly rounded corners, a single-storey g"
+
+[[similar]]
+name = "Bricolage Grotesque"
+id = "bricolage-grotesque"
+differs = "similar weight and width; optical sizes, a Q tailed by a bar"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivo/DESCRIPTION.en_us.html"
+backs = "designer, foundry, the American models, variable in 2021"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html"
+backs = "derivation from Chivo"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "archivo", "archivo-black", "work-sans", "ibm-plex-sans", "barlow",
+  "space-grotesk", "bricolage-grotesque", "archivo-narrow", "oswald",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["archivo", "rubik"]

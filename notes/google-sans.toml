@@ -1,0 +1,101 @@
+#:schema ../schema/note.schema.json
+id = "google-sans"
+
+summary = """
+Google's brand typeface: geometric, with a double-storey a against its
+round forms and very wide script coverage"""
+
+origin = """
+Google's corporate face, developed from Product Sans, the typeface of
+the 2015 Google logo, for use across products. Its text cut was matched
+to Roboto's proportions so products could switch from Roboto. The
+optical-size axis switches between Google Sans and Google Sans Text
+below 18; a grade axis changes weight without changing widths."""
+
+look = """
+A near-circular o and capitals of strongly varied widths, with a
+double-storey a set against the round forms. Single-storey g, round
+dots, stroke ends cut at an angle, ascenders level with the capitals."""
+
+use = """
+Product and brand text across many scripts: one family covers Latin,
+Greek, Cyrillic, Arabic, Hebrew, Thai, Ethiopic and the main Indic
+scripts."""
+avoid = """
+Designs that need light or heavy weights: it runs from 400 to 700 only.
+It is Google's brand face and carries that association."""
+
+[[predecessors]]
+name = "Product Sans"
+id = "product-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/googlefonts/googlesans"
+
+[[predecessors]]
+name = "Roboto"
+id = "roboto"
+relation = "replaces"
+kind = "documented"
+source = "https://design.google/library/google-sans-flex-font"
+
+[[similar]]
+name = "Google Sans Flex"
+id = "google-sans-flex"
+differs = "the same design with more weights and axes, no italics"
+
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "wider, a little heavier, larger lowercase, a single-storey a"
+
+[[similar]]
+name = "Jost"
+id = "jost"
+differs = "narrower, smaller lowercase, ascenders above the capitals"
+
+[[similar]]
+name = "Montserrat"
+id = "montserrat"
+differs = "much wider and a little lighter"
+
+[[sources]]
+url = "https://github.com/googlefonts/googlesans"
+backs = "brand typeface based on Product Sans, the optical-size designs"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/googlesans/article/ARTICLE.en_us.html"
+backs = "the grade axis"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Product_Sans"
+backs = "Product Sans and the 2015 logo"
+
+[[sources]]
+url = "https://design.google/library/google-sans-flex-font"
+backs = """
+Product Sans for the logo; Google Sans Text matched to Roboto to replace
+it"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "google-sans", "poppins", "montserrat", "jost", "google-sans-flex",
+  "raleway", "outfit", "roboto", "figtree", "plus-jakarta-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

@@ -1,0 +1,19 @@
+#:schema ../schema/outside.schema.json
+id = "aldine-roman"
+name = "Aldine roman"
+
+designers = ["Francesco Griffo"]
+year = 1495
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Garamond"
+backs = "cut by Griffo for Aldus Manutius in 1495"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

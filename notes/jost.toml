@@ -1,0 +1,88 @@
+#:schema ../schema/note.schema.json
+id = "jost"
+
+summary = """
+Owen Earl's tribute to Futura: a circular o, small lowercase, tall
+ascenders and narrow letters"""
+
+origin = """
+Made by Owen Earl of indestructible type* as a tribute to Paul Renner's
+Futura of 1927; its page credits Heinrich Jost with helping to realise
+that design. It keeps Futura's attitude, not its exact shapes: a larger
+lowercase, more balanced capitals. Variable since 2020, with Mirko
+Velimirovic."""
+
+look = """
+A circular o, even strokes, capitals of strongly varied widths and a
+splayed M. A small lowercase under ascenders that rise well above the
+capitals. Narrow for a geometric. Double-storey a, single-storey g,
+round dots."""
+
+use = """
+Headlines, titles and posters that want the Futura look; nine weights
+with italics, Cyrillic."""
+avoid = """
+Small interface text: the lowercase is small. No Greek."""
+
+[[predecessors]]
+name = "Futura"
+id = "futura"
+relation = "modelled-on"
+kind = "documented"
+source = "https://indestructibletype.com/Jost.html"
+
+[[similar]]
+name = "Outfit"
+id = "outfit"
+differs = "as small a lowercase; a single-storey a, no tall ascenders"
+
+[[similar]]
+name = "Google Sans"
+id = "google-sans"
+differs = "larger lowercase, wider, ascenders level with the capitals"
+
+[[similar]]
+name = "Montserrat"
+id = "montserrat"
+differs = "much wider, with a much larger lowercase"
+
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "much wider and larger on the body, a single-storey a"
+
+[[similar]]
+name = "Raleway"
+id = "raleway"
+differs = "larger lowercase, wider and lighter, old-style figures"
+
+[[sources]]
+url = "https://indestructibletype.com/Jost.html"
+backs = "designer's account: Futura, Renner, Heinrich Jost, the departures"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/jost/DESCRIPTION.en_us.html"
+backs = "Owen Earl, variable in 2020 with Velimirovic"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "jost", "outfit", "montserrat", "poppins", "raleway", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

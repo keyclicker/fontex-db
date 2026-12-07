@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "droid-sans"
+name = "Droid Sans"
+
+designers = ["Steve Matteson"]
+foundry = "Ascender Corporation"
+year = 2007
+licence = "free"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Droid_(typeface)"
+backs = "Matteson, Ascender, 2007; open licence"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

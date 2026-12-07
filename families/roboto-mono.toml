@@ -8,11 +8,17 @@ name = "Roboto Mono"
 [class]
 status = "derived"
 primary = "neo-grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 100 },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.81", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: Roboto's skeleton on one width, with closed apertures (c 0.33) and level terminals. The serifs on i, l and I even out the spacing; they do not make it a slab."
 
 [traits]
 monospaced = { source = "measured" }

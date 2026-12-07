@@ -1,0 +1,82 @@
+#:schema ../schema/note.schema.json
+id = "cormorant-garamond"
+
+summary = """
+Christian Thalmann's display Garamond: tiny lowercase, hairline-thin
+strokes, long tails"""
+
+origin = """
+Drawn by Christian Thalmann of Catharsis Fonts, inspired by Claude
+Garamont's types but based on no one font: most glyphs were drawn from
+scratch. Google Fonts funded the open release. It is one of several
+Cormorant families, each a different set of letterforms."""
+
+look = """
+Tiny lowercase under tall capitals and long ascenders, drawn in
+hairline-thin strokes: delicate at large sizes, fragile at small ones.
+The letters are narrow. The Q's tail sweeps under the next letter, the R
+has a long leg and the 1 is drawn like a small capital I. Old-style
+figures by default; small caps included."""
+
+use = """
+Large sizes: titles, invitations, magazine headings, pull quotes; five
+weights (300 to 700) with italics, Cyrillic."""
+avoid = """
+Body text on screen: the lowercase is tiny and the thin strokes fade. EB
+Garamond is the one for that."""
+
+[[predecessors]]
+name = "Garamond"
+id = "garamond"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cormorantgaramond/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Cormorant"
+id = "cormorant"
+differs = "the same proportions; ten letters differ, a, g, R and 1 among them"
+
+[[similar]]
+name = "Cormorant Infant"
+id = "cormorant-infant"
+differs = "the same design with single-storey a and g"
+
+[[similar]]
+name = "EB Garamond"
+id = "eb-garamond"
+differs = "the text Garamond: larger lowercase, sturdier strokes"
+
+[[similar]]
+name = "Playfair Display"
+id = "playfair-display"
+differs = "a far larger lowercase; thin parts upright, not leaning"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cormorantgaramond/DESCRIPTION.en_us.html"
+backs = """
+designer, the Garamont inspiration, drawn from scratch, funding, the
+Cormorant styles"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "cormorant-garamond", "cormorant", "cormorant-infant", "eb-garamond",
+  "playfair-display", "lora", "merriweather",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

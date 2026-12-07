@@ -1,0 +1,77 @@
+#:schema ../schema/note.schema.json
+id = "merriweather"
+
+summary = """
+Sorkin Type's serif for reading on screens: very large lowercase, thick
+serifs, dark and wide"""
+
+origin = """
+Made at Sorkin Type, a foundry in western Massachusetts, as a text face
+that reads comfortably on screens; Merriweather Sans is its matching
+sans. The current release is variable in weight, width and optical size."""
+
+look = """
+A very large lowercase for a serif, on a dark, heavy regular with
+moderate contrast and thick serifs. A double-storey g, lining figures by
+default; small caps and old-style figures are in the font."""
+
+use = """
+Long reading on screens at ordinary sizes; weights 300 to 900 with
+italics, Cyrillic, width and optical-size axes."""
+avoid = """
+Tight layouts: wide and dark, it fits fewer words in a line than Lora."""
+
+predecessors = []
+
+[[similar]]
+name = "Domine"
+id = "domine"
+differs = "nearly the same size, width and darkness: the closest swap"
+
+[[similar]]
+name = "Noto Serif"
+id = "noto-serif"
+differs = "almost the same proportions, with finer serifs"
+
+[[similar]]
+name = "Lora"
+id = "lora"
+differs = "lighter, smaller lowercase, more contrast"
+
+[[similar]]
+name = "PT Serif"
+id = "pt-serif"
+differs = "narrower and lighter, with a smaller lowercase"
+
+[[similar]]
+name = "Roboto Slab"
+id = "roboto-slab"
+differs = "flat slab serifs, nearly even strokes"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/merriweather/DESCRIPTION.en_us.html"
+backs = "Sorkin Type, purpose, Merriweather Sans"
+
+[[sources]]
+url = "https://github.com/SorkinType/Merriweather"
+backs = "the variable axes"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "merriweather", "lora", "roboto-slab", "playfair-display", "eb-garamond",
+  "cormorant-garamond",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = [
+  "merriweather", "lora", "roboto-slab", "domine", "noto-serif", "pt-serif",
+]

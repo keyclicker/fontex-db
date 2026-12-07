@@ -1,0 +1,66 @@
+#:schema ../schema/note.schema.json
+id = "roboto-mono"
+
+summary = """
+The monospaced Roboto: its heights and skeleton, with serifs on i and I,
+a footed l and a slashed zero"""
+
+origin = """
+Christian Robertson's fixed-width companion to Roboto, drawn for reading
+code: the characters most easily confused (1, l and I; 0 and O) are made
+distinct, and punctuation is enlarged."""
+
+look = """
+Roboto's heights on a fixed width. Serifs on i and I, an l with a curved
+foot, a 1 with a flat base, a slashed zero. Single-storey g, round dots,
+a fairly closed c. Lighter than Roboto."""
+
+use = """
+Code and tabular data beside Roboto; seven weights (100 to 700) with
+italics, Greek and Cyrillic."""
+avoid = """
+Editors where programming ligatures are wanted: it has none. No weight
+above 700."""
+
+[[predecessors]]
+name = "Roboto"
+id = "roboto"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/googlefonts/RobotoMono"
+
+[[similar]]
+name = "JetBrains Mono"
+id = "jetbrains-mono"
+differs = "larger lowercase, a squarer o, a dotted zero"
+
+[[similar]]
+name = "IBM Plex Mono"
+id = "ibm-plex-mono"
+differs = "a double-storey g and a dotted zero"
+
+[[similar]]
+name = "Source Code Pro"
+id = "source-code-pro"
+differs = "smaller lowercase, more open, a double-storey g"
+
+[[sources]]
+url = "https://github.com/googlefonts/RobotoMono"
+backs = "designer, monospaced companion to Roboto, forms adapted for code"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "roboto-mono", "jetbrains-mono", "ibm-plex-mono", "source-code-pro",
+  "roboto", "space-mono", "roboto-condensed", "roboto-slab",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

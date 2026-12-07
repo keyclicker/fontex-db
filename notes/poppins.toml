@@ -1,0 +1,73 @@
+#:schema ../schema/note.schema.json
+id = "poppins"
+
+summary = """
+Indian Type Foundry's geometric for Devanagari and Latin: circular
+bowls, single-storey a, a sturdy regular"""
+
+origin = """
+Developed by Indian Type Foundry and published in 2015: Ninad Kale drew
+the Devanagari, Jonny Pinhorn the Latin, and the studio later extended
+it to more weights and italics. Both scripts are built on circles; the
+Devanagari was the first of this genre with a range of weights."""
+
+look = """
+A circular o, single-storey a and g, round dots. A large lowercase under
+short capitals, so the lowercase looks big. The regular is sturdier than
+most. Figures stand a little taller than the capitals."""
+
+use = """
+Headings and short interface text in Latin or Devanagari; nine static
+weights with italics."""
+avoid = """
+Greek or Cyrillic (it has neither) and variable-font setups (static
+files only). In text, the single-storey a sits close to the o."""
+
+predecessors = []
+
+[[similar]]
+name = "Montserrat"
+id = "montserrat"
+differs = "lighter, a double-storey a, a smaller lowercase"
+
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "drawn from its Latin: narrower, lighter, double-storey a and g"
+
+[[similar]]
+name = "Outfit"
+id = "outfit"
+differs = "narrower, with a much smaller lowercase"
+
+[[similar]]
+name = "Jost"
+id = "jost"
+differs = "much narrower, smaller lowercase, a double-storey a"
+
+[[similar]]
+name = "Google Sans"
+id = "google-sans"
+differs = "narrower and lighter, a double-storey a, smaller lowercase"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/poppins/DESCRIPTION.en_us.html"
+backs = "foundry, designers, 2015, construction on circles"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "poppins", "montserrat", "dm-sans", "parkinsans", "raleway", "outfit",
+  "jost", "kanit", "prompt",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = ["poppins", "google-sans", "montserrat"]

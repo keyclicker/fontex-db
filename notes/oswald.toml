@@ -1,0 +1,72 @@
+#:schema ../schema/note.schema.json
+id = "oswald"
+
+summary = """
+Vernon Adams's condensed gothic for screens, after Alternate Gothic:
+tall, heavy and narrow"""
+
+origin = """
+Launched in 2011 by Vernon Adams as a reworking of the Alternate Gothic
+style, redrawn to suit the pixel grid of screens, and revised by him
+until 2014. Kalapi Gajjar completed the Latin in 2016; it became
+variable in 2019 and its Cyrillic was extended in 2023."""
+
+look = """
+Very tall and narrow, with a large lowercase and a heavy regular whose
+strokes thin where they join. A squared-off, narrow o, square dots,
+double-storey a and g, ascenders level with the capitals."""
+
+use = """
+Headlines, posters and labels that must fit many letters in a line; six
+weights (200 to 700), Cyrillic."""
+avoid = """
+Body text: the regular is heavy and tightly packed. No italics."""
+
+[[predecessors]]
+name = "Alternate Gothic"
+id = "alternate-gothic"
+relation = "modelled-on"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/oswald/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Bebas Neue"
+id = "bebas-neue"
+differs = "capitals only, in one weight, a little narrower"
+
+[[similar]]
+name = "Roboto Condensed"
+id = "roboto-condensed"
+differs = "a text face: wider, far lighter, smaller lowercase"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "narrower still, and hairline-thin at regular"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/oswald/DESCRIPTION.en_us.html"
+backs = "designer, 2011, Alternate Gothic model, later updates"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "oswald", "bebas-neue", "roboto-condensed", "smooch-sans", "share-tech",
+  "saira", "archivo", "archivo-black",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

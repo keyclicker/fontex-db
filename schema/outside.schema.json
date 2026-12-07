@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/keyclicker/fontex-db/schema/outside.schema.json",
+  "title": "fontex-db outside typeface",
+  "description": "A typeface outside the catalogue (commercial, proprietary, historical or not on Google Fonts) that a family tree passes through: outside/<id>.toml. A reference point, not a catalogue entry: who made it, when, its licence and its own predecessors, all sourced; no measurements, no prose. Fields and rules: docs/schema.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "designers", "licence", "predecessors",
+               "sources", "written"],
+  "properties": {
+    "id": {
+      "description": "Stable, never reused, and not a family's id.",
+      "$ref": "family.schema.json#/$defs/id"
+    },
+    "name": {
+      "description": "The name it is known by; not a family's name.",
+      "$ref": "note.schema.json#/$defs/name"
+    },
+
+    "designers": {
+      "description": "The people the sources credit, first named first. Empty when they name only a foundry or a company.",
+      "type": "array", "uniqueItems": true,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "foundry": {
+      "description": "The foundry or company that made or first issued it.",
+      "type": "string", "minLength": 2
+    },
+    "year": {
+      "description": "Its first release, as the source gives it; the first year of a range. Left out when no source dates it.",
+      "type": "integer", "minimum": 1450, "maximum": 2100
+    },
+    "circa": {
+      "description": "The source gives the year as approximate.",
+      "const": true
+    },
+    "licence": {
+      "description": "commercial: sold under licence by its owner. proprietary: kept by its owner for its own products, not for sale. free: free to use (an open licence or freeware). historical: metal type whose maker no longer sells it; what is used today are others' revivals.",
+      "enum": ["commercial", "proprietary", "free", "historical"]
+    },
+
+    "predecessors": {
+      "description": "As in a note: most direct first, empty when none is known.",
+      "type": "array", "maxItems": 5,
+      "items": { "$ref": "note.schema.json#/$defs/predecessor" }
+    },
+
+    "sources": {
+      "description": "Pages that back who made it, when, its licence and each predecessor.",
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "note.schema.json#/$defs/source" }
+    },
+
+    "written": {
+      "description": "The label: who wrote the record (family.schema.json#/$defs/label) and whether its sources were checked.",
+      "type": "object",
+      "allOf": [{ "$ref": "family.schema.json#/$defs/label" }],
+      "unevaluatedProperties": false,
+      "required": ["checked"],
+      "properties": {
+        "checked": {
+          "description": "unchecked: as written. sources-checked: every source was opened again and backs its facts. human-reviewed: a person checked it.",
+          "enum": ["unchecked", "sources-checked", "human-reviewed"]
+        }
+      }
+    }
+  },
+
+  "anyOf": [
+    { "properties": { "designers": { "minItems": 1 } } },
+    { "required": ["foundry"] }
+  ],
+  "dependentRequired": { "circa": ["year"] }
+}

@@ -1,0 +1,82 @@
+#:schema ../schema/note.schema.json
+id = "playfair-display"
+
+summary = """
+A high-contrast display serif after Baskerville and Scotch Roman:
+hairlines, ball-shaped stroke ends, an upright o"""
+
+origin = """
+Drawn by Claus Eggers Sørensen, published in 2011 and much revised in
+2017. It is not a revival: it takes its cues from John Baskerville's
+types and from Scotch Roman, at display size. Its designer calls it
+transitional; its hairlines put it with the didones here. Since 2023 the
+variable Playfair, whose optical sizes reach text, succeeds it."""
+
+look = """
+Hairline serifs and thin strokes against heavy ones, with the thin parts
+upright and ball-shaped stroke ends. A large lowercase for the style. A
+double-storey g with an open loop, a Q with a long swashed tail.
+Old-style figures by default; small caps included."""
+
+use = """
+Headlines, titles and pull quotes; six weights (400 to 900) with
+italics, Cyrillic."""
+avoid = """
+Body text and small sizes, where the hairlines fade; its successor
+Playfair is made for those."""
+
+[[predecessors]]
+name = "Baskerville"
+id = "baskerville"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
+
+[[predecessors]]
+name = "Scotch Roman"
+id = "scotch-roman"
+relation = "influenced-by"
+kind = "documented"
+source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
+
+[[similar]]
+name = "Playfair"
+id = "playfair"
+differs = "its successor, with optical sizes that reach text"
+
+[[similar]]
+name = "Cormorant Garamond"
+id = "cormorant-garamond"
+differs = "as contrasted but old-style: a leaning o, tiny lowercase"
+
+[[similar]]
+name = "Lora"
+id = "lora"
+differs = "the text serif: much less contrast, sturdier strokes"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/playfairdisplay/DESCRIPTION.en_us.html"
+backs = "designer, 2011 and 2017, models, the transitional label, the successor"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "playfair-display", "cormorant-garamond", "lora", "playfair", "eb-garamond",
+  "merriweather", "roboto-slab",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"

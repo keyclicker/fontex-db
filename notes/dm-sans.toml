@@ -1,0 +1,76 @@
+#:schema ../schema/note.schema.json
+id = "dm-sans"
+
+summary = """
+Colophon's even-stroked geometric, reworked from Poppins for small text:
+double-storey a and g, optical sizes"""
+
+origin = """
+Commissioned from Colophon Foundry by DeepMind, with creative direction
+from MultiAdaptor, and derived from the Latin of Indian Type Foundry's
+Poppins. A 2023 update extended the weights to 100 through 1000 and
+added an optical-size axis."""
+
+look = """
+Round bowls, even strokes, round dots, and both a and g double-storey,
+which sets it apart among geometrics. The c is fairly closed. An
+optical-size axis adjusts the letters from small text to headings."""
+
+use = """
+Interface and small text that wants a geometric look; ten weights with
+italics."""
+avoid = """
+Anything beyond Western and Central European Latin: no Greek, Cyrillic
+or Vietnamese."""
+
+[[predecessors]]
+name = "Poppins"
+id = "poppins"
+relation = "derived-from"
+kind = "documented"
+source = "https://github.com/googlefonts/dm-fonts"
+
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "its source: wider, heavier, larger lowercase, single-storey a and g"
+
+[[similar]]
+name = "Figtree"
+id = "figtree"
+differs = "a little narrower, a single-storey g, a curved t and y"
+
+[[similar]]
+name = "Plus Jakarta Sans"
+id = "plus-jakarta-sans"
+differs = "taller capitals, square dots, a single-storey g"
+
+[[similar]]
+name = "Manrope"
+id = "manrope"
+differs = "lighter, with an oval o, square dots and a single-storey g"
+
+[[sources]]
+url = "https://github.com/googlefonts/dm-fonts"
+backs = "commission, Colophon Foundry, derivation from Poppins"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/dmsans/DESCRIPTION.en_us.html"
+backs = "2023 update: weights and optical size"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "dm-sans", "poppins", "figtree", "plus-jakarta-sans", "manrope", "mulish",
+  "nunito-sans", "parkinsans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

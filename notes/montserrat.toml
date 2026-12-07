@@ -1,0 +1,97 @@
+#:schema ../schema/note.schema.json
+id = "montserrat"
+
+summary = """
+A wide geometric sans after old Buenos Aires signage: circular o, even
+strokes, large round capitals"""
+
+origin = """
+Begun in 2010 by Julieta Ulanovsky, then a type-design student at the
+University of Buenos Aires, after the lettering of the city's Montserrat
+neighbourhood, and funded on Kickstarter in 2011. Jacques Le Bailly
+redrew it in 2017 with a lighter regular; Cyrillic followed that year."""
+
+look = """
+A circular o on a wide, light regular. Double-storey a, single-storey g,
+round dots, a G with a bar and no spur, a t with a curved foot. Small
+caps and old-style figures are in the font."""
+
+use = """
+Headlines, navigation and short text; nine weights with italics,
+Cyrillic, Vietnamese, small caps."""
+avoid = """
+Long text in narrow columns: it sets noticeably wider than Roboto."""
+
+[[predecessors]]
+name = "Gotham"
+id = "gotham"
+relation = "alternative-to"
+kind = "stated"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+
+[[predecessors]]
+name = "Avenir"
+id = "avenir"
+relation = "alternative-to"
+kind = "stated"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "heavier, a single-storey a, a larger lowercase"
+
+[[similar]]
+name = "Raleway"
+id = "raleway"
+differs = "narrower and lighter, old-style figures, a crossed W"
+
+[[similar]]
+name = "Outfit"
+id = "outfit"
+differs = "narrower, heavier, much smaller lowercase, single-storey a"
+
+[[similar]]
+name = "Google Sans"
+id = "google-sans"
+differs = "narrower, a little heavier, stroke ends cut at an angle"
+
+[[similar]]
+name = "Jost"
+id = "jost"
+differs = "much narrower, small lowercase under tall ascenders"
+
+[[sources]]
+url = "https://github.com/JulietaUla/Montserrat"
+backs = "start in 2010, the university, Kickstarter in 2011"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/montserrat/DESCRIPTION.en_us.html"
+backs = "the neighbourhood's signage, 2017 redraw, Cyrillic"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+backs = "taken as a free alternative to Gotham and Avenir"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "montserrat", "poppins", "raleway", "outfit", "jost", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Gotham and Avenir alternative-to"

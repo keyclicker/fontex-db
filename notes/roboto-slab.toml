@@ -1,0 +1,72 @@
+#:schema ../schema/note.schema.json
+id = "roboto-slab"
+
+summary = """
+Roboto with flat slab serifs: the same heights and skeleton on a wider
+set, without italics"""
+
+origin = """
+Christian Robertson's slab-serif companion to Roboto, introduced in
+March 2013 as the default face of Google Keep. A 2019 update added five
+weights and a variable weight axis."""
+
+look = """
+Roboto's heights with flat slab serifs that meet the strokes squarely,
+without curves, on nearly even strokes. Single-storey g, square dots, a
+wider set than Roboto's. Figures vary in width; small caps included."""
+
+use = """
+Headings and short text beside Roboto; nine weights, Greek and Cyrillic."""
+avoid = """
+Anything that marks emphasis with italics: there are none."""
+
+[[predecessors]]
+name = "Roboto"
+id = "roboto"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Roboto"
+
+[[similar]]
+name = "Arvo"
+id = "arvo"
+differs = "smaller lowercase under taller capitals, rounder letters"
+
+[[similar]]
+name = "Bitter"
+id = "bitter"
+differs = "lighter and a little narrower"
+
+[[similar]]
+name = "Merriweather"
+id = "merriweather"
+differs = "heavier, more contrast, larger lowercase, italics"
+
+[[similar]]
+name = "Zilla Slab"
+id = "zilla-slab"
+differs = "much smaller lowercase and lighter strokes"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Roboto"
+backs = "Roboto Slab: 2013, Google Keep, 2019 update"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "roboto-slab", "roboto", "merriweather", "lora", "playfair-display",
+  "roboto-condensed", "roboto-mono",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+rendered = [
+  "roboto-slab", "merriweather", "arvo", "zilla-slab", "bitter", "roboto",
+]

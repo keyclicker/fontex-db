@@ -1,0 +1,79 @@
+#:schema ../schema/note.schema.json
+id = "saira"
+
+summary = """
+Omnibus-Type's square sans system: rectangular bowls, wide-open letters,
+weight and width axes"""
+
+origin = """
+The original masters were drawn by Héctor Gatti and completed by the
+Omnibus-Type team. Since 2020 the main family is variable in weight and
+width; Semi Condensed, Condensed and Extra Condensed families stand
+beside it."""
+
+look = """
+Bowls are rounded rectangles, and strokes stop short, leaving the c wide
+open. Double-storey a, single-storey g, square dots; g and y end in
+squared hooks; an ampersand drawn like an E."""
+
+use = """
+Sport, gaming and technical branding, dashboards, headings; nine weights
+with italics, widths 50 to 125."""
+avoid = """
+Long reading text (Google files it as a display face); Greek or Cyrillic
+(Latin only)."""
+
+[[predecessors]]
+name = "Eurostile"
+id = "eurostile"
+relation = "resembles"
+kind = "resemblance"
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+
+[[similar]]
+name = "Share Tech"
+id = "share-tech"
+differs = "the same square bowls, narrower, one weight, a serifed I"
+
+[[similar]]
+name = "Kanit"
+id = "kanit"
+differs = "heavier and softer-cornered, with Thai"
+
+[[similar]]
+name = "Smooch Sans"
+id = "smooch-sans"
+differs = "far narrower and thinner"
+
+[[sources]]
+url = "https://github.com/Omnibus-Type/Saira"
+backs = "Gatti's masters, the Omnibus-Type team"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/saira/DESCRIPTION.en_us.html"
+backs = "variable in 2020, the condensed families"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "saira", "share-tech", "smooch-sans", "kanit", "oswald", "bebas-neue",
+  "space-grotesk", "prompt",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: Eurostile resembles"

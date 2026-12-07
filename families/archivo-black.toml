@@ -8,11 +8,20 @@ name = "Archivo Black"
 [class]
 status = "derived"
 primary = "grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "grotesque", detail = "/Sans/Grotesque", score = 70 },
   { source = "panose", says = "lineal", detail = "2-11-10-3-2-2-2-2-11-4" },
   { source = "measured", says = "grotesque", detail = "contrast 0.68, stress 0°", verdict = "supports" },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: the heaviest Archivo as its own family, with the same double-storey g and squarish curves and apertures nearly shut (c 0.18)."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

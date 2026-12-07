@@ -1,0 +1,87 @@
+#:schema ../schema/note.schema.json
+id = "noto-sans"
+
+summary = """
+The Latin, Greek and Cyrillic core of Google's Noto project: Open Sans's
+proportions with far wider coverage"""
+
+origin = """
+Part of Noto, the collection Google commissioned to cover every script
+in Unicode; the name comes from 'no tofu', after the empty boxes shown
+for missing characters. Noto Sans is Steve Matteson's design, based on
+his Droid Sans and Open Sans."""
+
+look = """
+Open Sans's heights exactly and nearly its width: an open c, capitals of
+classical proportions, a double-storey a. Its own details: a
+single-storey g and serifs on the capital I. 3,094 characters; small
+caps, old-style figures and a width axis."""
+
+use = """
+Multilingual text: extended Latin, polytonic Greek, Cyrillic and
+Devanagari in one family, matched in weight to the other Noto families."""
+avoid = """
+Projects wanting a voice of their own: beside Open Sans, the differences
+a reader sees are a g and an I."""
+
+[[predecessors]]
+name = "Open Sans"
+id = "open-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[predecessors]]
+name = "Droid Sans"
+id = "droid-sans"
+relation = "derived-from"
+kind = "documented"
+source = "https://en.wikipedia.org/wiki/Noto_fonts"
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "near-identical; a double-storey g, a plain I, fewer characters"
+
+[[similar]]
+name = "Roboto"
+id = "roboto"
+differs = "narrower, with a fairly closed c"
+
+[[similar]]
+name = "Lato"
+id = "lato"
+differs = "narrower, with a smaller lowercase"
+
+[[similar]]
+name = "Noto Sans JP"
+id = "noto-sans-jp"
+differs = "another Latin, from Source Sans, in a Japanese family"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Noto_fonts"
+backs = """
+the Noto project, the name, Matteson, basis in Droid Sans and Open Sans"""
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "noto-sans", "open-sans", "roboto", "lato", "noto-sans-jp", "inter",
+  "arimo", "source-sans-3",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "family tree: each predecessor names its record"
