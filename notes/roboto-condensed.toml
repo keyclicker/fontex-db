@@ -25,14 +25,18 @@ already loaded, its width axis gives the same result."""
 [[predecessors]]
 name = "Roboto"
 id = "roboto"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/robotocondensed/DESCRIPTION.en_us.html"
 
 [[similar]]
-name = "Roboto"
-id = "roboto"
-differs = "the same design at full width"
+name = "IBM Plex Sans Condensed"
+id = "ibm-plex-sans-condensed"
+differs = "lighter, a double-storey g, a serifed capital I"
+
+[[similar]]
+name = "Archivo Narrow"
+id = "archivo-narrow"
+differs = "narrower and tighter, a double-storey g, a 1 with a flat base"
 
 [[similar]]
 name = "Oswald"
@@ -68,3 +72,14 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "tree: based on Roboto, no longer similar to it; two new peers"
+rendered = [
+  "roboto-condensed", "ibm-plex-sans-condensed", "archivo-narrow",
+  "barlow-condensed", "fira-sans-condensed", "pt-sans-narrow",
+  "sofia-sans-condensed", "oswald",
+]

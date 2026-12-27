@@ -25,8 +25,7 @@ above 700."""
 [[predecessors]]
 name = "Roboto"
 id = "roboto"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://github.com/googlefonts/RobotoMono"
 
 [[similar]]
@@ -64,3 +63,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on"

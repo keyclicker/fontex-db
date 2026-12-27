@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/keyclicker/fontex-db/schema/outside.schema.json",
   "title": "fontex-db outside typeface",
-  "description": "A typeface outside the catalogue (commercial, proprietary, historical or not on Google Fonts) that a family tree passes through: outside/<id>.toml. A reference point, not a catalogue entry: who made it, when, its licence and its own predecessors, all sourced; no measurements, no prose. Fields and rules: docs/schema.md.",
+  "description": "A typeface outside the catalogue (commercial, proprietary, historical or not on Google Fonts) that a family tree passes through or a note calls similar: outside/<id>.toml. A reference point, not a catalogue entry: who made it, when, its licence and its own predecessors, all sourced; no measurements, no prose. Fields and rules: docs/schema.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "name", "designers", "licence", "predecessors",

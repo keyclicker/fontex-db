@@ -26,8 +26,7 @@ and Latin-only pages: no italics, 20,745 characters to serve."""
 [[predecessors]]
 name = "Source Sans 3"
 id = "source-sans-3"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
 
 [[similar]]
@@ -39,11 +38,6 @@ differs = "the identical Latin; Japanese forms, fewer Han characters"
 name = "Noto Sans KR"
 id = "noto-sans-kr"
 differs = "the identical Latin; Korean forms, fewer Han characters"
-
-[[similar]]
-name = "Source Sans 3"
-id = "source-sans-3"
-differs = "the same Latin at a smaller size, with italics"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
@@ -71,3 +65,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on; its parent Source Sans 3 left similar"

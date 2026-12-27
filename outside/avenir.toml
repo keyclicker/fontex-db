@@ -10,15 +10,13 @@ licence = "commercial"
 [[predecessors]]
 name = "Futura"
 id = "futura"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/Avenir_(typeface)"
 
 [[predecessors]]
 name = "Erbar"
 id = "erbar"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/Avenir_(typeface)"
 
 [[sources]]

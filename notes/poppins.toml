@@ -31,11 +31,6 @@ id = "montserrat"
 differs = "lighter, a double-storey a, a smaller lowercase"
 
 [[similar]]
-name = "DM Sans"
-id = "dm-sans"
-differs = "drawn from its Latin: narrower, lighter, double-storey a and g"
-
-[[similar]]
 name = "Outfit"
 id = "outfit"
 differs = "narrower, with a much smaller lowercase"
@@ -71,3 +66,9 @@ model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
 rendered = ["poppins", "google-sans", "montserrat"]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "DM Sans, based on it, left similar"

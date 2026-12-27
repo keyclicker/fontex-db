@@ -10,8 +10,7 @@ licence = "historical"
 [[predecessors]]
 name = "News Gothic"
 id = "news-gothic"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Franklin_Gothic"
 
 [[sources]]

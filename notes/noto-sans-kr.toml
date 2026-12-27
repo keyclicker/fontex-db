@@ -25,8 +25,7 @@ or Chinese text, which need their own regional family."""
 [[predecessors]]
 name = "Source Sans 3"
 id = "source-sans-3"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
 
 [[similar]]
@@ -40,9 +39,14 @@ id = "noto-sans-tc"
 differs = "the identical Latin; Taiwan's forms, more Han characters"
 
 [[similar]]
-name = "Source Sans 3"
-id = "source-sans-3"
-differs = "the same Latin at a smaller size, with italics"
+name = "Gothic A1"
+id = "gothic-a1"
+differs = "another Hangul, lighter, with a single-storey g in the Latin"
+
+[[similar]]
+name = "IBM Plex Sans KR"
+id = "ibm-plex-sans-kr"
+differs = "another Hangul, a little lighter, with a serifed capital I"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Source_Han_Sans"
@@ -66,3 +70,13 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "tree: based on Source Sans 3, no longer similar; two new peers"
+rendered = [
+  "noto-sans-kr", "noto-sans-jp", "noto-sans-tc", "gothic-a1",
+  "ibm-plex-sans-kr", "nanum-gothic",
+]

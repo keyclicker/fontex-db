@@ -22,8 +22,7 @@ look = "Moderate thick-thin contrast; the o leans a little."
 [[predecessors]]
 name = "Garamond"
 id = "garamond"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://example.org/lora"
 
 [[similar]]
@@ -189,13 +188,38 @@ differs = "the historical model, smaller and more delicate"
     assert _problems(text) == []
 
 
-def test_a_documented_predecessor_cites_a_listed_source():
+def test_a_predecessor_cites_a_listed_source():
     text = NOTE.replace('source = "https://example.org/lora"',
                         'source = "https://example.org/other"')
 
     assert _problems(text) == [
         "predecessors: Garamond's source https://example.org/other is not "
         "in `[[sources]]`: list the page there with what it backs"]
+
+
+def test_an_outside_typeface_may_be_similar_by_a_source():
+    text = NOTE + '''
+[[similar]]
+name = "Garamond"
+id = "garamond"
+source = "https://example.org/lora"
+'''
+
+    assert _problems(text) == []
+    assert _problems(text.replace(
+        'id = "garamond"\nsource = "https://example.org/lora"',
+        'id = "garamond"\nsource = "https://example.org/other"')) == [
+        "similar: Garamond's source https://example.org/other is not in "
+        "`[[sources]]`: list the page there with what it backs"]
+
+
+def test_a_similar_family_needs_its_difference():
+    text = NOTE.replace('differs = "larger lowercase, heavier and wider"',
+                        'source = "https://example.org/lora"')
+
+    assert _problems(text) == [
+        "similar: Merriweather has no `differs`: only an outside typeface "
+        "may give a `source` instead"]
 
 
 def test_an_entry_is_listed_once_and_not_the_family_itself():

@@ -10,36 +10,18 @@ licence = "proprietary"
 [[predecessors]]
 name = "Helvetica"
 id = "helvetica"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
 
 [[predecessors]]
 name = "FF DIN"
 id = "ff-din"
-relation = "influenced-by"
-kind = "documented"
-source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
-
-[[predecessors]]
-name = "Helvetica Neue"
-id = "helvetica-neue"
-relation = "replaces"
-kind = "documented"
-source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
-
-[[predecessors]]
-name = "Lucida Grande"
-id = "lucida-grande"
-relation = "replaces"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
-backs = """
-Apple, 2014; inspired by Helvetica and FF DIN; replaced Lucida Grande
-and Helvetica Neue in macOS and iOS"""
+backs = "Apple, 2014; inspired by Helvetica and FF DIN"
 
 [written]
 by = "model"

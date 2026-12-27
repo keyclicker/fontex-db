@@ -22,19 +22,7 @@ Cyrillic, Vietnamese, small caps."""
 avoid = """
 Long text in narrow columns: it sets noticeably wider than Roboto."""
 
-[[predecessors]]
-name = "Gotham"
-id = "gotham"
-relation = "alternative-to"
-kind = "stated"
-source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
-
-[[predecessors]]
-name = "Avenir"
-id = "avenir"
-relation = "alternative-to"
-kind = "stated"
-source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+predecessors = []
 
 [[similar]]
 name = "Poppins"
@@ -47,19 +35,19 @@ id = "raleway"
 differs = "narrower and lighter, old-style figures, a crossed W"
 
 [[similar]]
-name = "Outfit"
-id = "outfit"
-differs = "narrower, heavier, much smaller lowercase, single-storey a"
-
-[[similar]]
 name = "Google Sans"
 id = "google-sans"
 differs = "narrower, a little heavier, stroke ends cut at an angle"
 
 [[similar]]
-name = "Jost"
-id = "jost"
-differs = "much narrower, small lowercase under tall ascenders"
+name = "Gotham"
+id = "gotham"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+
+[[similar]]
+name = "Avenir"
+id = "avenir"
+source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
 
 [[sources]]
 url = "https://github.com/JulietaUla/Montserrat"
@@ -95,3 +83,10 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "family tree: Gotham and Avenir alternative-to"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "no tree: Gotham and Avenir are similar, Outfit and Jost left out"
+rendered = ["montserrat", "poppins", "raleway", "outfit", "google-sans", "jost"]

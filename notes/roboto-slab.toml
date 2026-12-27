@@ -23,8 +23,7 @@ Anything that marks emphasis with italics: there are none."""
 [[predecessors]]
 name = "Roboto"
 id = "roboto"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Roboto"
 
 [[similar]]
@@ -70,3 +69,9 @@ changed = "plain words, no measurements; predecessors and similar as lists"
 rendered = [
   "roboto-slab", "merriweather", "arvo", "zilla-slab", "bitter", "roboto",
 ]
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on"

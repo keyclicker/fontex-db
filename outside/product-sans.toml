@@ -7,16 +7,11 @@ foundry = "Google"
 year = 2015
 licence = "proprietary"
 
-[[predecessors]]
-name = "Futura"
-id = "futura"
-relation = "similar-to"
-kind = "stated"
-source = "https://en.wikipedia.org/wiki/Product_Sans"
+predecessors = []
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Product_Sans"
-backs = "Google, 2015, proprietary; suggested to be inspired by Futura"
+backs = "Google, 2015, proprietary"
 
 [written]
 by = "model"

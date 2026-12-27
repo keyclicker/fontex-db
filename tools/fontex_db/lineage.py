@@ -8,23 +8,13 @@ typeface, so a tree reads up from either:
 
     Inter ← San Francisco ← Helvetica ← Akzidenz-Grotesk
 
-A link's `kind` says what is known of it, its `relation` names it in
-that kind's words (`KINDS`). The rules shared by notes and outside
-records are here (`entries`, `sourced`), and those of the whole graph
-(`cycles`, `orphans`).
+A link's `relation` is `based-on` (the same design carried on) or
+`inspired-by` (a new design that takes after another), and a page says
+so: no source, no link. A peer a reader could pick instead is in a
+note's `[[similar]]`, never in the tree. The rules shared by notes and
+outside records are here (`entries`, `sourced`), and those of the whole
+graph (`peers`, `cycles`, `orphans`).
 """
-
-# What is known of a link → the relations that say it
-KINDS = {
-    # A maker or a reliable source says it comes from that face
-    "documented": ("revival-of", "successor-of", "derived-from",
-                   "started-from", "substitute-for", "replaces",
-                   "modelled-on", "influenced-by"),
-    # The designer or a reliable source calls it similar, or a stand-in
-    "stated": ("similar-to", "alternative-to"),
-    # The writing model's reading of the letters, nothing more
-    "resemblance": ("resembles",),
-}
 
 
 def entries(key: str, owner: str, items: list[dict],
@@ -66,12 +56,36 @@ def entries(key: str, owner: str, items: list[dict],
     return out
 
 
-def sourced(items: list[dict], urls: set[str]) -> list[str]:
-    """A predecessor's source is a page the same file lists."""
-    return [f"predecessors: {p.get('name')}'s source {p['source']} is not in "
+def sourced(key: str, items: list[dict], urls: set[str]) -> list[str]:
+    """An entry's source is a page the same file lists."""
+    return [f"{key}: {e.get('name')}'s source {e['source']} is not in "
             "`[[sources]]`: list the page there with what it backs"
-            for p in items
-            if p.get("source") and p["source"] not in urls]
+            for e in items
+            if e.get("source") and e["source"] not in urls]
+
+
+def peers(links: dict[str, list[str]],
+          similar: dict[str, list[str]]) -> list[tuple[str, str]]:
+    """A similar family is a peer: neither a parent nor a child.
+
+    Args:
+        links: Record id → the ids of its predecessors.
+        similar: Note id → the ids it lists as similar.
+
+    Returns:
+        (note id, message) for each entry that belongs to the tree.
+    """
+    out = []
+    for note_id, ids in similar.items():
+        for other in ids:
+            if other in links.get(note_id, []):
+                out.append((note_id, f"similar: {other!r} is its "
+                                     "predecessor: a peer, not a parent"))
+            if note_id in links.get(other, []):
+                out.append((note_id, f"similar: {other!r} names it as a "
+                                     "predecessor: a peer, not a child"))
+
+    return out
 
 
 def cycles(links: dict[str, list[str]]) -> list[list[str]]:

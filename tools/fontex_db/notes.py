@@ -156,7 +156,7 @@ def problems(note: dict, text: str, records: dict[str, dict],
 
     for key in ("predecessors", "similar"):
         out += lineage.entries(key, note_id, note.get(key, []), names)
-    out += lineage.sourced(note.get("predecessors", []), set(urls))
+        out += lineage.sourced(key, note.get(key, []), set(urls))
     out += _similar(note, seen, outside)
     out += _prose(note)
     out += long_lines(text)
@@ -173,12 +173,22 @@ def long_lines(text: str) -> list[str]:
 
 def _similar(note: dict, seen: list[str], outside: dict) -> list[str]:
     """No comparison without a look, where a look is possible: an
-    outside typeface has no files to render."""
-    return [f"similar: {e['id']} was not rendered: add it to a sheet, "
-            "look, then to `rendered`"
-            for e in note.get("similar", [])
-            if e.get("id") and e["id"] not in seen
-            and e["id"] not in outside]
+    outside typeface has no files to render, so a source may speak for
+    it instead."""
+    out = []
+    for entry in note.get("similar", []):
+        entry_id = entry.get("id")
+        if entry_id in outside:
+            continue
+
+        if entry_id and entry_id not in seen:
+            out.append(f"similar: {entry_id} was not rendered: add it to a "
+                       "sheet, look, then to `rendered`")
+        if "differs" not in entry:
+            out.append(f"similar: {entry.get('name')} has no `differs`: "
+                       "only an outside typeface may give a `source` instead")
+
+    return out
 
 
 def _prose(note: dict) -> list[str]:

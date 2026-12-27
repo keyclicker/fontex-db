@@ -235,7 +235,7 @@ def _said(record_id: str, records: dict) -> None:
         for entry in note.get("predecessors", []):
             if entry.get("id") == record_id:
                 said.append(f"- {other_id} names it a predecessor: "
-                            f"{entry['relation']} ({entry['kind']})")
+                            f"{entry['relation']}")
 
     print(f"\n## What other notes say of {name}\n")
     print("\n".join(said) or "Nothing yet.")

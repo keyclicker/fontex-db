@@ -9,12 +9,11 @@
 - `notes.json`: per note, by record id, what a list row shows: the
   one-line summary, who wrote it (`written`, `revisions`), the
   predecessors and the similar families (names, ids to link, the
-  predecessor's relation and kind, and a resemblance's label). Then
-  every outside typeface, by id: who made it, when, its licence, its
-  own predecessors and who wrote the record, so a family tree is drawn
-  from this file alone. It is
-  a file of its own so the index stays small: an app loads it when it
-  shows notes, and `notes/<id>.toml` when a family is opened.
+  predecessor's relation). Then every outside typeface, by id: who
+  made it, when, its licence, its own predecessors and who wrote the
+  record, so a family tree is drawn from this file alone. It is a file
+  of its own so the index stays small: an app loads it when it shows
+  notes, and `notes/<id>.toml` when a family is opened.
 
 All are built from the committed records, groups, popularity and notes,
 so `fontex-db check` can tell when they are stale.
@@ -235,8 +234,7 @@ def _notes(notes: dict[str, dict], others: dict[str, dict]) -> str:
     then outside id → who, when, licence and predecessors, one per line.
     """
     def links(entries):
-        return [_pick(p, ("name", "id", "relation", "kind") + LABEL)
-                for p in entries]
+        return [_pick(p, ("name", "id", "relation")) for p in entries]
 
     def note_row(note):
         written = note["written"]

@@ -24,19 +24,7 @@ avoid = """
 Settings where I, l and 1 must be told apart: capital I and lowercase l
 are near-identical bars."""
 
-[[predecessors]]
-name = "Droid Sans"
-id = "droid-sans"
-relation = "replaces"
-kind = "documented"
-source = "https://en.wikipedia.org/wiki/Roboto"
-
-[[predecessors]]
-name = "Helvetica"
-id = "helvetica"
-relation = "similar-to"
-kind = "stated"
-source = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
+predecessors = []
 
 [[similar]]
 name = "Inter"
@@ -49,11 +37,6 @@ id = "arimo"
 differs = "Arial's widths: square dots, shorter capitals, less even strokes"
 
 [[similar]]
-name = "Roboto Condensed"
-id = "roboto-condensed"
-differs = "the same design, narrower"
-
-[[similar]]
 name = "Open Sans"
 id = "open-sans"
 differs = "humanist: wider, a far more open c, a double-storey g"
@@ -63,9 +46,14 @@ name = "Noto Sans"
 id = "noto-sans"
 differs = "humanist: wider, a far more open c, a serifed capital I"
 
+[[similar]]
+name = "Helvetica"
+id = "helvetica"
+source = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
+
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Roboto"
-backs = "designer, 2011 Android release, Droid Sans replaced, 2014 redesign"
+backs = "designer, 2011 Android release, 2014 redesign"
 
 [[sources]]
 url = "https://typographica.org/on-typography/roboto-typeface-is-a-four-headed-frankenstein/"
@@ -91,3 +79,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "family tree: Helvetica similar-to (stated)"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "no tree: Helvetica is similar; Roboto Condensed is based on it"

@@ -10,13 +10,16 @@ licence = "commercial"
 [[predecessors]]
 name = "Maison"
 id = "maison"
-relation = "successor-of"
-kind = "documented"
-source = "https://www.typewolf.com/maison-neue"
+relation = "based-on"
+source = "https://milieugrotesque.com/typefaces/maison_neue/"
 
 [[sources]]
-url = "https://www.typewolf.com/maison-neue"
-backs = "Gaessner, Milieu Grotesque, 2012; a reworking of Maison"
+url = "https://milieugrotesque.com/typefaces/maison_neue/"
+backs = "Gaessner, Milieu Grotesque; a reworking of Maison"
+
+[[sources]]
+url = "https://www.slanted.de/story/maison-neue/"
+backs = "released in 2012"
 
 [written]
 by = "model"

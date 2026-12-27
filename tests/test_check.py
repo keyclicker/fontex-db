@@ -134,8 +134,8 @@ def test_fails_on_a_loop_in_a_tree(tmp_path):
 [[predecessors]]
 name = "Helvetica"
 id = "helvetica"
-relation = "resembles"
-kind = "resemblance"
+relation = "inspired-by"
+source = "https://en.wikipedia.org/wiki/Akzidenz-Grotesk"
 '''))
 
     result = _check(root)
@@ -145,32 +145,82 @@ kind = "resemblance"
         "akzidenz-grotesk ← helvetica ← akzidenz-grotesk" in result.stderr
 
 
-def test_fails_on_a_kind_its_relation_does_not_belong_to(tmp_path):
+def test_fails_on_another_relation(tmp_path):
     root = _copy(tmp_path)
-    note = root / "notes" / "inter.toml"
+    note = root / "notes" / "jost.toml"
     note.write_text(note.read_text().replace(
-        'relation = "similar-to"\nkind = "stated"',
-        'relation = "similar-to"\nkind = "documented"'))
+        'relation = "inspired-by"', 'relation = "similar-to"'))
 
     result = _check(root)
 
     assert result.returncode == 1
-    assert "notes/inter.toml: predecessors/1/relation: 'similar-to' is not " \
+    assert "notes/jost.toml: predecessors/0/relation: 'similar-to' is not " \
         "one of" in result.stderr
 
 
-def test_fails_on_a_sourced_resemblance(tmp_path):
+def test_fails_on_a_link_without_a_source(tmp_path):
     root = _copy(tmp_path)
-    note = root / "notes" / "saira.toml"
+    note = root / "notes" / "jost.toml"
     note.write_text(note.read_text().replace(
-        'kind = "resemblance"\n',
-        'kind = "resemblance"\nsource = "https://example.org/saira"\n'))
+        'relation = "inspired-by"\n'
+        'source = "https://indestructibletype.com/Jost.html"\n',
+        'relation = "inspired-by"\n'))
 
     result = _check(root)
 
     assert result.returncode == 1
-    assert "notes/saira.toml: predecessors/0: {'name': 'Eurostile'" \
+    assert "notes/jost.toml: predecessors/0: 'source' is a required " \
+        "property" in result.stderr
+
+
+def test_fails_on_a_parent_listed_as_similar(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "dm-sans.toml"
+    note.write_text(note.read_text().replace("[[similar]]", '''\
+[[similar]]
+name = "Poppins"
+id = "poppins"
+differs = "wider and heavier, a single-storey a"
+
+[[similar]]''', 1))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/dm-sans.toml: similar: 'poppins' is its predecessor" \
         in result.stderr
+
+
+def test_fails_on_a_child_listed_as_similar(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "poppins.toml"
+    note.write_text(note.read_text().replace("[[similar]]", '''\
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "narrower and lighter, a double-storey a"
+
+[[similar]]''', 1))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/poppins.toml: similar: 'dm-sans' names it as a " \
+        "predecessor" in result.stderr
+
+
+def test_fails_on_a_similar_typeface_told_apart_by_nothing(tmp_path):
+    root = _copy(tmp_path)
+    note = root / "notes" / "montserrat.toml"
+    note.write_text(note.read_text().replace(
+        'id = "gotham"\n'
+        'source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"\n',
+        'id = "gotham"\n'))
+
+    result = _check(root)
+
+    assert result.returncode == 1
+    assert "notes/montserrat.toml: similar/3: " in result.stderr
 
 
 def test_fails_on_an_outside_record_nobody_names(tmp_path):
@@ -239,31 +289,3 @@ def test_fails_on_a_person_label_naming_a_model(tmp_path):
     assert result.returncode == 1
     assert "notes/inter.toml: written: 'person' is a required property" \
         in result.stderr
-
-
-def test_fails_on_a_resemblance_without_its_label(tmp_path):
-    root = _copy(tmp_path)
-    note = root / "notes" / "saira.toml"
-    note.write_text(note.read_text().replace(
-        'kind = "resemblance"\nby = "model"\nmodel = "Opus 5.5"\n'
-        'date = "2026-12-06"\n', 'kind = "resemblance"\n'))
-
-    result = _check(root)
-
-    assert result.returncode == 1
-    assert "notes/saira.toml: predecessors/0: 'by' is a required property" \
-        in result.stderr
-
-
-def test_fails_on_a_label_on_a_documented_link(tmp_path):
-    root = _copy(tmp_path)
-    note = root / "notes" / "inter.toml"
-    note.write_text(note.read_text().replace(
-        'kind = "documented"\n',
-        'kind = "documented"\nby = "model"\nmodel = "Opus 5.5"\n', 1))
-
-    result = _check(root)
-
-    assert result.returncode == 1
-    assert "notes/inter.toml: predecessors/0: Unevaluated properties are " \
-        "not allowed" in result.stderr

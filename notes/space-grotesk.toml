@@ -26,14 +26,8 @@ sets wide."""
 [[predecessors]]
 name = "Space Mono"
 id = "space-mono"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://floriankarsten.github.io/space-grotesk/"
-
-[[similar]]
-name = "Space Mono"
-id = "space-mono"
-differs = "the fixed-width original, with a single-storey a"
 
 [[similar]]
 name = "Work Sans"
@@ -65,3 +59,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on; its parent Space Mono left similar"

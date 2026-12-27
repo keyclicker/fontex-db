@@ -35,7 +35,7 @@ and `schema/vocabulary.toml` for every classification term.
   the model and the date; a person's contribution names the person.
   One label, everywhere: a note's `[written]` and each of its
   `[[written.revisions]]`, a class review, an outside record's
-  `[written]`, a `resemblance` predecessor. `by = "model"` with
+  `[written]`. `by = "model"` with
   `model = "<name>"`, or `by = "person"` with `person = "<GitHub
   handle>"`, then `date` (`family.schema.json#/$defs/label`). `check`
   refuses a label without its name or with the other kind's, and
@@ -199,14 +199,13 @@ avoid = """…"""
 [[predecessors]]
 name = "Open Sans"
 id = "open-sans"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Noto_fonts"
 
 [[similar]]
-name = "Open Sans"
-id = "open-sans"
-differs = "near-identical; a double-storey g, a plain I, fewer characters"
+name = "Roboto"
+id = "roboto"
+differs = "narrower, with a fairly closed c"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Noto_fonts"
@@ -235,29 +234,22 @@ changed = "plain words, no measurements; predecessors and similar as lists"
 | `look` | What the eye sees, in plain words: named letters, proportions, what is in the font | 60–360 |
 | `use` | What to pick it for | 20–200 |
 | `avoid` | Where it is weak, with the reason | 20–200 |
-| `[[predecessors]]` | Its family tree, most direct first; `predecessors = []` when none is known. `name`, `id` (a family or an outside record), `relation`, `kind`, and `source` unless a resemblance | up to 5 |
-| `[[similar]]` | Families a reader could pick instead, closest first: `name`, `id` when it has a record (a family or an outside record), `differs` | 1–5 |
+| `[[predecessors]]` | Its family tree, most direct first; `predecessors = []` when none is known. `name`, `id` (a family or an outside record), `relation`, `source` | up to 5 |
+| `[[similar]]` | Peers a reader could pick instead, closest first: `name`, `id` when it has a record (a family or an outside record), `differs`; for an outside typeface, `source` may stand in for `differs` | 1–5 |
 | `[[sources]]` | `url` (https) and `backs`, the facts that page supports. At least one | |
 | `[written]` | Always present: the first writer's label (`by`, `model` or `person`, `date`), `record` (the `google/fonts` commit of `sources.toml` the writer read), `rendered` (ids of the families it looked at side by side) and `checked` | |
 | `[[written.revisions]]` | Later passes: a label each, what it `changed`, and the families it `rendered` | |
 
-A predecessor's `kind` says what is known of the link, its `relation`
-names it in that kind's words (`lineage.KINDS`):
+How typefaces relate, three types in all:
 
-- `documented`: a maker or a reliable source, at `source`, says it
-  comes from that face. `revival-of` (redraws that historical face),
-  `successor-of` (a later version by the same makers), `derived-from`
-  (built from its outlines: a fork, a companion cut), `started-from`
-  (began on its metrics or glyphs, then was redrawn its own way),
-  `substitute-for` (drawn to its widths to stand in for it), `replaces`
-  (took over its job as a brand or system face), `modelled-on` (openly
-  drawn after it), `influenced-by` (takes cues from it).
-- `stated`: the designer or a reliable source, at `source`, says it is
-  similar to that face or a stand-in for it, and no more. `similar-to`,
-  `alternative-to`.
-- `resemblance`: the writing model's reading of the letters alone, for
-  a widely known model; no `source`, but its own label (`by`, `model`,
-  `date`): whoever judged it. `resembles`.
+| | Means | Example |
+| --- | --- | --- |
+| `based-on` | the same design carried on: a fork, a companion cut, a later version | Roboto Mono ← Roboto |
+| `inspired-by` | a new design that takes after another | Jost ← Futura |
+| similar | a peer a reader could pick instead, never a parent: in `[[similar]]`, not in the tree | Montserrat ~ Gotham |
+
+The first two are a predecessor's `relation`, and a page says so: no
+source, no link.
 
 A similar family's `differs` says, in a short phrase without a full
 stop, how that family differs from this one: what a reader sees when
@@ -285,10 +277,12 @@ Rules, enforced by `fontex-db check`:
   and an entry's `name` is its record's; a `name` that is a record's
   comes with its `id`. A similar family in the catalogue was rendered
   by one of the note's writers: no comparison without a look.
-- A predecessor's `relation` belongs to its `kind`; a documented or
-  stated one cites one of the note's `[[sources]]`, a resemblance
-  cites none; a source is listed once; no entry is listed twice or is
-  the family itself.
+- Every predecessor cites one of the note's `[[sources]]`, and so does a
+  similar typeface with a `source`; a source is listed once; no entry is
+  listed twice or is the family itself.
+- A similar family is a peer: neither a predecessor of this one, nor a
+  family that names this one as its predecessor.
+- A similar family in the catalogue has its `differs`.
 - Following predecessors from note to record never comes back to where
   it started.
 
@@ -297,12 +291,12 @@ but names and titles.
 
 ## Outside typeface
 
-`outside/<id>.toml`: a typeface outside the catalogue that a family
-tree passes through (Helvetica, Futura, San Francisco), so a tree reads
-up past it: Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. A
-reference point, not a catalogue entry: no measurements, no prose,
-nothing about files. Written by a model and labelled so, from the
-sources it lists.
+`outside/<id>.toml`: a typeface outside the catalogue that a family tree
+passes through or a note calls similar (Helvetica, Futura, Gotham), so a
+tree reads up past it: Inter ← San Francisco ← Helvetica ←
+Akzidenz-Grotesk. A reference point, not a catalogue entry: no
+measurements, no prose, nothing about files. Written by a model and
+labelled so, from the sources it lists.
 
 ```toml
 id = "san-francisco"
@@ -316,13 +310,12 @@ licence = "proprietary"
 [[predecessors]]
 name = "Helvetica"
 id = "helvetica"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
-backs = "Apple, 2014; inspired by Helvetica and FF DIN; …"
+backs = "Apple, 2014; inspired by Helvetica and FF DIN"
 
 [written]
 by = "model"
@@ -339,7 +332,7 @@ checked = "sources-checked"
 | `foundry` | The foundry or company that made or first issued it. It or `designers` names a maker |
 | `year`, `circa` | First release as the source gives it, the first year of a range; `circa = true` when the source says "around". Left out when no source dates it |
 | `licence` | `commercial` (sold under licence by its owner), `proprietary` (kept for its owner's own products), `free` (an open licence or freeware), `historical` (old type whose maker no longer sells it: what is used is others' revivals) |
-| `[[predecessors]]` | As in a note, same kinds and relations |
+| `[[predecessors]]` | As in a note |
 | `[[sources]]` | `url` and `backs`: who, when, licence and each link come from these |
 | `[written]` | The label (`by`, `model` or `person`, `date`) and `checked` |
 

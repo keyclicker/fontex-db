@@ -64,8 +64,8 @@ true, then write the conclusion:
    confuse it with, then open the images and look.
 
    ```sh
-   uv run fontex-db render <id> <neighbour>… --out ~/tmp/notes/<id>.png
-   uv run fontex-db render <id> <neighbour>… --out ~/tmp/notes/<id>-zoom.png \
+   uv run fontex-db render <id> <neighbour>… --out /tmp/notes/<id>.png
+   uv run fontex-db render <id> <neighbour>… --out /tmp/notes/<id>-zoom.png \
      --text "RQGMagetyfl 17&?" --size 100
    ```
 
@@ -109,7 +109,8 @@ capital I.
 - **`avoid`**: where it is weak, with the reason: a missing script, no
   italics, a thin regular, a wide set.
 - **`predecessors`**: its family tree. See below.
-- **`similar`**: the families a reader could pick instead. See below.
+- **`similar`**: its peers, the ones a reader could pick instead. See
+  below.
   The only place a note compares: `look` describes this family alone.
 
 `[written]` is the label. `record` is the pin the brief prints;
@@ -123,62 +124,45 @@ label and add yourself under `[[written.revisions]]`, with what you
 Wrap lines at 72 characters. A line break inside a field is a space, so
 never break a line at a hyphen.
 
+## How typefaces relate
+
+Three types, no more:
+
+| | Means | Example |
+| --- | --- | --- |
+| `based-on` | the same design carried on: a fork, a companion cut, a later version | Roboto Mono ← Roboto |
+| `inspired-by` | a new design that takes after another | Jost ← Futura |
+| similar | a peer a reader could pick instead, never a parent: in `[[similar]]`, not in the tree | Montserrat ~ Gotham |
+
+The first two are the family tree, `[[predecessors]]`.
+
 ## Predecessors
 
-The family tree: the typefaces this family comes from, and the ones a
-source calls it close to, most direct first. A reader wants to know
-"this is the free Futura" or "this started on Roboto". An empty list,
-`predecessors = []`, is a valid answer. Never pad it.
+The typefaces this family comes from, most direct first. Each entry has
+a `name`, the `id` of its record, a `relation` and a `source`.
 
-Each entry has a `name`, the `id` of its record, a `kind` (what is
-known) and a `relation` (the link, in that kind's words). Three kinds,
-never blurred:
-
-| `kind` | When | `relation` |
-| --- | --- | --- |
-| `documented` | The maker or a reliable source says it comes from that face | `revival-of`, `successor-of`, `derived-from`, `started-from`, `substitute-for`, `replaces`, `modelled-on`, `influenced-by` |
-| `stated` | The designer or a reliable source says it is similar to it, or made or taken as a stand-in for it; nothing about descent | `similar-to`, `alternative-to` |
-| `resemblance` | Nobody says so; the letters plainly follow a widely known model. Your judgement, used sparingly | `resembles` |
-
-Pick the relation that says what the link is:
-
-| `relation` | Means | Example |
-| --- | --- | --- |
-| `revival-of` | redraws that historical face | FF DIN ← DIN 1451 |
-| `successor-of` | a later version by the same makers | Bebas Neue ← Bebas |
-| `derived-from` | built from its outlines: a fork, a companion cut | Noto Sans ← Open Sans |
-| `started-from` | began on its metrics or glyphs, then was redrawn its own way | Inter ← Roboto |
-| `substitute-for` | drawn to its widths to stand in for it | Arimo ← Arial |
-| `replaces` | took over its job as a brand or system face | Roboto ← Droid Sans |
-| `modelled-on` | openly drawn after it | Helvetica ← Akzidenz-Grotesk |
-| `influenced-by` | takes cues from it | San Francisco ← Helvetica |
-| `similar-to` | a source calls the two similar | Inter ~ San Francisco |
-| `alternative-to` | made or taken as a stand-in, without its widths | Montserrat ~ Gotham |
-| `resembles` | the letters follow it, by your reading alone | Saira ~ Eurostile |
-
-- **`documented` and `stated` cite their page**: `source` is its URL,
-  listed in `[[sources]]` too. When a source names many faces in
-  passing ("similar to Roboto, San Francisco, Akkurat, Asap…"), keep
-  those a second source confirms: San Francisco, not Akkurat.
-- **A resemblance has no source** and says so: it carries your label
-  instead (`by = "model"`, `model`, `date`). Being in the same genre
-  is not enough: Inter is a neo-grotesque like Helvetica, but it does
-  not follow Helvetica's R, G, a or t. When unsure, leave it out.
-- **Every entry has a record.** A family in the catalogue has one; any
-  other typeface gets an outside record first (below).
-- A designer's comparison of purpose ("as Helvetica was for print") is
-  not a link; a genre ("1920s German sans-serifs") or a source of
-  lettering (road signs, a wordmark) is not a typeface. Put those in
-  `origin`, which may tell the lineage in a sentence but never against
-  the list.
+- **No source, no link.** `source` is a page you read that says it,
+  listed in `[[sources]]` too: best the designer's or maker's own
+  words. Your own reading of the letters is not a source.
+- **A hedge is not a source.** "It has been suggested", "is said to",
+  "reminiscent of" do not make a link. Look for a better page, or leave
+  the link out.
+- **Not a link**: a family it replaced, one it was measured against or
+  drawn to the widths of, one it only began on (Inter on Roboto's
+  proportions), a genre, a source of lettering such as road signs. Tell
+  it in `origin` if it matters.
+- **A revival** of a historical face is a new drawing: `inspired-by`
+  (FF DIN ← DIN 1451).
+- `predecessors = []` is a valid answer. Never pad the tree.
 
 ### Outside typefaces
 
 Most famous models are not in the catalogue: Helvetica, Futura, San
-Francisco. Each gets `outside/<id>.toml`, a reference point a tree
-passes through: who made it, when, its licence and its own
-predecessors, by the same rules. No prose, no measurements. Fields:
-[schema.md](schema.md#outside-typeface).
+Francisco. Each gets `outside/<id>.toml` before a note names it: who
+made it, when, its licence and its own predecessors, by the same rules.
+No prose, no measurements, no `similar`. Fields:
+[schema.md](schema.md#outside-typeface). Delete a record nothing names
+any more.
 
 Follow a tree up as far as the sources go, and stop where they stop.
 Inter's, three records deep:
@@ -188,38 +172,34 @@ Inter's, three records deep:
 [[predecessors]]
 name = "San Francisco"
 id = "san-francisco"
-relation = "similar-to"
-kind = "stated"
-source = "https://github.com/rsms/inter/blob/v1.0/README.md"
+relation = "inspired-by"
+source = "https://changelog.com/podcast/449"
 
 # outside/san-francisco.toml: Apple, 2014, proprietary
 [[predecessors]]
 name = "Helvetica"
 id = "helvetica"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
 
 # outside/helvetica.toml: Miedinger and Hoffmann, Haas, 1957
 [[predecessors]]
 name = "Akzidenz-Grotesk"
 id = "akzidenz-grotesk"
-relation = "modelled-on"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/Helvetica"
 
 # outside/akzidenz-grotesk.toml: Berthold, 1898. Sources hedge on
 # what came before: predecessors = []
 ```
 
-An app reads it as Inter ~ San Francisco ← Helvetica ←
-Akzidenz-Grotesk: a stated link, then two documented ones.
+An app reads it as Inter ← San Francisco ← Helvetica ←
+Akzidenz-Grotesk.
 
 ## Similar
 
-The three to five families a reader could pick instead, closest first.
-Fewer only when nothing else in the catalogue is close: two is honest,
-four padded is not.
+The two to five families a reader could pick instead, closest first.
+Two honest ones beat four padded ones.
 
 ```toml
 [[similar]]
@@ -230,8 +210,10 @@ differs = "smaller lowercase, narrower, a more closed c"
 
 - **Choose by eye** on the sheet and by what people confuse or swap,
   not by the brief's look-alike list. Prefer families in this database
-  (an app links them); a famous commercial look-alike goes by its
-  outside record's `id`, and only if you could compare it.
+  (an app links them).
+- **A peer, not a parent.** Never a family that is this one's
+  predecessor, nor one that names it as a predecessor. `check` refuses
+  both. Two families with the same parent may be similar.
 - **`differs` describes the listed family as seen from this one**:
   what changes when a reader switches to it. Plain words, no numbers,
   no full stop, one short phrase.
@@ -239,9 +221,16 @@ differs = "smaller lowercase, narrower, a more closed c"
   this one there too if it is among that note's closest, and make the
   two phrases mirror each other ("wider" here, "narrower" there). The
   brief shows what other notes already say.
-- **A predecessor is not repeated** as similar, unless a reader could
-  pick it today instead (Roboto for Roboto Condensed: yes; Roboto for
-  Roboto Mono: no).
+- **An outside typeface** cannot be rendered here. List one only when a
+  page calls the two alike, and give that page as `source` in place of
+  `differs`:
+
+  ```toml
+  [[similar]]
+  name = "Gotham"
+  id = "gotham"
+  source = "https://en.wikipedia.org/wiki/Montserrat_(typeface)"
+  ```
 
 ## Sources
 
@@ -288,15 +277,13 @@ claim was checked against the measures and the sheet. Its `similar`
 then says what EB Garamond changes: "larger lowercase, sturdier
 strokes".
 
-**`noto-sans`, `similar`: a near-twin, said plainly.**
+**`nunito-sans`, `similar`: a near-twin, said plainly.**
 
-> Open Sans: near-identical; a double-storey g, a plain I, fewer
-> characters
+> Mulish: nearly the same proportions, a single-storey a, a plain l
 
 Why it works: it admits the two are almost the same and names the two
-glyphs that tell them apart. `notes/open-sans.toml` says the same from
-the other side, and its predecessors list Open Sans and Droid Sans,
-from the page that documents it.
+letters that tell them apart. `notes/mulish.toml` says the same from the
+other side. Nunito, its parent, is in the tree and not here.
 
 **`share-tech`, `origin`: little to go on.** One source, one sentence
 of it.
@@ -304,17 +291,17 @@ of it.
 > Drawn by Ralph Oliver du Carrois of Carrois Apostrophe as a variant
 > of his Share family; a monospaced Share Tech Mono goes with it.
 
-Why it works: the origin stops where the source stops, and Share is
-both its predecessor (`derived-from`) and a family a reader could pick
-instead. The note earns its place in `look` (rounded-rectangle bowls
-on narrow letters) and in `avoid` (one style, basic Latin only).
+Why it works: the origin stops where the source stops, and Share is its
+one predecessor (`based-on`). The note earns its place in `look`
+(rounded-rectangle bowls on narrow letters) and in `avoid` (one style,
+basic Latin only).
 
 ## Before you open the pull request
 
 - `uv run fontex-db check` passes.
 - Read the note once more next to the sheet: every shape claim shows,
   and no claim is vaguer than the truth.
-- Open each source once more: every fact in `origin` and every
-  documented or stated link is on its page.
+- Open each source once more: every fact in `origin` and every link is
+  on its page, without a hedge.
 - Move each sentence, in your head, to the family's nearest neighbour.
   If it still holds there, it says too little: sharpen it or cut it.

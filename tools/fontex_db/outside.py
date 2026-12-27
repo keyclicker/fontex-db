@@ -50,7 +50,7 @@ def problems(record: dict, text: str, families: dict[str, dict],
     names = {i: r["name"] for i, r in (families | outside).items()}
     predecessors = record.get("predecessors", [])
     out += lineage.entries("predecessors", record_id, predecessors, names)
-    out += lineage.sourced(predecessors, set(urls))
+    out += lineage.sourced("predecessors", predecessors, set(urls))
     out += notes.long_lines(text)
 
     return out

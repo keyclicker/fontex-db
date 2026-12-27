@@ -89,8 +89,7 @@ hairline-thin strokes: delicate at large sizes, fragile at small ones.
 [[predecessors]]
 name = "Garamond"
 id = "garamond"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://github.com/google/fonts/blob/…/DESCRIPTION.en_us.html"
 
 [[similar]]
@@ -102,6 +101,14 @@ differs = "the text Garamond: larger lowercase, sturdier strokes"
 by = "model"
 model = "Fable 5.2"
 ```
+
+How typefaces relate, in three types. No source, no link:
+
+| | Means | Example |
+| --- | --- | --- |
+| `based-on` | the same design carried on: a fork, a companion cut, a later version | Roboto Mono ← Roboto |
+| `inspired-by` | a new design that takes after another | Jost ← Futura |
+| similar | a peer a reader could pick instead, never a parent: in `[[similar]]`, not in the tree | Montserrat ~ Gotham |
 
 Fields: [docs/schema.md](docs/schema.md#note). How one is written:
 [docs/notes.md](docs/notes.md).
@@ -151,23 +158,22 @@ const record = await (await fetch(`${BASE}/families/${id}.toml`)).text();
 const { notes, outside } =
   await (await fetch(`${BASE}/dist/notes.json`)).json();
 // notes[id]: { summary, written, revisions?, predecessors: [{ name,
-//   id, relation, kind }], similar: [{ name, id? }] }: chips to show
-//   and, with an id, link. written and each revision are labels:
+//   id, relation }], similar: [{ name, id? }] }: chips to show and,
+//   with an id, link. written and each revision are labels:
 //   { by: "model", model, date } or { by: "person", person, date }:
-//   "written by <model>, <date>". A resemblance link carries one too.
+//   "written by <model>, <date>".
 // outside[id]: { name, designers, foundry?, year?, circa?, licence,
 //   predecessors, written }: typefaces outside the catalogue
 // A tree: follow predecessor ids through notes[id] and outside[id]:
-//   Inter ~ San Francisco ← Helvetica ← Akzidenz-Grotesk. kind tells
-//   how to draw a link: "documented" (descent a source states),
-//   "stated" (a source calls them similar), "resemblance" (the
-//   model's reading of the letters).
+//   Inter ← San Francisco ← Helvetica ← Akzidenz-Grotesk. relation is
+//   "based-on" (the same design carried on) or "inspired-by" (a new
+//   design that takes after it). similar is never part of the tree.
 if (id in notes)
   note = await (await fetch(`${BASE}/notes/${id}.toml`)).text();
 // note.summary, .origin, .look, .use, .avoid: plain text, a line
-//   break is a space (HTML folds it). note.predecessors adds `source`
-//   (kinds "documented" and "stated"; a resemblance has none).
-//   note.similar adds `differs`. note.sources: [{ url, backs }].
+//   break is a space (HTML folds it). note.predecessors adds `source`.
+//   note.similar adds `differs`, or `source` for an outside typeface
+//   nobody could render. note.sources: [{ url, backs }].
 //   note.written: the label, "written by <model>, <date>", and its
 //   revisions.
 ```
@@ -175,7 +181,7 @@ if (id in notes)
 Records and notes are TOML; any TOML parser reads them. `dist/` is
 small: `index.json` 88 KB and `match.json` 74 KB gzipped. Notes are
 kept out of the index so it stays that size: `notes.json` is 6 KB
-gzipped for 50 notes and 39 outside typefaces, and would be near
+gzipped for 50 notes and 33 outside typefaces, and would be near
 160 KB for every family.
 
 **Recognising an installed font** with `dist/match.json` (load it only

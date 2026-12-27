@@ -10,8 +10,7 @@ licence = "commercial"
 [[predecessors]]
 name = "DIN 1451"
 id = "din-1451"
-relation = "revival-of"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/FF_DIN"
 
 [[sources]]

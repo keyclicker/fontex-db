@@ -10,15 +10,14 @@ licence = "commercial"
 [[predecessors]]
 name = "Akzidenz-Grotesk"
 id = "akzidenz-grotesk"
-relation = "modelled-on"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/Helvetica"
 
 [[sources]]
 url = "https://en.wikipedia.org/wiki/Helvetica"
 backs = """
 Miedinger and Hoffmann at Haas, 1957; based chiefly on Akzidenz-Grotesk;
-Neue Helvetica of 1983; licensed by Linotype"""
+licensed by Linotype"""
 
 [written]
 by = "model"

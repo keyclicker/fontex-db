@@ -25,8 +25,7 @@ Korean text, which need their own regional family."""
 [[predecessors]]
 name = "Source Sans 3"
 id = "source-sans-3"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://en.wikipedia.org/wiki/Source_Han_Sans"
 
 [[similar]]
@@ -38,11 +37,6 @@ differs = "the identical Latin; Korean forms, full Hangul"
 name = "Noto Sans TC"
 id = "noto-sans-tc"
 differs = "the identical Latin; Taiwan's forms, more Han characters"
-
-[[similar]]
-name = "Source Sans 3"
-id = "source-sans-3"
-differs = "the same Latin at a smaller size, with italics"
 
 [[similar]]
 name = "Noto Sans"
@@ -71,3 +65,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on; its parent Source Sans 3 left similar"

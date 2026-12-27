@@ -10,13 +10,14 @@ Checks, all from the repository alone (no cache, no network):
 - popularity rows name existing records, once each;
 - a note belongs to a record, is plain words without measurements or
   jargon, lists predecessors and similar families that exist under
-  their names, rendered what it compares, cites its documented and
-  stated predecessors, repeats no source, and keeps to the layout
+  their names, rendered what it compares, cites a listed source for
+  every predecessor, repeats no source, and keeps to the layout
   (`notes.problems`);
 - an outside record takes no family's id or name and holds its
   predecessors to the same rules (`outside.problems`);
-- the family trees have no loop, and every outside record is named by
-  a note or another record (`lineage`);
+- the family trees have no loop, a similar family is neither a parent
+  nor a child, and every outside record is named by a note or another
+  record (`lineage`);
 - every label names who: a model with its name, a person with a handle
   (schemas); a reviewed class's confidence matches who reviewed it;
 - `dist/` and the vocabulary tables of docs/schema.md are what
@@ -111,37 +112,39 @@ def _check_trees(validators: dict, records: dict, problems) -> None:
     others = {i: record for i, (_p, record) in outside_records.items()}
 
     links: dict[str, list[str]] = {}
-    named: set[str] = set()
+    similar: dict[str, list[str]] = {}
     paths = {}
 
     for record_id, (path, record) in outside_records.items():
         for message in outside.problems(record, path.read_text(), families,
                                         others):
             problems.add(path, message)
-        _link(record_id, record, links, named)
+        links[record_id] = _ids(record, "predecessors")
         paths[record_id] = path
 
     for path in sorted(NOTES.glob("*.toml")):
         note = _check_note(path, validators["note"], families, others,
                            problems)
         if note:
-            _link(path.stem, note, links, named)
+            links[path.stem] = _ids(note, "predecessors")
+            similar[path.stem] = _ids(note, "similar")
             paths[path.stem] = path
 
     for loop in lineage.cycles(links):
         problems.add(paths[loop[0]], "predecessors loop: "
                      + " ← ".join(loop))
+    for note_id, message in lineage.peers(links, similar):
+        problems.add(paths[note_id], message)
+
+    named = {i for ids in (*links.values(), *similar.values()) for i in ids}
     for record_id in lineage.orphans(set(others), named):
         problems.add(paths[record_id], "no note or record names it: "
                      "delete it, or name it where it belongs")
 
 
-def _link(record_id: str, data: dict, links: dict, named: set) -> None:
-    """Add a note's or record's predecessors to the graph."""
-    links[record_id] = [p["id"] for p in data.get("predecessors", [])
-                        if "id" in p]
-    named.update(links[record_id])
-    named.update(s["id"] for s in data.get("similar", []) if "id" in s)
+def _ids(data: dict, key: str) -> list[str]:
+    """The record ids a note's or record's list names."""
+    return [entry["id"] for entry in data.get(key, []) if "id" in entry]
 
 
 def _check_note(path: Path, validator, families: dict, others: dict,

@@ -33,7 +33,7 @@
     },
 
     "predecessors": {
-      "description": "Typefaces it comes from, or that a source calls it similar to, most direct first: each a family record or an outside record (outside/<id>.toml). Empty when none is known.",
+      "description": "Typefaces it is based on or inspired by, most direct first: each a family record or an outside record (outside/<id>.toml). Empty when none is known.",
       "type": "array", "maxItems": 5,
       "items": { "$ref": "#/$defs/predecessor" }
     },
@@ -44,7 +44,7 @@
     },
 
     "sources": {
-      "description": "Where the facts in `origin` and `predecessors` (and any elsewhere) come from.",
+      "description": "Where the facts in `origin`, `predecessors` and `similar` (and any elsewhere) come from.",
       "type": "array", "minItems": 1,
       "items": { "$ref": "#/$defs/source" }
     },
@@ -114,10 +114,10 @@
     },
 
     "predecessor": {
-      "description": "A link of a family tree. `kind` says what is known of it, `relation` names it in that kind's words. A resemblance, a judgement, carries its own label: `by`, `model` or `person`, `date`.",
+      "description": "A link of a family tree, stated by a source: no source, no link.",
       "type": "object",
-      "unevaluatedProperties": false,
-      "required": ["name", "id", "relation", "kind"],
+      "additionalProperties": false,
+      "required": ["name", "id", "relation", "source"],
       "properties": {
         "name": { "$ref": "#/$defs/name" },
         "id": {
@@ -125,60 +125,25 @@
           "$ref": "family.schema.json#/$defs/id"
         },
         "relation": {
-          "description": "documented: revival-of (redraws that historical face), successor-of (a later version by the same makers), derived-from (built from its outlines: a fork, a companion cut), started-from (began on its metrics or glyphs, then was redrawn its own way), substitute-for (drawn to its widths to stand in for it), replaces (took over its job as a brand or system face), modelled-on (openly drawn after it), influenced-by (takes cues from it). stated: similar-to, alternative-to (made or taken as a stand-in for it). resemblance: resembles.",
-          "enum": ["revival-of", "successor-of", "derived-from",
-                   "started-from", "substitute-for", "replaces",
-                   "modelled-on", "influenced-by",
-                   "similar-to", "alternative-to",
-                   "resembles"]
-        },
-        "kind": {
-          "description": "documented: a maker or a reliable source says it comes from that face. stated: the designer or a reliable source says it is similar to it or an alternative to it, and no more. resemblance: the writing model's reading of the letters alone, for a widely known model.",
-          "enum": ["documented", "stated", "resemblance"]
+          "description": "based-on: the same design carried on (a fork, a companion cut, a later version). inspired-by: a new design that takes after another.",
+          "enum": ["based-on", "inspired-by"]
         },
         "source": {
           "description": "The page that says it: one of the same file's `[[sources]]`.",
           "$ref": "#/$defs/url"
         }
-      },
-      "allOf": [
-        {
-          "if": { "properties": { "kind": { "const": "documented" } } },
-          "then": {
-            "required": ["source"],
-            "properties": {
-              "relation": {
-                "enum": ["revival-of", "successor-of", "derived-from",
-                         "started-from", "substitute-for", "replaces",
-                         "modelled-on", "influenced-by"]
-              }
-            }
-          }
-        },
-        {
-          "if": { "properties": { "kind": { "const": "stated" } } },
-          "then": {
-            "required": ["source"],
-            "properties": {
-              "relation": { "enum": ["similar-to", "alternative-to"] }
-            }
-          }
-        },
-        {
-          "if": { "properties": { "kind": { "const": "resemblance" } } },
-          "then": {
-            "not": { "required": ["source"] },
-            "properties": { "relation": { "const": "resembles" } },
-            "allOf": [{ "$ref": "family.schema.json#/$defs/label" }]
-          }
-        }
-      ]
+      }
     },
 
     "similar": {
+      "description": "A peer a reader could pick instead, never a parent or a child. `source` stands in for `differs` only where the peer is an outside typeface.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "differs"],
+      "required": ["name"],
+      "anyOf": [
+        { "required": ["differs"] },
+        { "required": ["source"] }
+      ],
       "properties": {
         "name": { "$ref": "#/$defs/name" },
         "id": {
@@ -189,6 +154,10 @@
           "description": "How that family differs from this one, in plain words: what a reader sees when switching to it. No full stop.",
           "type": "string", "minLength": 10, "maxLength": 120,
           "pattern": "[^.]$"
+        },
+        "source": {
+          "description": "For an outside typeface nobody could render: the page that calls the two alike, one of the note's `[[sources]]`.",
+          "$ref": "#/$defs/url"
         }
       }
     }

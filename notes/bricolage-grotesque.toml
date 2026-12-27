@@ -28,23 +28,20 @@ off, small text gets the tight display cut."""
 [[predecessors]]
 name = "Mayenne Sans"
 id = "mayenne-sans"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://ateliertriay.github.io/bricolage/"
 
 [[predecessors]]
 name = "Antique Olive"
 id = "antique-olive"
-relation = "influenced-by"
-kind = "documented"
-source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/bricolagegrotesque/DESCRIPTION.en_us.html"
+relation = "inspired-by"
+source = "https://ateliertriay.github.io/bricolage/"
 
 [[predecessors]]
 name = "Stephenson Blake Grotesques"
 id = "stephenson-blake-grotesques"
-relation = "influenced-by"
-kind = "documented"
-source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/bricolagegrotesque/DESCRIPTION.en_us.html"
+relation = "inspired-by"
+source = "https://ateliertriay.github.io/bricolage/"
 
 [[similar]]
 name = "Space Grotesk"
@@ -91,3 +88,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "family tree: each predecessor names its record"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on or inspired-by"

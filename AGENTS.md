@@ -20,7 +20,7 @@ Open database of font families, the data behind Fontex. Overview:
 - Whatever a model wrote or decided names the model and the date; a
   person's contribution names the person. One label everywhere (a
   note's `[written]` and `[[written.revisions]]`, a class review, an
-  outside record's `[written]`, a `resemblance` predecessor):
+  outside record's `[written]`):
   `by = "model"` with `model = "<name>"`, or `by = "person"` with
   `person = "<GitHub handle>"`, then `date`. Never enter a model's
   work as a person's.
@@ -60,12 +60,12 @@ Open database of font families, the data behind Fontex. Overview:
   List as `similar` only families you rendered, closest first.
 - Origin facts come from pages you read, each listed in
   `[[sources]]`. A fact without a source is left out.
-- Predecessors are the family tree, in three kinds never blurred:
-  `documented` (a source says it comes from that face), `stated` (a
-  source calls it similar or a stand-in: `similar-to`,
-  `alternative-to`) and `resemblance` (your reading of the letters,
-  `resembles`, sparingly, no source). The first two cite their page.
-  No predecessor known: `predecessors = []`.
+- Typefaces relate in three types: `based-on` (the same design carried
+  on) and `inspired-by` (a new design that takes after another) make
+  the family tree, `[[predecessors]]`; a peer goes in `[[similar]]`,
+  never a parent or a child.
+- No source, no link: every predecessor cites a page that says so
+  without a hedge. None known: `predecessors = []`.
 - Every predecessor has a record: a family, or an outside typeface in
   `outside/<id>.toml` (who made it, when, licence, its own
   predecessors, all sourced). Write that first, and follow the tree up

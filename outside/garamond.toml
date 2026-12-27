@@ -10,8 +10,7 @@ licence = "historical"
 [[predecessors]]
 name = "Aldine roman"
 id = "aldine-roman"
-relation = "modelled-on"
-kind = "documented"
+relation = "inspired-by"
 source = "https://en.wikipedia.org/wiki/Garamond"
 
 [[sources]]

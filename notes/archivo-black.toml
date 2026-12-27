@@ -24,8 +24,7 @@ Text of any length; italics (none); Greek or Cyrillic (Latin only)."""
 [[predecessors]]
 name = "Chivo"
 id = "chivo"
-relation = "derived-from"
-kind = "documented"
+relation = "based-on"
 source = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/archivoblack/DESCRIPTION.en_us.html"
 
 [[similar]]
@@ -58,3 +57,9 @@ by = "model"
 model = "Opus 5.5"
 date = "2026-12-06"
 changed = "plain words, no measurements; predecessors and similar as lists"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.6"
+date = "2026-12-27"
+changed = "links are now based-on"

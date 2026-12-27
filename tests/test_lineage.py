@@ -16,8 +16,7 @@ licence = "proprietary"
 [[predecessors]]
 name = "Helvetica"
 id = "helvetica"
-relation = "influenced-by"
-kind = "documented"
+relation = "inspired-by"
 source = "https://example.org/sf"
 
 [[sources]]
@@ -61,6 +60,23 @@ def test_a_record_follows_the_predecessor_rules():
     ]
 
 
+def test_a_similar_family_is_neither_a_parent_nor_a_child():
+    links = {"dm-sans": ["poppins"], "poppins": [], "outfit": []}
+
+    assert lineage.peers(links, {"dm-sans": ["poppins", "outfit"]}) == [
+        ("dm-sans", "similar: 'poppins' is its predecessor: a peer, not "
+                    "a parent")]
+    assert lineage.peers(links, {"poppins": ["dm-sans", "outfit"]}) == [
+        ("poppins", "similar: 'dm-sans' names it as a predecessor: a "
+                    "peer, not a child")]
+
+
+def test_siblings_may_be_similar():
+    links = {"dm-sans": ["poppins"], "other-sans": ["poppins"]}
+
+    assert lineage.peers(links, {"dm-sans": ["other-sans"]}) == []
+
+
 def test_a_loop_is_found_once_from_its_smallest_id():
     links = {
         "inter": ["roboto", "san-francisco"],
@@ -83,9 +99,3 @@ def test_a_tree_without_loops_passes():
 def test_an_outside_record_nobody_names_is_an_orphan():
     assert lineage.orphans({"helvetica", "gill-sans"}, {"helvetica"}) == [
         "gill-sans"]
-
-
-def test_every_relation_belongs_to_one_kind():
-    relations = [r for words in lineage.KINDS.values() for r in words]
-
-    assert len(relations) == len(set(relations))
