@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "product-sans"
+name = "Product Sans"
+
+designers = []
+foundry = "Google"
+year = 2015
+licence = "proprietary"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Product_Sans"
+backs = "Google, 2015, proprietary"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

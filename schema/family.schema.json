@@ -19,7 +19,9 @@
         "primary": { "$ref": "#/$defs/term" },
         "secondary": { "$ref": "#/$defs/term" },
         "sub": { "$ref": "#/$defs/term" },
-        "confidence": { "enum": ["high", "medium", "reviewed"] },
+        "confidence": {
+          "enum": ["high", "medium", "reviewed", "model-reviewed"]
+        },
         "reason": {
           "enum": ["no-evidence", "weak-evidence", "google-tie",
                    "google-spread", "measurement-disagrees",
@@ -236,24 +238,6 @@
         "tags_by_script": { "$ref": "#/$defs/keyedScores" },
         "quant": { "$ref": "#/$defs/keyedScores" }
       }
-    },
-
-    "note": {
-      "description": "Reserved for a model-written note; always labelled.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["text", "written_by", "model", "date", "inputs",
-                   "checked"],
-      "properties": {
-        "text": { "type": "string", "minLength": 1 },
-        "written_by": { "const": "model" },
-        "model": { "type": "string", "minLength": 1 },
-        "date": { "$ref": "#/$defs/date" },
-        "inputs": { "$ref": "#/$defs/strings", "minItems": 1 },
-        "checked": {
-          "enum": ["unchecked", "claims-verified", "human-reviewed"]
-        }
-      }
     }
   },
 
@@ -273,14 +257,34 @@
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/scores" }
     },
-    "review": {
+    "label": {
+      "description": "Who wrote or decided something, the same shape everywhere: `by` is model or person, then the model's name (`model`) or the person's GitHub handle (`person`), and the `date`.",
       "type": "object",
-      "additionalProperties": false,
       "required": ["by", "date"],
       "properties": {
-        "by": { "type": "string" },
-        "date": { "$ref": "#/$defs/date" },
-        "note": { "type": "string" }
+        "by": { "enum": ["model", "person"] },
+        "model": { "type": "string", "minLength": 1 },
+        "person": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "by": { "const": "model" } } },
+          "then": { "required": ["model"], "not": { "required": ["person"] } }
+        },
+        {
+          "if": { "properties": { "by": { "const": "person" } } },
+          "then": { "required": ["person"], "not": { "required": ["model"] } }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/label" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/url" } }
       }
     }
   }

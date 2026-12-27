@@ -1,0 +1,67 @@
+#:schema ../schema/note.schema.json
+id = "lato"
+
+summary = """
+Łukasz Dziedzic's humanist sans: classical capital proportions, open
+letters, strokes that visibly thin"""
+
+origin = """
+Started in the summer of 2010 by Warsaw designer Łukasz Dziedzic as part
+of a corporate identity; when the client took another direction he
+released it under an open licence that year. The name is Polish for
+summer. A 2014 update, Lato 2.0, added glyphs."""
+
+look = """
+An open c, capitals of classical proportions (a narrow E beside a round
+O), double-storey a and g, round dots. Its strokes thin more than Open
+Sans's or Source Sans 3's. Compact for its kind. Lining figures, all of
+one width."""
+
+use = """
+Body text and interfaces where a compact humanist sans is wanted."""
+avoid = """
+Variable-font setups: Google serves five static weights (100, 300, 400,
+700, 900), none at 500 or 600, and Latin subsets only, though the file
+holds Greek and Cyrillic."""
+
+predecessors = []
+
+[[similar]]
+name = "Open Sans"
+id = "open-sans"
+differs = "wider, with a larger lowercase and a more open c"
+
+[[similar]]
+name = "Source Sans 3"
+id = "source-sans-3"
+differs = "narrower, with shorter capitals and a tailed l"
+
+[[similar]]
+name = "Noto Sans"
+id = "noto-sans"
+differs = "wider, with a larger lowercase and a single-storey g"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/lato/DESCRIPTION.en_us.html"
+backs = "designer, 2010, the corporate commission, the name"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Lato_(typeface)"
+backs = "2010 release, Lato 2.0 in 2014"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "lato", "open-sans", "source-sans-3", "noto-sans", "roboto", "inter",
+  "arimo",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

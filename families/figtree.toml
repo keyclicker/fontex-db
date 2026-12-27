@@ -8,11 +8,18 @@ name = "Figtree"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "measured", says = "geometric", detail = "contrast 0.91", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: a round o (0.95 wide per high) and monoline strokes (0.91). Its designer calls it geometric."
+sources = ["https://www.erikdkennedy.com/projects/figtree.html"]
 
 [purpose]
 intent = "text"

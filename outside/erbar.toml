@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "erbar"
+name = "Erbar"
+
+designers = ["Jakob Erbar"]
+foundry = "Ludwig & Mayer"
+year = 1922
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Erbar"
+backs = "Jakob Erbar, Ludwig & Mayer, from 1922"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

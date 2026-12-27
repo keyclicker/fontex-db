@@ -1,0 +1,66 @@
+#:schema ../schema/note.schema.json
+id = "lora"
+
+summary = """
+Cyreal's text serif with calligraphic roots: moderate contrast, an o
+that leans slightly"""
+
+origin = """
+Designed by Olga Karpushina for Cyreal and released in 2011, with a
+Cyrillic extension by Alexei Vanyashin. Made as a text face for screens
+that also works in print; variable since 2019."""
+
+look = """
+Moderate thick-thin contrast, with the thin parts of the o leaning
+slightly, as from a pen. A medium lowercase, a double-storey g, round
+dots. Lining figures by default; tabular figures are an option. No small
+caps."""
+
+use = """
+Body text for essays, stories and articles; roman and italic in weights
+400 to 700, Cyrillic."""
+avoid = """
+Designs that need light or heavy weights (400 to 700 only) or small
+caps."""
+
+predecessors = []
+
+[[similar]]
+name = "Merriweather"
+id = "merriweather"
+differs = "heavier, wider, larger on the body, more even strokes"
+
+[[similar]]
+name = "EB Garamond"
+id = "eb-garamond"
+differs = "an old-style revival: much smaller lowercase, a leaning o"
+
+[[similar]]
+name = "Playfair Display"
+id = "playfair-display"
+differs = "a display face with hairlines; its o does not lean"
+
+[[sources]]
+url = "https://github.com/cyrealtype/Lora-Cyrillic"
+backs = "designers, Cyreal, 2011"
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/lora/DESCRIPTION.en_us.html"
+backs = "text face for screen and print, variable in 2019"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "lora", "merriweather", "playfair-display", "eb-garamond",
+  "cormorant-garamond", "roboto-slab",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

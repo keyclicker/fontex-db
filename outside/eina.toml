@@ -1,0 +1,19 @@
+#:schema ../schema/outside.schema.json
+id = "eina"
+name = "Eina"
+
+designers = ["Íñigo Jerez"]
+foundry = "Extratype"
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://www.myfonts.com/collections/eina-font-textaxis"
+backs = "Jerez, Extratype; sold"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

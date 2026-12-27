@@ -7,14 +7,21 @@ name = "Nunito"
 
 [class]
 status = "derived"
-primary = "neo-grotesque"
-confidence = "medium"
+primary = "humanist-sans"
+secondary = "geometric"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "neo-grotesque", detail = "/Sans/Neo Grotesque", score = 80 },
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 20 },
   { source = "measured", says = "neo-grotesque", detail = "contrast 0.8, stress 0°", verdict = "supports" },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.8, stress 0°", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Google tags it neo-grotesque. Apertures are open (c 0.58, against Roboto 0.33 and Open Sans 0.68), the l has a tail, cap widths vary (E/O 0.76). Bowls are near-round, hence geometric second."
 
 [traits]
 rounded = { source = "google-tag", score = 100 }

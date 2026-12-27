@@ -26,8 +26,11 @@ SOURCES = ROOT / "sources.toml"
 DIST = ROOT / "dist"
 SCHEMA = ROOT / "schema"
 
-# Hand-kept inputs, committed
+# Hand-kept, committed: decisions the tools read; notes and outside
+# typefaces they only check
 OVERRIDES = ROOT / "overrides"
+NOTES = ROOT / "notes"
+OUTSIDE = ROOT / "outside"
 
 # Downloads and intermediate results, never committed
 HTTP_CACHE = CACHE / "http"

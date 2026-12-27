@@ -1,0 +1,22 @@
+#:schema ../schema/outside.schema.json
+id = "din-1451"
+name = "DIN 1451"
+
+designers = []
+foundry = "Deutsches Institut für Normung"
+year = 1931
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/DIN_1451"
+backs = """
+the German standard, first issued in 1931; the original design is out of
+copyright"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

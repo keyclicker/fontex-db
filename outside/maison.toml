@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "maison"
+name = "Maison"
+
+designers = ["Timo Gaessner"]
+foundry = "Milieu Grotesque"
+year = 2010
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://www.slanted.de/?p=547536"
+backs = "Gaessner, Milieu Grotesque, 2010"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

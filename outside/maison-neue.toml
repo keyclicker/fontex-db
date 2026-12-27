@@ -1,0 +1,28 @@
+#:schema ../schema/outside.schema.json
+id = "maison-neue"
+name = "Maison Neue"
+
+designers = ["Timo Gaessner"]
+foundry = "Milieu Grotesque"
+year = 2012
+licence = "commercial"
+
+[[predecessors]]
+name = "Maison"
+id = "maison"
+relation = "based-on"
+source = "https://milieugrotesque.com/typefaces/maison_neue/"
+
+[[sources]]
+url = "https://milieugrotesque.com/typefaces/maison_neue/"
+backs = "Gaessner, Milieu Grotesque; a reworking of Maison"
+
+[[sources]]
+url = "https://www.slanted.de/story/maison-neue/"
+backs = "released in 2012"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

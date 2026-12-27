@@ -1,0 +1,62 @@
+#:schema ../schema/note.schema.json
+id = "raleway"
+
+summary = """
+A light display sans with old-style figures by default, a W of crossing
+strokes and a tailed l"""
+
+origin = """
+Begun by Matt McInerney as a single thin weight, expanded to nine
+weights by Pablo Impallari and Rodrigo Fuenzalida in 2012 and kerned by
+Igino Marini; italics came later. Published through The League of
+Moveable Type."""
+
+look = """
+A round o, double-storey a, single-storey g, square dots, a W drawn as
+two crossed Vs, an l with a curved foot. Light at regular. Figures are
+old-style by default: 3, 4, 5, 7 and 9 drop below the baseline; lining
+figures are an option. Small caps included."""
+
+use = """
+Headings and short display text; nine weights with italics, Cyrillic."""
+avoid = """
+Tables, prices and interface numbers, unless lining figures are switched
+on. Small text: the regular is thin."""
+
+predecessors = []
+
+[[similar]]
+name = "Montserrat"
+id = "montserrat"
+differs = "wider, with lining figures and a plain W"
+
+[[similar]]
+name = "Quicksand"
+id = "quicksand"
+differs = "rounded stroke ends, a single-storey a, lining figures"
+
+[[similar]]
+name = "Jost"
+id = "jost"
+differs = "smaller lowercase, narrower, ascenders above the capitals"
+
+[[sources]]
+url = "https://github.com/theleagueof/raleway"
+backs = "designers, 2012 expansion, figures and alternates, publisher"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "raleway", "montserrat", "poppins", "jost", "outfit", "google-sans",
+  "quicksand",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

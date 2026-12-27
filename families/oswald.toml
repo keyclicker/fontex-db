@@ -8,9 +8,18 @@ name = "Oswald"
 [class]
 status = "derived"
 primary = "grotesque"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "grotesque", detail = "/Sans/Grotesque", score = 100 },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: a condensed gothic after Alternate Gothic, by its designer's account, with a double-storey g and strokes that thin at the joins (contrast 0.53)."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/oswald/DESCRIPTION.en_us.html",
 ]
 
 [purpose]

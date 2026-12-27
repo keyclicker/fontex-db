@@ -1,0 +1,22 @@
+#:schema ../schema/outside.schema.json
+id = "scotch-roman"
+name = "Scotch Roman"
+
+designers = ["William Miller", "Richard Austin"]
+foundry = "Miller & Richard"
+year = 1813
+circa = true
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Scotch_Roman"
+backs = """
+Miller's Edinburgh foundry, perhaps cut by Austin; oldest specimen 1813"""
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

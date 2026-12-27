@@ -1,0 +1,76 @@
+#:schema ../schema/note.schema.json
+id = "figtree"
+
+summary = """
+Erik Kennedy's geometric sans for apps: round but compact, with a curved
+t, f and y"""
+
+origin = """
+Designed by Erik Kennedy for web and mobile interfaces and published in
+2022; italics were added that November. He describes a geometric whose
+flat-cut stroke ends, clearest on the r, nod to the neo-grotesques."""
+
+look = """
+A round o, even strokes, a double-storey a, a single-storey g and round
+dots; t, f and y end in curves. Compact for a geometric, with ascenders
+level with the capitals. Tabular figures are an option."""
+
+use = """
+App and web interfaces, buttons and short labels; weights 300 to 900
+with italics."""
+avoid = """
+Anything beyond Latin: no Greek or Cyrillic. No weights below 300."""
+
+predecessors = []
+
+[[similar]]
+name = "DM Sans"
+id = "dm-sans"
+differs = "a little wider, a double-storey g and a straight y"
+
+[[similar]]
+name = "Plus Jakarta Sans"
+id = "plus-jakarta-sans"
+differs = "larger lowercase, wider, taller capitals, square dots"
+
+[[similar]]
+name = "Manrope"
+id = "manrope"
+differs = "lighter, larger lowercase, an oval o, square dots, no italics"
+
+[[similar]]
+name = "Mulish"
+id = "mulish"
+differs = "a single-storey a and a much more open c"
+
+[[similar]]
+name = "Nunito Sans"
+id = "nunito-sans"
+differs = "a more open c, a slightly oval o, a tailed l, square dots"
+
+[[sources]]
+url = "https://www.erikdkennedy.com/projects/figtree.html"
+backs = """
+designer's description: geometric, the curved letters, neo-grotesque
+nods"""
+
+[[sources]]
+url = "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/figtree/article/ARTICLE.en_us.html"
+backs = "purpose, italics in November 2022"
+
+[written]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+record = "google/fonts@4662aa0"
+rendered = [
+  "figtree", "dm-sans", "plus-jakarta-sans", "mulish", "albert-sans",
+  "manrope", "nunito-sans", "google-sans",
+]
+checked = "sources-checked"
+
+[[written.revisions]]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+changed = "plain words, no measurements; predecessors and similar as lists"

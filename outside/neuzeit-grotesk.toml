@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "neuzeit-grotesk"
+name = "Neuzeit Grotesk"
+
+designers = ["Wilhelm Pischner"]
+foundry = "D. Stempel AG"
+year = 1928
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://de.wikipedia.org/wiki/Neuzeit-Grotesk"
+backs = "Stempel, with Pischner, 1928"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

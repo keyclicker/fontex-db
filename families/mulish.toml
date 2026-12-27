@@ -8,13 +8,20 @@ name = "Mulish"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+secondary = "humanist-sans"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 60 },
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 40 },
   { source = "measured", says = "geometric", detail = "contrast 0.8, stress 0°", verdict = "supports" },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.8, stress 0°", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Google scores geometric 60, humanist 40. Single-storey a and round bowls on the skeleton Nunito shares, with that family's open apertures (c 0.57): geometric first, humanist second, the mirror of Nunito."
 
 [purpose]
 intent = "text"

@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "news-gothic"
+name = "News Gothic"
+
+designers = ["Morris Fuller Benton"]
+foundry = "American Type Founders"
+year = 1908
+licence = "historical"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/News_Gothic"
+backs = "Benton, ATF, 1908"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

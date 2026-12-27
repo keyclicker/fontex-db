@@ -1,0 +1,30 @@
+#:schema ../schema/outside.schema.json
+id = "san-francisco"
+name = "San Francisco"
+
+designers = []
+foundry = "Apple"
+year = 2014
+licence = "proprietary"
+
+[[predecessors]]
+name = "Helvetica"
+id = "helvetica"
+relation = "inspired-by"
+source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+
+[[predecessors]]
+name = "FF DIN"
+id = "ff-din"
+relation = "inspired-by"
+source = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/San_Francisco_(sans-serif_typeface)"
+backs = "Apple, 2014; inspired by Helvetica and FF DIN"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

@@ -8,10 +8,19 @@ name = "Quicksand"
 [class]
 status = "derived"
 primary = "geometric"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "geometric", detail = "/Sans/Geometric", score = 100 },
   { source = "measured", says = "geometric", detail = "contrast 0.93", verdict = "supports" },
+]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: single-storey a and g, round bowls (o 0.95 wide per high), monoline strokes (0.93). Built from geometric shapes, by its designer's account."
+sources = [
+  "https://github.com/google/fonts/blob/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/quicksand/DESCRIPTION.en_us.html",
 ]
 
 [traits]

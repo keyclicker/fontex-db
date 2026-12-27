@@ -1,0 +1,20 @@
+#:schema ../schema/outside.schema.json
+id = "monotype-grotesque"
+name = "Monotype Grotesque"
+
+designers = ["Frank Hinman Pierpont"]
+foundry = "Monotype Corporation"
+year = 1926
+licence = "commercial"
+
+predecessors = []
+
+[[sources]]
+url = "https://en.wikipedia.org/wiki/Monotype_Grotesque"
+backs = "Pierpont, Monotype, 1926"
+
+[written]
+by = "model"
+model = "Opus 5.5"
+date = "2026-12-06"
+checked = "sources-checked"

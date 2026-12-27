@@ -8,12 +8,18 @@ name = "Source Sans 3"
 [class]
 status = "derived"
 primary = "humanist-sans"
-confidence = "medium"
+confidence = "model-reviewed"
 evidence = [
   { source = "google-tag", says = "humanist-sans", detail = "/Sans/Humanist", score = 100 },
   { source = "panose", says = "lineal", detail = "2-11-3-3-3-4-3-2-2-4" },
   { source = "measured", says = "humanist-sans", detail = "contrast 0.8", verdict = "supports" },
 ]
+
+[class.reviewed]
+by = "model"
+model = "Fable 5.2"
+date = "2026-12-06"
+note = "Confirms Google's tag: open apertures (c 0.60), a double-storey g, a tailed l, ascenders well above the short caps."
 
 [purpose]
 intent = "text"
